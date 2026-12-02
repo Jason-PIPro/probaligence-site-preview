@@ -207,8 +207,37 @@ main:focus{outline:none}
 .nav-cta-ghost:hover{border-color:var(--amber);background:rgba(255,176,6,.08)}
 /* was 1220px: between 1221 and 1280 the nav already overflowed its 1280px
    container by 18px with both CTAs and the full menu shown. Dropping the ghost
-   CTA 60px earlier fixes that and leaves room for the search button. */
+   CTA 60px earlier fixes that and leaves room for the search button.
+   Since 2026-12-02 no page carries the ghost CTA in the desktop row (see .nav-portal).
+   The rule stays for a page that still does: one from a visitor's cache, or a draft in
+   .preview/ written before that day. */
 @media (max-width:1280px){.nav .nav-cta-ghost{display:none}}
+/* Customer portal link (2026-12-02). Kevin asked for the portal to be linked "right next
+   to Demo", and Jason gave it the place of the Try to beat STOCHOS button, which left
+   the desktop row that day: with both buttons the row was full (1232.5px used of
+   1232px), so a labelled portal button and the challenge button could not share it.
+   The challenge keeps its button in the phone menu.
+   From 1280px up the link is a labelled button with a neutral outline, so amber stays
+   with the two calls to a prospect. Under 1280px the row has no room for the label and
+   the link is its icon alone, the size of the search button; the span is display:none
+   there, so the name comes from aria-label, and the title gives the icon a tooltip
+   (the browser's own, which WCAG 1.4.13 leaves alone; a styled one over the page would
+   need its own Escape handling). The svg carries its size and stroke as attributes
+   too, so it stays an icon if this file does not load. Widths are worked out for a
+   17px scrollbar, which a media query counts and the row does not get. */
+.nav-portal{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
+  margin-left:12px;width:37px;height:34px;border:1px solid var(--hairline);border-radius:2px;color:var(--muted);
+  font:600 14.5px/1 'IBM Plex Sans',sans-serif;text-decoration:none;white-space:nowrap;
+  transition:color .15s, border-color .15s, background .15s}
+.nav-portal:hover{color:var(--text);border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.03)}
+.nav-portal svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav-portal span{display:none}
+@media (min-width:1280px){
+  .nav-portal{width:auto;height:36.5px;padding:0 16px;border-color:rgba(255,255,255,.26);color:var(--text)}
+  .nav-portal:hover{border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.06)}
+  .nav-portal svg{display:none}
+  .nav-portal span{display:inline}
+}
 
 .nav-toggle{display:none;flex:none;width:44px;height:44px;flex-direction:column;
   align-items:center;justify-content:center;gap:5px;background:none;border:0;cursor:pointer}
@@ -231,15 +260,41 @@ main:focus{outline:none}
 .mobile-panel .m-sep{height:1px;background:rgba(255,255,255,.07);margin:14px 0}
 .mobile-panel .nav-cta{margin:18px 0 0;text-align:center;padding:15px 18px;font-size:15px;display:block}
 .mobile-panel .nav-cta-ghost{margin:12px 0 0;text-align:center;padding:14px 18px;font-size:15px;display:block}
+/* The customer portal in the phone menu: a quiet labelled link under the two buttons,
+   46px tall. Its place mirrors the desktop row, where the link follows Request a Demo. */
+.mobile-panel .m-portal{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px 0 0;
+  padding:15px 18px;font:500 15px/1 'IBM Plex Sans',sans-serif;color:var(--muted);transition:color .15s}
+.mobile-panel .m-portal:hover{color:var(--text)}
+.mobile-panel .m-portal svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
 
 /* Between the mobile breakpoint and 1100px the nav row runs out of width: it
    already overflowed its container here before search was added, and the
-   search button made it worse. Tighten the spacing rather than drop an item. */
-@media (min-width:961px) and (max-width:1100px){
+   search button made it worse. Tighten the spacing rather than drop an item.
+   The upper bound was 1100px until 2026-12-02. The portal icon takes 53px of the
+   untightened row, which has them only from 1160px up when a 17px scrollbar is
+   counted, so the tightened spacing reaches up to there. */
+@media (min-width:961px) and (max-width:1160px){
   .nav{gap:1px}
   .nav-link{padding:9px 8px;font-size:14px}
   .nav-cta{margin-left:8px;padding:11px 14px;font-size:14px}
   .nav-search{margin-left:2px;padding:0 8px}
+  .nav-portal{margin-left:6px;width:33px}
+}
+/* Under 1020px the tightened row has no 40px left for the portal icon (it already ran
+   16.7px over at 961px without it), so the icon waits for 1020px, where the row has
+   2.3px to spare without a scrollbar, as on a tablet held sideways (1024px). Under
+   961px the phone menu carries the link. */
+@media (min-width:961px) and (max-width:1019px){.nav .nav-portal{display:none}}
+/* From 1020px to 1036px a 17px scrollbar takes the room the icon was given: the row
+   is up to 14.7px short there (Codex's review, 2026-12-02). Over these 17px of width
+   the links, the search button and the icon give up 18px between them, which leaves
+   3.3px at 1020px with such a scrollbar. From 1037px the tightened row fits as it is.
+   The search button needs .nav in front here: its own rule stands later in this file
+   and wins over a bare .nav-search, as it does over the one in the block before this. */
+@media (min-width:1020px) and (max-width:1036px){
+  .nav-link{padding:9px 7px}
+  .nav .nav-search{margin-left:0}
+  .nav-portal{margin-left:4px}
 }
 
 @media (max-width:960px){

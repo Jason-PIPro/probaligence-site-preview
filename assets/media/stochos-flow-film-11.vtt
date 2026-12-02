@@ -1,0 +1,246 @@
+WEBVTT
+
+00:00:03.440 --> 00:00:07.220
+Every engineering decision
+starts with a question.
+
+00:00:07.240 --> 00:00:09.060
+Will this design perform?
+
+00:00:09.080 --> 00:00:11.420
+What changes under new conditions?
+
+00:00:11.440 --> 00:00:13.900
+Which results can we trust?
+
+00:00:13.920 --> 00:00:18.080
+Engineering answers can require
+expensive simulations or tests.
+
+00:00:18.100 --> 00:00:22.170
+Yet much of the knowledge already
+exists in our data and methods.
+
+00:00:22.190 --> 00:00:25.550
+STOCHOS learns from that
+data, even when limited.
+
+00:00:25.570 --> 00:00:29.230
+Its probabilistic surrogate
+models predict results in seconds,
+
+00:00:29.250 --> 00:00:33.850
+from scalar values and response curves
+to complete three-dimensional fields.
+
+00:00:33.870 --> 00:00:36.640
+Every prediction includes
+an uncertainty estimate,
+
+00:00:36.660 --> 00:00:40.780
+revealing where more training
+data or validation may be needed.
+
+00:00:40.800 --> 00:00:43.660
+But engineering doesn't
+end with a prediction.
+
+00:00:43.680 --> 00:00:46.440
+Data must be prepared, results analyzed,
+
+00:00:46.460 --> 00:00:49.640
+designs optimized
+and decisions documented.
+
+00:00:49.660 --> 00:00:52.060
+Every team has its own methods.
+
+00:00:52.080 --> 00:00:54.740
+What if all of that could work together?
+
+00:00:54.760 --> 00:00:57.280
+STOCHOS Flow connects
+it in visual workflows
+
+00:00:57.300 --> 00:00:59.760
+that don't just describe a process.
+
+00:00:59.780 --> 00:01:01.710
+They execute it.
+
+00:01:01.730 --> 00:01:04.840
+Build them node by node,
+or describe the task.
+
+00:01:04.860 --> 00:01:08.900
+The Workflow Agent creates,
+connects and tests the workflow.
+
+00:01:08.920 --> 00:01:12.700
+Every step remains visible,
+editable and reusable.
+
+00:01:12.720 --> 00:01:14.560
+New data updates models.
+
+00:01:14.580 --> 00:01:16.460
+Predictions guide optimization.
+
+00:01:16.480 --> 00:01:19.400
+External solvers validate
+selected candidates.
+
+00:01:19.420 --> 00:01:21.580
+Reports assemble from the results.
+
+00:01:21.600 --> 00:01:24.110
+The steps follow the task.
+
+00:01:24.130 --> 00:01:26.790
+Existing scripts become reusable nodes.
+
+00:01:26.810 --> 00:01:29.960
+Documentation, standards
+and proprietary methods
+
+00:01:29.980 --> 00:01:33.110
+become knowledge and tools
+your agents can use.
+
+00:01:33.130 --> 00:01:36.240
+Specialized agent nodes
+perform defined tasks;
+
+00:01:36.260 --> 00:01:39.860
+STOCHOS and connected solvers
+provide the calculations.
+
+00:01:39.880 --> 00:01:41.060
+Your task.
+
+00:01:41.080 --> 00:01:42.240
+Your tools.
+
+00:01:42.260 --> 00:01:43.460
+Your knowledge.
+
+00:01:43.480 --> 00:01:46.020
+One executable workflow.
+
+00:01:46.040 --> 00:01:47.820
+Run on your own infrastructure,
+
+00:01:47.840 --> 00:01:51.180
+with local models and offline
+operation when configured.
+
+00:01:51.200 --> 00:01:54.700
+Your data and IP stay under your control.
+
+00:01:54.720 --> 00:01:57.240
+An expert has built more than an answer.
+
+00:01:57.260 --> 00:02:00.580
+They've built a repeatable
+engineering capability.
+
+00:02:00.600 --> 00:02:05.680
+But another department needs the result,
+not expertise in every tool and script.
+
+00:02:05.700 --> 00:02:07.990
+So don't hand them the workflow editor.
+
+00:02:08.010 --> 00:02:10.130
+Give them the capability.
+
+00:02:10.150 --> 00:02:12.280
+The workflow becomes an application.
+
+00:02:12.300 --> 00:02:16.300
+Colleagues connect their data and receive
+the results and reports they need.
+
+00:02:16.320 --> 00:02:19.830
+The expert's process runs
+underneath, as designed.
+
+00:02:19.850 --> 00:02:22.530
+And the interface can
+become more than controls.
+
+00:02:22.550 --> 00:02:25.170
+With a natural-language
+assistant, company knowledge
+
+00:02:25.190 --> 00:02:29.920
+and approved tools, it becomes
+a task-specific AI engineer.
+
+00:02:29.940 --> 00:02:33.340
+Describe the task;
+it executes expert-built methods
+
+00:02:33.360 --> 00:02:36.780
+and returns results
+grounded in calculations.
+
+00:02:36.800 --> 00:02:41.000
+Now imagine specialists across
+the company contributing their own.
+
+00:02:41.020 --> 00:02:46.190
+A growing library of automated workflows
+and Engineering Agents takes shape.
+
+00:02:46.210 --> 00:02:49.190
+With STOCHOS Flow Server,
+publish these applications
+
+00:02:49.210 --> 00:02:52.870
+as Engineering Agents
+across teams and locations.
+
+00:02:52.890 --> 00:02:56.350
+Colleagues and authorized
+AI assistants can use them.
+
+00:02:56.370 --> 00:03:00.950
+Agent teams combine capabilities across
+disciplines for larger challenges,
+
+00:03:00.970 --> 00:03:06.370
+while permissions, approvals and computing
+resources stay under your control.
+
+00:03:06.390 --> 00:03:08.910
+The experts move on to new problems.
+
+00:03:08.930 --> 00:03:12.940
+Their methods and Engineering
+Agents keep working for others.
+
+00:03:12.960 --> 00:03:16.550
+From an engineering question
+to an executable workflow.
+
+00:03:16.570 --> 00:03:19.340
+From a workflow to an Engineering Agent.
+
+00:03:19.360 --> 00:03:22.390
+Engineering knowledge
+doesn't just produce answers.
+
+00:03:22.410 --> 00:03:25.980
+It becomes something the whole
+organization can build on.
+
+00:03:26.000 --> 00:03:27.810
+PI Probaligence.
+
+00:03:27.830 --> 00:03:30.600
+Engineering intelligence, built to scale.
+
+00:03:30.620 --> 00:03:34.660
+Explore what your team can
+build at probaligence.com.
