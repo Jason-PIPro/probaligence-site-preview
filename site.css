@@ -145,6 +145,26 @@
     transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
 }
 @media (prefers-reduced-motion:reduce){.nav-reveal{transition:none!important;transform:none!important}}
+/* The landing bar shows from the first paint (Jason, 2026-12-02: "update the landing page
+   so the top banner always shows not just on scroll"). From 961px up this one block
+   switches the reveal off: the header has the scrolled header's backdrop at the top of
+   the page too, because the links are unreadable on a bright frame of the footage (see
+   the :focus-within rule further up), the nav is shown, and the burger, which has nothing
+   left to open, is gone. The partner badge is gone from this row as well: the nav and the
+   badge cannot share it (31px to spare from 1280px up, the badge needs about 170px). The
+   phone header, under 961px, is as it was and keeps the badge; the footer repeats it.
+   Everything the reveal needs stays in place, here, in index.html and in site.js, so
+   taking this block out brings the bare landing header back as it was. */
+@media (min-width:961px){
+  .site-header[data-nav-reveal]{background:rgba(6,6,7,.78);border-bottom:1px solid rgba(255,255,255,.08);
+    -webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px)}
+  .site-header[data-nav-reveal] .nav{opacity:1;pointer-events:auto;transform:none;transition:none}
+  .site-header[data-nav-reveal] .brand-partner{display:none}
+  .site-header[data-nav-reveal] .nav-reveal{display:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  @media (min-width:961px){.site-header[data-nav-reveal]{background:rgba(6,6,7,.97)}}
+}
 .nav-inner{max-width:1280px;margin:0 auto;padding:0 24px;height:68px;
   display:flex;align-items:center;justify-content:space-between;gap:24px}
 .skip-link{position:absolute;left:16px;top:-60px;background:var(--amber);color:#000;
