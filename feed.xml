@@ -7,7 +7,14 @@
 <description>Company news and evergreen guides on surrogate modeling, coating development, and chemical process scale-up, written to explain the methods plainly.</description>
 <language>en</language>
 <atom:link href="https://probaligence.com/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Thu, 19 Nov 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>Three layers, one stack: how our technology fits together</title>
+<link>https://probaligence.com/news/three-layers-one-stack/</link>
+<guid isPermaLink="true">https://probaligence.com/news/three-layers-one-stack/</guid>
+<pubDate>Wed, 02 Dec 2026 12:00:00 +0000</pubDate>
+<description>How STOCHOS, STOCHOS Flow, and STOCHOS Flow Server fit together: a probabilistic model, a workflow that runs, and a tool the whole company can use.</description>
+</item>
 <item>
 <title>Our interview in Digital Engineering Magazin: probabilistic AI and AI agents</title>
 <link>https://probaligence.com/news/digital-engineering-magazin-interview/</link>
