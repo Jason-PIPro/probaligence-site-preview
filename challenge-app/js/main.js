@@ -122,17 +122,17 @@ function renderHub() {
           <div class="hub-builder-visual" aria-hidden="true">
             <div class="hbv-chain">
               <div class="hbv-node">
-                <span class="hbv-node-icon"><img src="vendor/node-icons/excel_reader.svg" alt="" /></span>
+                <span class="hbv-node-icon"><img src="vendor/node-icons-1-3/excel_reader.svg" alt="" /></span>
                 <span class="hbv-node-label">Excel Reader</span>
               </div>
               <span class="hbv-link"><span class="hbv-port"></span><span class="hbv-line"></span><span class="hbv-port"></span></span>
               <div class="hbv-node">
-                <span class="hbv-node-icon"><img src="vendor/node-icons/dimgp_fit.svg" alt="" /></span>
+                <span class="hbv-node-icon"><img src="vendor/node-icons-1-3/dimgp_fit.svg" alt="" /></span>
                 <span class="hbv-node-label">DIM-GP Fit</span>
               </div>
               <span class="hbv-link"><span class="hbv-port"></span><span class="hbv-line"></span><span class="hbv-port"></span></span>
               <div class="hbv-node">
-                <span class="hbv-node-icon"><img src="vendor/node-icons/bo_optimize.svg" alt="" /></span>
+                <span class="hbv-node-icon"><img src="vendor/node-icons-1-3/bo_optimize.svg" alt="" /></span>
                 <span class="hbv-node-label">Optimize</span>
               </div>
             </div>

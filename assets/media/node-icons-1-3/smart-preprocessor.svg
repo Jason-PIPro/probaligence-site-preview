@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" rx="6" ry="6" fill="#363B41"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(4 0)">
+    <path d="M10 12 H40 L29 26 V40 L22 44 V26 Z" stroke="#FFA726" stroke-width="2.6" fill="none"/>
+    <path d="M42 31 Q43.68 35.32 48 37 Q43.68 38.68 42 43 Q40.32 38.68 36 37 Q40.32 35.32 42 31 Z" stroke="none" stroke-width="0" fill="#FFD9A0"/>
+  </g>
+  <text x="32" y="56" xml:space="preserve" font-family="Segoe UI" font-size="8" letter-spacing="0.5" text-anchor="middle"><tspan fill="#F2F4F6" font-weight="700">SMART</tspan></text>
+</svg>

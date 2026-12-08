@@ -91,7 +91,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <div class="submenu">
           <a href="/probaligence-site-preview/science/"><b>Science overview</b></a>
           <a href="/probaligence-site-preview/how-stochos-works/"><b>How STOCHOS works</b><span>The DIM-GP model</span></a>
-          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 public tasks</span></a>
+          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 tasks and studies</span></a>
           <div class="sep"></div>
           <a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
           <a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
@@ -160,7 +160,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <div style="max-width: 820px; margin: 0px auto; text-align: center;">
           <video data-logo-video muted playsinline preload="metadata" width="1400" height="226" poster="/probaligence-site-preview/assets/media/stochos-logo-poster.webp" aria-label="STOCHOS" data-hero="" style="width: clamp(240px, 34vw, 400px); max-width: 100%; height: auto; display: block; margin: 0px auto 34px; mix-blend-mode: screen; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);"><source src="/probaligence-site-preview/assets/media/stochos-logo-dark.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-logo-dark.mp4" type="video/mp4"></video>
           <h1 style="font: 700 clamp(36px, 5.2vw, 64px) / 1.05 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.025em; max-width: 22ch; margin: 0px auto;"><span style="color: rgb(255, 176, 6);">Probabilistic AI</span> for physical systems.</h1>
-          <p data-hero="" style="margin: 24px auto 0px; color: rgb(184, 184, 178); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; max-width: 56ch; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">STOCHOS is physics AI: it learns from your simulation, measurement, and test data, predicts new variants in seconds, and puts a confidence on every output.</p>
+          <p data-hero="" style="margin: 24px auto 0px; color: rgb(184, 184, 178); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; max-width: 56ch; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">STOCHOS is physics AI: it learns from your simulation, measurement, and test data, predicts new variants in seconds, and puts a confidence on its predictions.</p>
           <p style="font: 400 12.5px / 1.5 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124); margin: 26px auto 0px;">Confidence narrows with more data and widens with less.</p>
       </div>
     </div>
@@ -188,7 +188,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <div style="max-width: 1200px; margin: 0px auto;">
       <div style="font: 500 12px / 1 &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 22px;">How it works</div>
       <h2 id="from-your-data-to-the-dim-gp-engine" style="font: 700 clamp(28px, 4.2vw, 48px) / 1.1 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em; max-width: 20ch;">From your data to the DIM-GP engine</h2>
-      <p style="margin-top: 22px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.65; max-width: 66ch;">Your data goes in, the model learns the relationships, and every prediction comes back with a confidence.</p>
+      <p style="margin-top: 22px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.65; max-width: 66ch;">Your data goes in, the model learns the relationships, and the predictions come back with a confidence.</p>
       <div class="hiw-flow">
         <div class="hiw-box"><div class="hiw-eyebrow">Start</div><div class="hiw-title">Your data</div><div class="hiw-desc">Simulation results, measurements, lab and process data, test records.</div></div>
         <div class="hiw-arrow" aria-hidden="true">&rarr;</div>
@@ -196,7 +196,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <div class="hiw-arrow" aria-hidden="true">&rarr;</div>
         <div class="hiw-box"><div class="hiw-eyebrow">What you get</div><div class="hiw-title">Predictions in seconds</div><div class="hiw-desc">Outcomes for variants and operating points you have not evaluated yet.</div></div>
         <div class="hiw-arrow" aria-hidden="true">&rarr;</div>
-        <div class="hiw-box"><div class="hiw-eyebrow">Why it matters</div><div class="hiw-title">Confidence on every output</div><div class="hiw-desc">See where the model is reliable and where another run should come next.</div></div>
+        <div class="hiw-box"><div class="hiw-eyebrow">Why it matters</div><div class="hiw-title">Confidence on the prediction</div><div class="hiw-desc">See where the model is reliable and where another run should come next.</div></div>
       </div>
 
       <div class="dg-under">
@@ -296,7 +296,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <a class="orb-sat" data-spoke="0" href="/probaligence-site-preview/surrogate-modeling/" style="left: 320px; top: 70px;"><b>Surrogate modeling</b><span>Train a fast stand-in for an expensive simulation, experiment, or process.</span></a>
         <a class="orb-sat" data-spoke="1" href="/probaligence-site-preview/uncertainty-quantification/" style="left: 537px; top: 165px;"><b>Uncertainty quantification</b><span>See where a prediction is reliable and where more data is needed.</span></a>
         <a class="orb-sat" data-spoke="2" href="/probaligence-site-preview/bayesian-optimization/" style="left: 537px; top: 355px;"><b>Bayesian optimization</b><span>Find the best design, recipe, or operating point in fewer runs.</span></a>
-        <a class="orb-sat" data-spoke="3" href="/probaligence-site-preview/generative-design/" style="left: 320px; top: 450px;"><b>Generative design</b><span>Create valid geometry variants and search them efficiently with GEN-BO.</span></a>
+        <a class="orb-sat" data-spoke="3" href="/probaligence-site-preview/generative-design/" style="left: 320px; top: 450px;"><b>Generative design</b><span>Create plausible geometry variants and search them efficiently with GEN-BO.</span></a>
         <a class="orb-sat" data-spoke="4" href="/probaligence-site-preview/sensitivity-analysis/" style="left: 104px; top: 355px;"><b>Sensitivity analysis</b><span>Rank the variables that actually drive the outcome.</span></a>
         <a class="orb-sat" data-spoke="5" href="/probaligence-site-preview/multi-fidelity-modeling/" style="left: 104px; top: 165px;"><b>Multi-fidelity modeling</b><span>Fuse many cheap simulations with few precise tests in one model.</span></a>
       </div>

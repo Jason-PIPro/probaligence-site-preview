@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" rx="6" ry="6" fill="#363B41"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 3.5)">
+    <path d="M12 16 L46 16" stroke="#C98A3E" stroke-width="2.2" fill="none"/>
+    <path d="M18 16 L34 16" stroke="#FFD9A0" stroke-width="3.4" fill="none"/>
+    <path d="M12 28 L46 28" stroke="#C98A3E" stroke-width="2.2" fill="none"/>
+    <path d="M24 28 L44 28" stroke="#FFD9A0" stroke-width="3.4" fill="none"/>
+    <path d="M12 40 L46 40" stroke="#C98A3E" stroke-width="2.2" fill="none"/>
+    <path d="M14 40 L28 40" stroke="#FFD9A0" stroke-width="3.4" fill="none"/>
+  </g>
+  <text x="32" y="56" xml:space="preserve" font-family="Segoe UI" font-size="8" letter-spacing="0.5" text-anchor="middle"><tspan fill="#F2F4F6" font-weight="700">INIT</tspan></text>
+</svg>

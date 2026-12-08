@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" rx="6" ry="6" fill="#363B41"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 1)">
+    <path d="M12 10 V44 H48" stroke="#C98A3E" stroke-width="2.2" fill="none"/>
+    <path d="M14 38 C20 36 24 24 30 24 C36 24 38 34 46 34" stroke="#FFA726" stroke-width="2.4" fill="none"/>
+    <path d="M34 14 L34 22" stroke="#FFD9A0" stroke-width="2.0" fill="none"/>
+    <path d="M37.2 18.0 L34 22 L30.8 18.0" stroke="#FFD9A0" stroke-width="2.0" fill="none"/>
+    <circle cx="34" cy="27" r="3.4" fill="#363B41" stroke="#FFD9A0" stroke-width="2.2"/>
+  </g>
+  <text x="32" y="56" xml:space="preserve" font-family="Segoe UI" font-size="8" letter-spacing="0.5" text-anchor="middle"><tspan fill="#F2F4F6" font-weight="700">NEXT</tspan></text>
+</svg>

@@ -125,7 +125,9 @@ const DEFAULT_RATIO = 0.7;
 // STOCHOS is still unsure about, rather than leaning hard either way.
 const DEFAULT_KAPPA = 1.4;
 
-const IC = 'vendor/node-icons/';
+// Flow 1.3.0 swap (2026-12-03): the node icons are the 1.3.0 set; each SVG is the
+// whole tile (dark rounded square with its own tag), so the card shows it edge to edge.
+const IC = 'vendor/node-icons-1-3/';
 const NW = 78, NH = 72; // .snode wrapper footprint (matches ghost slot sizing + label spacing)
 // PORT FIX (v4): the actual .snode-card visual tile is 66x66 (see .sf-app
 // .snode-card in styles.css), centered via margin:auto inside the NW-wide
@@ -135,7 +137,18 @@ const NW = 78, NH = 72; // .snode wrapper footprint (matches ghost slot sizing +
 // wire endpoint drifts off the visible dot -- that mismatch (ports positioned
 // against the wrong, wider box) was the root cause of the "detached out-port
 // dot" / "half-clipped in-port" bug Jason flagged.
-const CARD_W = 66, CARD_H = 66;
+// Flow 1.3.0 swap: the tile is 58x58 (the 1.3.0 tile is smaller than 1.2's); the
+// skin block in the injected CSS below sets .snode-card to the same size.
+const CARD_W = 58, CARD_H = 58;
+
+// Flow 1.3.0 port types: ports and wires take the colour of their data type, as in
+// the 1.3.0 canvas (arrays blue, models magenta, the BO object orange, callables grey).
+function portType(label) {
+  if (label === 'models') return 'models';
+  if (label === 'bayesian_opt' || label === 'bo_obj') return 'bo';
+  if (label === 'evaluator' || label === 'true_evaluator') return 'call';
+  return 'array';
+}
 
 // Graph layout (v4): with the docked Surface/Web-app viewer removed there is
 // nothing left to dodge, so the layout breathes across the freed canvas at the
@@ -194,7 +207,7 @@ const NODE_BADGE = {
 // Per-industry branch node identity, used only if a story is missing `branch`
 // (defensive fallback; every story defines its own). Real node names only.
 const BRANCH_FALLBACK = {
-  paint: { node: 'dist_cor', icon: 'plot_bar', label: 'Correlations', kind: 'correlation', badge: 'COR',
+  paint: { node: 'dist_cor', icon: 'dist_cor', label: 'Correlations', kind: 'correlation', badge: 'COR',
     ins: ['X', 'Y'], outs: ['dist_cor'],
     edges: [{ from: 'readerX', fromPort: 0, to: 'branch', toPort: 0 }, { from: 'readerY', fromPort: 0, to: 'branch', toPort: 1 }],
     title: 'Read the property trade-offs', why: 'dist_cor reads the lab data directly.',
@@ -204,11 +217,19 @@ const BRANCH_FALLBACK = {
     edges: [{ from: 'split', fromPort: 0, to: 'branch', toPort: 0 }, { from: 'fit', fromPort: 0, to: 'branch', toPort: 1 }],
     title: 'Rank what drives the result', why: 'Sobol Indices decomposes the variance in the trained surface.',
     story: 'The longest bar is the lever worth turning first.', changed: 'The tornado bars rank each input.' },
-  engineering: { node: 'bayesian_opt_optimize', icon: 'bo_optimize', label: 'BO Optimize', kind: 'pareto', badge: 'PARETO',
+  engineering: { node: 'bayesian_opt_optimize', icon: 'bo_optimize', label: 'Optimize', kind: 'pareto', badge: 'PARETO',
     ins: ['bo_obj', 'true_evaluator'], outs: ['X', 'Y', 'models'],
     edges: [{ from: 'boInit', fromPort: 0, to: 'branch', toPort: 0 }, { from: 'solver', fromPort: 0, to: 'branch', toPort: 1 }],
     title: 'Map the Pareto trade-off', why: 'BO Optimize runs the automatic loop directly against the connected solver.',
     story: 'The front is the set of best compromises.', changed: 'The front shows every Pareto-optimal design.' },
+};
+
+// Flow 1.3.0 swap: per branch node, the 1.3.0 icon and (when the story uses the
+// old 1.2 palette name, `from`) the 1.3.0 palette name.
+const FLOW13_BRANCH = {
+  dist_cor: { icon: 'dist_cor', from: 'Correlations', label: 'Distance Correlation' },
+  sobol_indices: { icon: 'sobol_indices' },
+  bayesian_opt_optimize: { icon: 'bo_optimize', from: 'BO Optimize', label: 'Optimize' },
 };
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -426,6 +447,311 @@ const DASH = '';  // size/value placeholder; no em or en dashes per the studio s
 .sf-app svg.sf-edges { z-index: 1; }
 .sf-app .studio-ghost { z-index: 1; }
 .sf-app .snode { z-index: 2; }
+
+/* ================================================================
+   FLOW 1.3.0 SKIN (2026-12-03). The builder now looks like the
+   STOCHOS Flow 1.3.0 window (screenshots 03, 05, 06, 09, 18 in
+   08_media-library/screenshots/stochos-flow-1-3-0/). Look only:
+   behaviour, copy, the phone redirect and the motion guards are
+   untouched. The SF badge (.sf-logo) keeps its own rule above.
+   ================================================================ */
+.sf-app {
+  --sf13-bg: #1e1e1e;      /* canvas, console */
+  --sf13-panel: #252526;   /* palette */
+  --sf13-chrome: #2b2b2b;  /* menubar, toolbar, dock head, agent panel */
+  --sf13-line: #3c3c3c;
+  --sf13-ink: #e0e0e0;
+  --sf13-muted: #9a9a9a;
+  --sf13-array: #4a90e2;
+  --sf13-models: #d64fd6;
+  --sf13-bo: #f0962e;
+  --sf13-call: #9a9a9a;
+  --sf13-run: #f5c518;
+  --sf13-done: #4caf50;
+  --sf-canvas: #1e1e1e;
+}
+
+/* chrome: menubar and flat outline toolbar */
+.sf-app .sf-menubar { background: var(--sf13-chrome); color: var(--sf13-ink); border-bottom-color: var(--sf13-line); }
+.sf-app .sf-menubar > span { color: var(--sf13-ink); border-radius: 3px; padding: 0 9px; }
+.sf-app .sf-menubar .sf-menu-agent { color: var(--sf13-ink); }
+.sf-app .sf-toolbar { background: var(--sf13-chrome); border-bottom-color: var(--sf13-line); gap: 2px; height: 38px; }
+.sf-app .sf-tool,
+.sf-app .sf-tool.sf-play,
+.sf-app .sf-tool.sf-stop,
+.sf-app .sf-tool.sf-save,
+.sf-app .sf-tool.sf-export {
+  width: 30px; height: 30px; border-radius: 4px;
+  background: transparent; border: 1px solid transparent; color: var(--sf13-ink);
+  box-shadow: none; filter: none;
+}
+.sf-app .sf-tool:hover,
+.sf-app .sf-tool.sf-play:hover,
+.sf-app .sf-tool.sf-stop:hover,
+.sf-app .sf-tool.sf-save:hover,
+.sf-app .sf-tool.sf-export:hover {
+  background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.10);
+  box-shadow: none; filter: none; transform: none;
+}
+.sf-app .sf-tool:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 1px; }
+.sf-app .sf-tool svg { width: 22px; height: 22px; display: block; pointer-events: none; }
+
+/* canvas: flat grey, no dot grid */
+.sf-app .sf-center { background: var(--sf13-bg); }
+.sf-app .sf-canvas { background: var(--sf13-bg); }
+
+/* node tile: the 1.3 SVG is the tile, thin light border */
+.sf-app .snode-card {
+  width: 58px; height: 58px; border-radius: 8px;
+  background: #363B41; border: 1px solid rgba(255,255,255,0.38);
+  box-shadow: none;
+}
+.sf-app .snode-card img { width: 100%; height: 100%; border-radius: 7px; display: block; }
+/* the 1.3 icons carry their own tag text, so the old baked tag stays in
+   the DOM for assistive tech and tests but is not drawn */
+.sf-app .snode-tag {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+/* except the split ratio, which the visitor sets: it stays visible as a small pill on the tile's top edge */
+.sf-app .snode[data-id="split"] .snode-tag {
+  width: auto; height: auto; margin: 0; overflow: visible; clip: auto; clip-path: none;
+  top: -9px; left: 50%; right: auto; bottom: auto; transform: translateX(-50%); z-index: 2; padding: 1px 6px;
+  font: 600 9px/1.3 'IBM Plex Mono', monospace; color: #ffd58a; background: #2a2a2d;
+  border: 1px solid #4a4a4e; border-radius: 8px;
+}
+.sf-app .snode.running .snode-card { border-color: var(--sf13-run); box-shadow: none; }
+.sf-app .snode.running .snode-card::after { content: none; animation: none; }
+.sf-app .snode.done .snode-card { border-color: var(--sf13-done); box-shadow: none; }
+
+/* status dot, top right inside the tile: ring = not run, yellow ... =
+   running, green check = done (pictures 04, 05, 06) */
+.sf-app .snode-badge {
+  right: 3px; top: 3px; width: 12px; height: 12px;
+  opacity: 1; transform: none; box-shadow: none;
+  background: rgba(30,30,30,0.55); border: 1.5px solid #a8a8a8; box-sizing: border-box;
+  font-size: 8px; line-height: 1; color: #fff; z-index: 3;
+}
+.sf-app .snode-badge .snode-check { display: none; }
+.sf-app .snode-badge::after {
+  content: ""; width: 3px; height: 3px; border-radius: 50%; background: #a8a8a8;
+}
+.sf-app .snode.running .snode-badge { background: var(--sf13-run); border-color: var(--sf13-run); }
+.sf-app .snode.running .snode-badge::after {
+  content: "..."; width: auto; height: auto; background: none; border-radius: 0;
+  color: #1e1e1e; font: 700 7px/1 var(--sans, sans-serif); letter-spacing: -0.5px; margin-top: -3px;
+}
+.sf-app .snode.done .snode-badge { background: var(--sf13-done); border-color: var(--sf13-done); opacity: 1; transform: none; }
+.sf-app .snode.done .snode-badge::after { content: none; }
+.sf-app .snode.done .snode-badge .snode-check { display: block; font-size: 8px; font-weight: 700; color: #fff; }
+
+/* ports: small rounded bars; an open port is a grey outline, a linked one
+   fills with its type colour */
+.sf-app .snode .port {
+  width: 6px; height: 11px; border-radius: 3px;
+  background: var(--sf13-bg); border: 1.5px solid #8a8a8a; box-sizing: border-box;
+  box-shadow: none;
+}
+.sf-app .snode .port[data-role="in"] { box-shadow: none; }
+.sf-app .snode.done .port { background: var(--sf13-bg); }
+.sf-app .snode .port.linked[data-type="array"],
+.sf-app .snode.done .port.linked[data-type="array"] { background: var(--sf13-array); border-color: var(--sf13-array); }
+.sf-app .snode .port.linked[data-type="models"],
+.sf-app .snode.done .port.linked[data-type="models"] { background: var(--sf13-models); border-color: var(--sf13-models); }
+.sf-app .snode .port.linked[data-type="bo"],
+.sf-app .snode.done .port.linked[data-type="bo"] { background: var(--sf13-bo); border-color: var(--sf13-bo); }
+.sf-app .snode .port.linked[data-type="call"],
+.sf-app .snode.done .port.linked[data-type="call"] { background: var(--sf13-call); border-color: var(--sf13-call); }
+.sf-app .snode .port.compatible {
+  background: #fff; border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.16);
+  transform: translate(-50%, -50%) scale(1.35);
+  animation: sf13PortPulse 1.1s ease-in-out infinite;
+}
+@keyframes sf13PortPulse {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(255,255,255,0.12); }
+  50%      { box-shadow: 0 0 0 5px rgba(255,255,255,0.22); }
+}
+
+/* label: light text in a dark box under the tile, never cut off */
+.sf-app .snode-label {
+  display: block; position: relative; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: 150px; margin-top: 6px;
+  padding: 2px 6px; border-radius: 4px; background: #111;
+  font-size: 10.5px; line-height: 1.3; font-weight: 500; color: #d0d0d0;
+  overflow: visible; text-overflow: clip;
+}
+
+/* wires: thin, orthogonal, coloured by the data they carry */
+.sf-app svg.sf-edges .edge { stroke: var(--sf13-array); stroke-width: 1.6; opacity: 0.4; filter: none; }
+.sf-app svg.sf-edges .edge[data-type="models"] { stroke: var(--sf13-models); }
+.sf-app svg.sf-edges .edge[data-type="bo"] { stroke: var(--sf13-bo); }
+.sf-app svg.sf-edges .edge[data-type="call"] { stroke: var(--sf13-call); }
+.sf-app svg.sf-edges .edge.hot { stroke-width: 1.6; opacity: 1; filter: none; animation: none; stroke-dasharray: none; }
+.sf-app svg.sf-edges .edge.hot[data-type="array"] { stroke: var(--sf13-array); }
+.sf-app svg.sf-edges .edge.hot[data-type="models"] { stroke: var(--sf13-models); }
+.sf-app svg.sf-edges .edge.hot[data-type="bo"] { stroke: var(--sf13-bo); }
+.sf-app svg.sf-edges .edge.hot[data-type="call"] { stroke: var(--sf13-call); }
+.sf-app svg.sf-edges .edge.running { opacity: 1; stroke-width: 1.8; filter: none; stroke-dasharray: 5 6; animation: dash 0.55s linear infinite; }
+.sf-app svg.sf-edges .edge.running[data-type="array"] { stroke: var(--sf13-array); }
+.sf-app svg.sf-edges .edge.running[data-type="models"] { stroke: var(--sf13-models); }
+.sf-app svg.sf-edges .edge.running[data-type="bo"] { stroke: var(--sf13-bo); }
+.sf-app svg.sf-edges .edge.running[data-type="call"] { stroke: var(--sf13-call); }
+.sf-app svg.sf-edges .packet { fill: var(--sf13-array); filter: none; }
+.sf-app svg.sf-edges .packet[data-type="models"] { fill: var(--sf13-models); }
+.sf-app svg.sf-edges .packet[data-type="bo"] { fill: var(--sf13-bo); }
+.sf-app svg.sf-edges .packet[data-type="call"] { fill: var(--sf13-call); }
+.sf-app svg.sf-edges .wire-drag { stroke: #cfcfcf; stroke-width: 1.6; filter: none; }
+
+/* ghost slots: neutral grey on the grey canvas */
+.sf-app .studio-ghost { border: 1px dashed rgba(255,255,255,0.22); border-radius: 8px; background: rgba(255,255,255,0.02); }
+.sf-app .ghost-label { color: #8a8a8a; }
+.sf-app .studio-ghost.want { border-color: rgba(255,255,255,0.5); animation: sf13GhostPulse 1.7s ease-in-out infinite; }
+.sf-app .studio-ghost.want .ghost-label { color: #d8d8d8; }
+.sf-app .studio-ghost.target {
+  border-color: #e0e0e0; border-style: solid; background: rgba(255,255,255,0.05);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.10); animation: none;
+}
+@keyframes sf13GhostPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); }
+  50%      { box-shadow: 0 0 0 4px rgba(255,255,255,0.07); }
+}
+.sf-app .pal-fly { background: #2d2d2d; border-color: rgba(255,255,255,0.3); box-shadow: 0 12px 30px -10px #000; }
+
+/* the Data types pill, bottom left of the canvas */
+.sf-app .sf-dtypes { position: absolute; left: 10px; bottom: 10px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.sf-app .sf-dtypes-pill {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  padding: 4px 10px; border-radius: 12px; border: 1px solid var(--sf13-line);
+  background: var(--sf13-chrome); color: var(--sf13-ink); font: 500 11px/1.2 var(--sans, sans-serif);
+}
+.sf-app .sf-dtypes-pill:hover { background: #333; }
+.sf-app .sf-dtypes-pill:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 1px; }
+.sf-app .sf-dtypes-tri { font-size: 9px; color: var(--sf13-muted); transition: transform 0.15s; }
+.sf-app .sf-dtypes.open .sf-dtypes-tri { transform: rotate(90deg); }
+.sf-app .sf-dtypes-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sf13-muted); }
+.sf-app .sf-dtypes-legend {
+  order: -1; display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 6px 10px; border-radius: 8px;
+  border: 1px solid var(--sf13-line); background: var(--sf13-chrome); color: var(--sf13-ink);
+  font: 400 11px/1.2 var(--mono, monospace);
+}
+.sf-app .sf-dtypes-legend[hidden] { display: none; }
+.sf-app .sf-dtypes-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.sf-app .sf-dtypes-legend i { width: 6px; height: 11px; border-radius: 3px; display: inline-block; }
+.sf-app .sf-dtypes-legend i.t-array { background: var(--sf13-array); }
+.sf-app .sf-dtypes-legend i.t-models { background: var(--sf13-models); }
+.sf-app .sf-dtypes-legend i.t-bo { background: var(--sf13-bo); }
+.sf-app .sf-dtypes-legend i.t-call { background: var(--sf13-call); }
+
+/* palette */
+.sf-app .sf-palette { background: var(--sf13-panel); border-right-color: var(--sf13-line); }
+.sf-app .sf13-search { display: flex; align-items: center; gap: 6px; }
+.sf-app .sf13-search .sf-search-input {
+  flex: 1 1 auto; min-width: 0; padding: 6px 8px; border-radius: 4px;
+  background: #1e1e1e; border-color: var(--sf13-line); font-size: 11.5px;
+}
+.sf-app .sf13-search .sf-search-input:focus { border-color: #8ab4f8 !important; }
+.sf-app .sf13-folder {
+  flex: none; width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer;
+  border-radius: 4px; border: 1px solid var(--sf13-line); background: #333;
+}
+.sf-app .sf13-folder:hover { background: #3d3d3d; }
+.sf-app .sf13-folder svg { width: 16px; height: 16px; display: block; pointer-events: none; }
+.sf-app .sf-palbtn {
+  border-radius: 4px; border-color: #4a4a4a; background: #3a3a3a; color: var(--sf13-ink);
+  font-size: 11.5px; padding: 5px 6px;
+}
+.sf-app .sf-palbtn:hover { background: #454545; border-color: #5a5a5a; }
+.sf-app .pal-cat { color: #f0f0f0; font-weight: 700; font-size: 12.5px; margin: 10px 2px 3px; gap: 6px; }
+.sf-app .pal-tri { color: #cfcfcf; font-size: 10px; }
+.sf-app .pal-node { padding: 4px 8px 4px 14px; gap: 7px; border-radius: 3px; color: #dcdcdc; font-size: 12px; }
+.sf-app .pal-node:hover { background: rgba(255,255,255,0.06); }
+.sf-app .pal-node img { width: 16px; height: 16px; border-radius: 3px; }
+.sf-app .pal-sub { color: #9a9a9a; font-size: 11px; margin-right: 0; }
+.sf-app .pal-robot { color: var(--sf13-bo); font-size: 11px; margin-left: 2px; }
+.sf-app .sf13-blank-icon {
+  flex: none; width: 16px; height: 16px; border-radius: 3px; box-sizing: border-box;
+  background: #363B41; border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* bottom panel */
+.sf-app .sf-dock { background: var(--sf13-bg); border-top-color: var(--sf13-line); }
+.sf-app .sf-dock-head { background: var(--sf13-chrome); border-bottom-color: var(--sf13-line); padding: 5px 10px; }
+.sf-app .sf-dock-title { color: var(--sf13-ink); font-weight: 600; }
+.sf-app .sf-workdir b { color: var(--sf13-ink); }
+.sf-app .sf-dock-btn { border-radius: 3px; background: #3a3a3a; border-color: #4a4a4a; color: var(--sf13-ink); }
+.sf-app .sf-dock-btn:hover { background: #454545; border-color: #5a5a5a; }
+.sf-app .sf-console { background: var(--sf13-bg); color: #d4d4d4; }
+.sf-app .sf-prompt { background: var(--sf13-bg); border-top-color: #2a2a2a; }
+.sf-app .sf-prompt-mark { color: var(--sf13-muted); }
+.sf-app .sf-vars thead th { background: var(--sf13-chrome); border-bottom-color: var(--sf13-line); }
+.sf-app .sf-vars td.type { color: #9cdcfe; }
+.sf-app .sf-dock-tabs { background: var(--sf13-chrome); border-top-color: var(--sf13-line); gap: 0; padding: 0 4px; height: 28px; }
+.sf-app .sf-dock-tabs .sf-tab { padding: 0 12px; height: 100%; display: inline-flex; align-items: center; border-bottom: none; border-radius: 0; }
+.sf-app .sf-dock-tabs .sf-tab.on { background: #3a3a3a; color: #fff; border-bottom: none; }
+
+/* agent panel */
+.sf-app .sf-agent { background: var(--sf13-chrome); border-left-color: var(--sf13-line); color: var(--sf13-ink); }
+.sf-app .sfg-head { border-bottom-color: var(--sf13-line); color: var(--sf13-ink); }
+.sf-app .sfg-agent-dot { background: var(--sf13-done); box-shadow: none; }
+.sf-app .sfg-chat::-webkit-scrollbar-thumb { background: #4a4a4a; border-color: var(--sf13-chrome); }
+.sf-app .chat-msg-title { color: var(--sf13-muted); }
+.sf-app .chat-msg.agent .chat-msg-body { background: transparent; border: none; padding: 2px 2px; color: #dedede; border-radius: 0; }
+.sf-app .chat-msg.user .chat-msg-body { background: #3a3f4a; border: none; color: #eceff4; border-radius: 8px; }
+.sf-app .chat-msg.result .chat-msg-body { background: #232323; border: 1px solid var(--sf13-line); color: var(--sf13-ink); border-radius: 8px; padding: 9px 12px; }
+.sf-app .chat-msg.typing .chat-msg-body { background: transparent; border: none; padding: 4px 2px; }
+.sf-app .chat-typing i { background: var(--sf13-muted); }
+.sf-app .result-metrics .rm b { color: #f0f0f0; }
+.sf-app .result-legend .lg-row b { color: #f0f0f0; }
+.sf-app .result-callout { border-left-color: #6a6a6a; }
+.sf-app .result-chart { background: var(--sf13-bg); border-color: var(--sf13-line); }
+.sf-app .sfg-presets { border-top-color: var(--sf13-line); padding: 8px 12px 6px; gap: 6px; }
+.sf-app .chat-chip {
+  border-radius: 6px; border: 1px solid #4a4a4a; background: #333; color: var(--sf13-ink);
+  font-weight: 500;
+}
+.sf-app .chat-chip:hover { background: #3d3d3d; border-color: #6a6a6a; }
+.sf-app .chat-chip:focus-visible { outline: 2px solid #8ab4f8; outline-offset: 1px; }
+/* the 1.3 input box, drawn for the look only: the demo answers through the
+   chips above and never pretends to take free text */
+.sf-app .sfg-input { flex: none; padding: 4px 12px 12px; pointer-events: none; -webkit-user-select: none; user-select: none; }
+.sf-app .sfg-input-box {
+  min-height: 40px; box-sizing: border-box; padding: 8px 10px; border-radius: 8px 8px 0 0;
+  border: 1px solid #555; border-bottom: none; background: #252525;
+  font-size: 11.5px; color: #8a8a8a;
+}
+.sf-app .sfg-input-row {
+  display: flex; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 0 0 8px 8px;
+  border: 1px solid #555; border-top: none; background: #252525;
+  font-size: 11px; color: #bdbdbd;
+}
+.sf-app .sfg-in-btn { width: 18px; text-align: center; color: #bdbdbd; font-weight: 600; }
+.sf-app .sfg-in-chip { padding: 1px 7px; border-radius: 9px; background: #3a3a3a; color: #d0d0d0; }
+.sf-app .sfg-in-ring { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #8a8a8a; box-sizing: border-box; }
+.sf-app .sfg-in-ask { margin-left: auto; color: #d0d0d0; white-space: nowrap; }
+.sf-app .sfg-in-send {
+  width: 26px; height: 24px; border-radius: 5px; background: #e8571e;
+  display: grid; place-items: center; flex: none;
+}
+.sf-app .sfg-in-send svg { width: 14px; height: 14px; display: block; }
+
+/* canvas popover: neutral frame */
+.sf-app .node-popover { background: rgba(37,37,38,0.98); border-color: #4a4a4a; }
+.sf-app .popover-title { color: #f0f0f0; }
+
+/* narrow widths: keep the skin readable as the grid collapses */
+@media (max-width: 1100px) {
+  .sf-app .sf-agent { border-top-color: var(--sf13-line); }
+  .sf-app .sfg-input { padding: 4px 10px 10px; }
+}
+@media (max-width: 720px) {
+  .sf-app .sf-menubar > span { padding: 0 7px; }
+  .sf-app .sf-dtypes-legend { max-width: 220px; }
+}
+@media (max-width: 480px) {
+  .sf-app .sfg-in-ask { display: none; }
+  .sf-app .snode-label { max-width: 110px; white-space: normal; text-align: center; }
+}
 `;
   document.head.appendChild(s);
 }());
@@ -625,26 +951,35 @@ export async function mountStudio(root) {
         <span class="sf-winctl"><i class="sf-min"></i><i class="sf-max"></i><i class="sf-close"></i></span>
       </div>
       <div class="sf-menubar">
-        <span>File</span><span>Scene</span><span>View</span><span>Tools</span><span>Help</span><span class="sf-menu-agent">Agent</span>
+        <span>File</span><span>Scene</span><span>Run</span><span>View</span><span>Tools</span><span class="sf-menu-agent">Agent</span><span>Help</span>
       </div>
       <div class="sf-toolbar">
         <span class="sf-drag-handle"></span>
-        <button class="sf-tool sf-play" id="btnRun" title="Run">&#9654;</button>
-        <button class="sf-tool sf-stop" id="btnStop" title="Stop">&#9632;</button>
-        <button class="sf-tool sf-save" id="btnSave" title="Save">&#128190;</button>
-        <button class="sf-tool sf-export" id="btnExport" title="Export">&#11123;</button>
+        <button class="sf-tool sf-play" id="btnRun" title="Run" aria-label="Run"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="#4caf50" stroke-width="1.6"/><path d="M8.2 6.8 L13.4 10 L8.2 13.2 Z" fill="#4caf50"/></svg></button>
+        <button class="sf-tool sf-stop" id="btnStop" title="Stop" aria-label="Stop"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="#9a9a9a" stroke-width="1.6"/><rect x="7.4" y="7.4" width="5.2" height="5.2" rx="0.8" fill="#9a9a9a"/></svg></button>
+        <button class="sf-tool sf-save" id="btnSave" title="Save" aria-label="Save"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3.5 H13.5 L16.5 6.5 V16.5 H4 Z" fill="none" stroke="#e05555" stroke-width="1.5" stroke-linejoin="round"/><rect x="6.6" y="3.8" width="6" height="3.6" fill="none" stroke="#e05555" stroke-width="1.3"/><rect x="6.4" y="10.6" width="7.6" height="5.4" fill="none" stroke="#e05555" stroke-width="1.3"/></svg></button>
+        <button class="sf-tool sf-export" id="btnExport" title="Export" aria-label="Export"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8 H11.6 L15.2 6.4 V17.2 H5 Z" fill="none" stroke="#f0a030" stroke-width="1.5" stroke-linejoin="round"/><path d="M11.4 3 V6.6 H15" fill="none" stroke="#f0a030" stroke-width="1.3"/><path d="M7.6 10.4 H12.6 M7.6 13.2 H11" stroke="#f0a030" stroke-width="1.3" stroke-linecap="round"/></svg></button>
       </div>
       <div class="sf-main">
         <aside class="sf-palette" id="palette"></aside>
         <section class="sf-center">
           <div class="sf-canvas" id="graph">
             <svg class="sf-edges studio-edges" id="edges"></svg>
+            <div class="sf-dtypes" id="dtypes">
+            <button type="button" class="sf-dtypes-pill" id="dtypesBtn" aria-expanded="false" aria-controls="dtypesLegend"><span class="sf-dtypes-tri" aria-hidden="true">&#9656;</span><span class="sf-dtypes-dot" aria-hidden="true"></span>Data types</button>
+            <div class="sf-dtypes-legend" id="dtypesLegend" hidden>
+              <span><i class="t-array"></i>array</span>
+              <span><i class="t-models"></i>models</span>
+              <span><i class="t-bo"></i>bayesian_opt</span>
+              <span><i class="t-call"></i>evaluator</span>
+            </div>
+            </div>
           </div>
           <div class="sf-dock" id="dock">
             <div class="sf-dock-head">
-              <span class="sf-dock-title">Enhanced Python Console</span>
+              <span class="sf-dock-title">Python Console</span>
               <span class="sf-workdir">Working Dir: <b>${workDir}</b></span>
-              <span class="sf-dock-actions"><button class="sf-dock-btn" id="conClear">Clear</button><button class="sf-dock-btn" id="conSave">Save</button></span>
+              <span class="sf-dock-actions"><button class="sf-dock-btn" id="conClear">Clear</button><button class="sf-dock-btn" id="conSave">Save...</button></span>
             </div>
             <div class="sf-console studio-console" id="console"></div>
             <div class="sf-prompt"><span class="sf-prompt-mark">&gt;&gt;&gt;</span><input class="sf-prompt-input" placeholder="" readonly></div>
@@ -654,7 +989,7 @@ export async function mountStudio(root) {
               <span class="sf-tab" data-tab="vars">Variables <span class="count" id="vcount">0 variables</span></span>
               <span class="sf-tab" data-tab="connections">Connections</span>
               <span class="sf-tab" data-tab="notes">Notes</span>
-              <span class="sf-toggle-console" id="toggleConsole">Toggle Console</span>
+              <span class="sf-toggle-console" id="toggleConsole">Bottom Panel</span>
             </div>
           </div>
         </section>
@@ -662,6 +997,16 @@ export async function mountStudio(root) {
           <div class="sfg-head"><span class="sfg-agent-dot"></span> Agent</div>
           <div class="sfg-chat" id="chatScroll"></div>
           <div class="sfg-presets" id="chatPresets"></div>
+          <div class="sfg-input" aria-hidden="true">
+            <div class="sfg-input-box">Describe the workflow to build, or ask about your project...</div>
+            <div class="sfg-input-row">
+              <span class="sfg-in-btn">+</span><span class="sfg-in-btn">/</span>
+              <span class="sfg-in-chip">local</span>
+              <span class="sfg-in-ring"></span>
+              <span class="sfg-in-ask">&#9889; Ask first</span>
+              <span class="sfg-in-send"><svg viewBox="0 0 16 16"><path d="M4.5 3.6 L12.6 8 L4.5 12.4 L6 8 Z" fill="#ffffff" stroke="#ffffff" stroke-width="0.8" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
         </aside>
       </div>`;
     pickWrap.appendChild(stage);
@@ -701,6 +1046,13 @@ export async function mountStudio(root) {
     $('#btnStop').onclick = (e) => { e.preventDefault(); };
     $('#btnSave').onclick = (e) => { e.preventDefault(); };
     $('#btnExport').onclick = (e) => { e.preventDefault(); };
+    // Flow 1.3.0 canvas pill: "Data types" opens a small legend of the port colours.
+    $('#dtypesBtn').onclick = () => {
+      const lg = $('#dtypesLegend');
+      lg.hidden = !lg.hidden;
+      $('#dtypesBtn').setAttribute('aria-expanded', String(!lg.hidden));
+      $('#dtypes').classList.toggle('open', !lg.hidden);
+    };
 
     // M3 fix: track the resize listener in the outer-scoped _onResize so the
     // returned teardown (and btnBack) can always remove the exact same function.
@@ -758,6 +1110,9 @@ export async function mountStudio(root) {
     edgeDefs.forEach((d) => {
       const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
       p.setAttribute('class', 'edge');
+      // Flow 1.3.0 swap: a wire takes its source port's data-type colour.
+      const src = nodes[d.from];
+      p.setAttribute('data-type', portType(src && src.outs ? src.outs[d.fromPort] : ''));
       svg.appendChild(p);
       edgeEls.push({ from: d.from, fromPort: d.fromPort, to: d.to, toPort: d.toPort, el: p, live: false });
     });
@@ -1200,6 +1555,15 @@ export async function mountStudio(root) {
       n.el.classList.remove('running');
       n.el.classList.add('done');
       incoming.forEach((e) => { e.el.classList.add('hot'); e.live = true; });
+      // Flow 1.3.0 swap: a connected port fills with its type colour (open ports
+      // stay a grey outline, as in the 1.3.0 canvas).
+      incoming.forEach((e) => {
+        const a = nodes[e.from];
+        const outP = a && a.el && a.el.querySelectorAll('.port[data-role="out"]')[e.fromPort];
+        const inP = n.el.querySelectorAll('.port[data-role="in"]')[e.toPort];
+        if (outP) outP.classList.add('linked');
+        if (inP) inP.classList.add('linked');
+      });
       await onNodeDone(nodeId, auto);
     }
 
@@ -2070,13 +2434,15 @@ function fallbackScatter(cv, pts) {
 // can pulse whichever ones are currently placeable; the per-industry branch node
 // is always included even if it is not one of the "core" library rows below.
 function buildPalette(el, branch) {
+  // Flow 1.3.0 swap: the 1.3.0 palette head (search with the port-filter hint and
+  // a folder button at its right, then Import Node... / Export Node...; the 1.2
+  // "Open Nodes Folder" button is gone in 1.3.0).
   el.innerHTML = `
-    <div class="sf-search"><span class="sf-search-icon">&#128269;</span><input class="flow-search sf-search-input" placeholder="Search nodes..." /></div>
+    <div class="sf-search sf13-search"><input class="flow-search sf-search-input" placeholder="Search nodes... (in:/out:/type: for ports)" aria-label="Search nodes" /><button type="button" class="sf13-folder" title="Open nodes folder" aria-label="Open nodes folder"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 4.2 C1.8 3.6 2.2 3.2 2.8 3.2 H6.2 L7.6 4.6 H13.2 C13.8 4.6 14.2 5 14.2 5.6 V12 C14.2 12.6 13.8 13 13.2 13 H2.8 C2.2 13 1.8 12.6 1.8 12 Z" fill="#e0b54a"/></svg></button></div>
     <div class="sf-palbtns">
-      <button class="sf-palbtn">Export Node</button>
-      <button class="sf-palbtn">Import Node</button>
-    </div>
-    <button class="sf-palbtn sf-palbtn-wide"><span class="sf-folder">&#128193;</span> Open Nodes Folder</button>`;
+      <button class="sf-palbtn">Import Node...</button>
+      <button class="sf-palbtn">Export Node...</button>
+    </div>`;
 
   // amber-triangle categories using the real Flow category names. Each node row is
   // [data-node, label, icon, robot?, sub?]. Only icons that ship as SVGs are used.
@@ -2088,43 +2454,48 @@ function buildPalette(el, branch) {
   // node, `gen_model_fit`, reusing the closest shipped icon -- no icon file is
   // fabricated), and the classification distractor's id is fixed to the real
   // `dimgp_clf_fit` (display label unchanged).
+  // Flow 1.3.0 swap: groups in the 1.3.0 order (alphabetical) with the 1.3.0
+  // names and icons. `robot` is now the 1.3.0 orange agent mark after a smart
+  // node's name; `sub` is the 1.3.0 expand arrow before a node with variants.
+  // `icon` null draws a plain tile.
   const lib = {
+    Agents: [
+      ['agent_task', 'Custom Agent', 'custom_agent'],
+    ],
+    Deploy: [
+      ['web_app_scalar', 'Web App Scalar Export', 'web_app_scalar'],
+    ],
     Generative: [
-      ['gen_model_fit', 'Gen Model', 'dimgp_fit', false, true],
+      ['gen_model_fit', 'Gen Model', 'gen_model', false, true],
     ],
     Input: [
       ['excel_reader', 'Excel Reader', 'excel_reader'],
+      ['smart_data_loader', 'Smart Data Loader', 'smart_data_loader', true],
+    ],
+    Misc: [
+      ['python_solver', 'Python Solver', 'python_solver'],
+      ['plot_predicted_vs_observed', 'Predicted vs Observed Plot', 'plot_scatter'],
+    ],
+    Modelling: [
+      ['dimgp_regr_fit', 'Fit (dimgp_regr)', 'dimgp_fit'],
+      ['dimgp_clf_fit', 'DIM-GP Classification', 'dimgp_clf_fit', false, true],
+    ],
+    Optimization: [
+      ['bayesian_opt_init', 'Bayesian Optimization Init', 'bo_init'],
+      ['bayesian_opt_next_sample', 'Next Sample', 'bo_next'],
+      ['bayesian_opt_optimize', 'Optimize', 'bo_optimize'],
     ],
     Preprocessing: [
       ['train_test_split', 'Train/Test Split', 'train_test_split'],
       ['column_splitter', 'Column Splitter', 'column_splitter'],
     ],
-    Modelling: [
-      ['dimgp_regr_fit', 'DIM-GP Fit', 'dimgp_fit'],
-      ['dimgp_clf_fit', 'DIM-GP Classification', 'dimgp_predict', false, true],
+    Sensitivity: [
+      ['dist_cor', 'Distance Correlation', 'dist_cor'],
+      ['shap_values', 'SHAP Values', 'shap_values', false, true],
+      ['sobol_indices', 'Sobol Indices', 'sobol_indices'],
     ],
     Validation: [
-      ['pam_regr', 'PAM Validation', 'pam_regr'],
-    ],
-    Sensitivity: [
-      ['sobol_indices', 'Sobol Indices', 'sobol_indices'],
-      ['dist_cor', 'Distance Correlation', 'plot_bar'],
-      ['shap_values', 'SHAP Values', 'plot_bar', false, true],
-    ],
-    Optimization: [
-      ['bayesian_opt_init', 'BO Init', 'bo_init'],
-      ['bayesian_opt_next_sample', 'Next Sample', 'bo_next'],
-      ['bayesian_opt_optimize', 'BO Optimize', 'bo_optimize'],
-    ],
-    Deploy: [
-      ['web_app_scalar', 'Web App Export', 'smart_data_loader'],
-    ],
-    Agents: [
-      ['smart_data_loader', 'Smart Data Loader', 'smart_data_loader', true],
-    ],
-    Misc: [
-      ['python_solver', 'Python Solver', 'python_solver'],
-      ['plot_predicted_vs_observed', 'Pred vs Observed', 'plot_scatter'],
+      ['pam_regr', 'PAM Regression Score', 'pam_regr'],
     ],
   };
 
@@ -2134,12 +2505,13 @@ function buildPalette(el, branch) {
   if (!present) (lib.Sensitivity).push([branch.node, branch.label, branch.icon]);
 
   for (const cat in lib) {
-    el.insertAdjacentHTML('beforeend', `<div class="pal-cat"><span class="pal-tri">&#9656;</span>${cat}</div>`);
+    el.insertAdjacentHTML('beforeend', `<div class="pal-cat"><span class="pal-tri">&#9662;</span>${cat}</div>`);
     lib[cat].forEach(([node, label, icon, robot, sub]) => {
-      const subEl = sub ? `<span class="pal-sub">&rsaquo;</span>` : '';
-      const robotEl = robot ? `<span class="pal-robot">&#129302;</span>` : '';
+      const subEl = sub ? `<span class="pal-sub">&#9656;</span>` : '';
+      const robotEl = robot ? `<span class="pal-robot" aria-hidden="true">&#10022;</span>` : '';
+      const iconEl = icon ? `<img src="${IC}${icon}.svg" alt="">` : `<span class="sf13-blank-icon" aria-hidden="true"></span>`;
       el.insertAdjacentHTML('beforeend',
-        `<div class="pal-node" data-node="${node}">${subEl}<img src="${IC}${icon}.svg" alt="">${label}${robotEl}</div>`);
+        `<div class="pal-node" data-node="${node}">${subEl}${iconEl}<span class="pal-name">${label}</span>${robotEl}</div>`);
     });
   }
 }
@@ -2162,15 +2534,17 @@ function renderNode(n, graph) {
   let ports = '';
   n.ins.forEach((label, i) => {
     const topPct = ((i + 1) / (n.ins.length + 1) * 100).toFixed(2);
-    ports += `<span class="port" data-role="in" data-label="${label}" title="${label}" style="left:0%;top:${topPct}%"></span>`;
+    ports += `<span class="port" data-role="in" data-type="${portType(label)}" data-label="${label}" title="${label}" style="left:0%;top:${topPct}%"></span>`;
   });
   n.outs.forEach((label, i) => {
     const topPct = ((i + 1) / (n.outs.length + 1) * 100).toFixed(2);
-    ports += `<span class="port" data-role="out" data-label="${label}" title="${label}" style="left:100%;top:${topPct}%"></span>`;
+    ports += `<span class="port" data-role="out" data-type="${portType(label)}" data-label="${label}" title="${label}" style="left:100%;top:${topPct}%"></span>`;
   });
   const badge = n.badge;
   const badgeEl = badge ? `<span class="snode-tag">${badge}</span>` : '';
-  el.innerHTML = `<div class="snode-card"><img src="${IC}${n.icon}.svg" alt="">${badgeEl}${ports}<div class="snode-badge">&#10003;</div></div><div class="snode-label">${n.label || n.node}</div>`;
+  // Flow 1.3.0 swap: .snode-badge is the 1.3.0 status dot in the tile's top-right
+  // corner (a ring before the run, "..." while running, a check when done).
+  el.innerHTML = `<div class="snode-card"><img src="${IC}${n.icon}.svg" alt="">${badgeEl}${ports}<div class="snode-badge"><span class="snode-check">&#10003;</span></div></div><div class="snode-label">${n.label || n.node}</div>`;
   graph.appendChild(el);
   n.el = el;
 }
@@ -2179,7 +2553,7 @@ function renderNode(n, graph) {
 // (not the wrapper's) absolute position: the card is centred inside the NW-wide
 // .snode via a (NW-CARD_W)/2 gutter, and flush with the wrapper's top (the label
 // sits below it). CARD_W/CARD_H must match .sf-app .snode-card's real size in
-// styles.css (currently 66x66) -- see the constant's own comment above.
+// styles.css (66x66 in 1.2; 58x58 since the Flow 1.3.0 skin block) -- see the constant's own comment above.
 function port(n, kind, idx) {
   const count = kind === 'out' ? n.outN : n.inN;
   const cardLeft = n.x + (NW - CARD_W) / 2;
@@ -2202,11 +2576,19 @@ function port(n, kind, idx) {
 //     vertically-bowed S-curve that exits/enters through a FIXED minimum
 //     clearance (not a distance-derived one) and bows toward whichever side the
 //     target sits on, so it routes around instead of through.
+// Flow 1.3.0 swap: FORWARD wires are now drawn the 1.3.0 way, orthogonal (out,
+// across at the midpoint, in) with small rounded corners; the BACKWARD case keeps
+// the bowed curve below, which is what keeps it from cutting through nodes.
 function edgePath(s, t) {
   const dx = t.x - s.x;
   if (dx > 0) {
-    const off = Math.max(18, Math.min(150, dx * 0.42));
-    return `M ${s.x},${s.y} C ${s.x + off},${s.y} ${t.x - off},${t.y} ${t.x},${t.y}`;
+    const dy = t.y - s.y;
+    if (Math.abs(dy) < 1) return `M ${s.x},${s.y} L ${t.x},${t.y}`;
+    const mx = s.x + dx / 2;
+    const sg = Math.sign(dy);
+    const r = Math.min(8, dx / 2, Math.abs(dy) / 2);
+    return `M ${s.x},${s.y} L ${mx - r},${s.y} Q ${mx},${s.y} ${mx},${s.y + sg * r}`
+      + ` L ${mx},${t.y - sg * r} Q ${mx},${t.y} ${mx + r},${t.y} L ${t.x},${t.y}`;
   }
   const MIN_OFF = 30;
   const dy = t.y - s.y;
@@ -2224,8 +2606,9 @@ function packet(e, svg) {
     const len = e.el.getTotalLength ? e.el.getTotalLength() : 0;
     if (!len) { e.el.classList.remove('running'); resolve(); return; }
     const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    c.setAttribute('r', '3.6');
+    c.setAttribute('r', '3');
     c.setAttribute('class', 'packet');
+    c.setAttribute('data-type', e.el.getAttribute('data-type') || 'array');
     svg.appendChild(c);
     const t0 = performance.now(), dur = 560;
     const stepFn = (now) => {
@@ -2255,10 +2638,10 @@ function buildNodeDefs(branch) {
     readerX: { node: 'excel_reader', label: 'Inputs (X)', icon: 'excel_reader', cat: 'input', slot: 'Inputs (X)', badge: NODE_BADGE.readerX, ins: [], outs: ['X'] },
     readerY: { node: 'excel_reader', label: 'Targets (Y)', icon: 'excel_reader', cat: 'input', slot: 'Targets (Y)', badge: NODE_BADGE.readerY, ins: [], outs: ['Y'] },
     split:   { node: 'train_test_split', label: 'Train/Test Split', icon: 'train_test_split', cat: 'preprocessing', slot: 'Split', badge: NODE_BADGE.split, ins: ['X', 'Y'], outs: ['X_train', 'Y_train'] },
-    fit:     { node: 'dimgp_regr_fit', label: 'DIM-GP Fit', icon: 'dimgp_fit', cat: 'modelling', slot: 'Model', badge: NODE_BADGE.fit, ins: ['X', 'Y'], outs: ['models'] },
-    pam:     { node: 'pam_regr', label: 'PAM Validation', icon: 'pam_regr', cat: 'validation', slot: 'Validation', badge: NODE_BADGE.pam, ins: ['X_train', 'Y_train', 'models'], outs: ['pam_scores'] },
-    boInit:  { node: 'bayesian_opt_init', label: 'BO Init', icon: 'bo_init', cat: 'optimization', slot: 'BO Init', badge: NODE_BADGE.boInit, ins: [], outs: ['bayesian_opt'] },
-    webapp:  { node: 'web_app_scalar', label: 'Web App Export', icon: 'smart_data_loader', cat: 'misc', slot: 'Web app', badge: NODE_BADGE.webapp, ins: ['models', 'X', 'Y'], outs: [] },
+    fit:     { node: 'dimgp_regr_fit', label: 'Fit (dimgp_regr)', icon: 'dimgp_fit', cat: 'modelling', slot: 'Model', badge: NODE_BADGE.fit, ins: ['X', 'Y'], outs: ['models'] },
+    pam:     { node: 'pam_regr', label: 'PAM Regression Score', icon: 'pam_regr', cat: 'validation', slot: 'Validation', badge: NODE_BADGE.pam, ins: ['X_train', 'Y_train', 'models'], outs: ['pam_scores'] },
+    boInit:  { node: 'bayesian_opt_init', label: 'Bayesian Optimization Init', icon: 'bo_init', cat: 'optimization', slot: 'BO Init', badge: NODE_BADGE.boInit, ins: [], outs: ['bayesian_opt'] },
+    webapp:  { node: 'web_app_scalar', label: 'Web App Scalar Export', icon: 'web_app_scalar', cat: 'misc', slot: 'Web app', badge: NODE_BADGE.webapp, ins: ['models', 'X', 'Y'], outs: [] },
   };
   if (automatic) {
     defs.solver = { node: 'python_solver', label: 'Python Solver', icon: 'python_solver', cat: 'misc', slot: 'Simulation', badge: NODE_BADGE.solver, ins: [], outs: ['evaluator'] };
@@ -2303,8 +2686,13 @@ function buildEdgeDefs(branch) {
 function resolveBranch(story, domain) {
   const fb = BRANCH_FALLBACK[domain] || BRANCH_FALLBACK.engineering;
   const b = story.branch || {};
+  const node = b.node || fb.node;
+  // Flow 1.3.0 swap: the node's 1.3.0 icon and palette name win over the story's
+  // older ones (the stories stay as written; the demo's role labels such as
+  // "Correlations" are kept).
+  const v13 = FLOW13_BRANCH[node] || {};
   return {
-    node: b.node || fb.node, icon: b.icon || fb.icon, label: b.label || fb.label, kind: b.kind || fb.kind,
+    node, icon: v13.icon || b.icon || fb.icon, label: (v13.label && (b.label || fb.label) === v13.from) ? v13.label : (b.label || fb.label), kind: b.kind || fb.kind,
     badge: b.badge || fb.badge, ins: b.ins || fb.ins, outs: b.outs || fb.outs, edges: b.edges || fb.edges,
     title: b.title || '', why: b.why || '', story: b.story || '', changed: b.changed || '',
   };

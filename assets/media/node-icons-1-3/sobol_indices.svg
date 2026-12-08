@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="0" y="0" width="64" height="64" rx="6" ry="6" fill="#363B41"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 0)">
+    <circle cx="30" cy="28" r="13" fill="#363B41" stroke="#C98A3E" stroke-width="6"/>
+    <path d="M30 15 A13 13 0 0 1 41.3 34.5" stroke="#FFD9A0" stroke-width="6" fill="none"/>
+    <path d="M41.3 34.5 A13 13 0 0 1 24.0 39.6" stroke="#FFA726" stroke-width="6" fill="none"/>
+  </g>
+  <text x="32" y="56" xml:space="preserve" font-family="Segoe UI" font-size="8" letter-spacing="0.5" text-anchor="middle"><tspan fill="#F2F4F6" font-weight="700">SOBOL</tspan></text>
+</svg>

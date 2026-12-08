@@ -9,7 +9,7 @@
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
 <title>Global Sensitivity Analysis and Sobol Indices | PI Probaligence</title><meta name="description" content="Sensitivity analysis ranks which inputs actually drive an output: global vs local, with Sobol indices, SHAP, DGSM, and correlation, computed by STOCHOS."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/sensitivity-analysis/"><meta property="og:type" content="article"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="Global Sensitivity Analysis and Sobol Indices | PI Probaligence"><meta property="og:description" content="Sensitivity analysis ranks which inputs actually drive an output: global vs local, with Sobol indices, SHAP, DGSM, and correlation."><meta property="og:url" content="https://probaligence.com/sensitivity-analysis/"><meta property="og:image" content="https://probaligence.com/assets/media/sensitivity-global-sobol-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"What is sensitivity analysis?","description":"Sensitivity analysis ranks which inputs actually drive an output: global versus local, with Sobol indices, SHAP, DGSM, and correlation, computed on the trained STOCHOS model.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-06-18","dateModified":"2026-10-14","mainEntityOfPage":"https://probaligence.com/sensitivity-analysis/","inLanguage":"en","image":["https://probaligence.com/assets/media/sensitivity-global-sobol.webp"]}</script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What is sensitivity analysis?","description":"Sensitivity analysis ranks which inputs actually drive an output: global versus local, with Sobol indices, SHAP, DGSM, and correlation, computed on the trained STOCHOS model.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-06-18","dateModified":"2026-12-07","mainEntityOfPage":"https://probaligence.com/sensitivity-analysis/","inLanguage":"en","image":["https://probaligence.com/assets/media/sensitivity-global-sobol.webp"]}</script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"Sensitivity Analysis","item":"https://probaligence.com/sensitivity-analysis/"}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -119,7 +119,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <div class="submenu">
           <a href="/probaligence-site-preview/science/"><b>Science overview</b></a>
           <a href="/probaligence-site-preview/how-stochos-works/"><b>How STOCHOS works</b><span>The DIM-GP model</span></a>
-          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 public tasks</span></a>
+          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 tasks and studies</span></a>
           <div class="sep"></div>
           <a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
           <a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
@@ -243,7 +243,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   <section data-reveal="" style="padding: clamp(72px, 8vw, 120px) 24px; border-top: 1px solid rgba(255, 255, 255, 0.07);">
     <div style="max-width: 1000px; margin: 0px auto;">
       <div style="font: 500 12px / 1 &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 20px;">Which method fits</div>
-      <h2 id="four-ways-to-ask-what-matters" style="font: 700 clamp(26px, 3.4vw, 38px) / 1.12 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em; max-width: 22ch;">Four ways to ask what matters</h2>
+      <h2 id="four-ways-to-ask-what-matters" style="font: 700 clamp(26px, 3.4vw, 38px) / 1.12 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em; max-width: 22ch;">Ways to ask what matters</h2>
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 32px;">
         <div style="border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; padding: 22px; background: rgb(10, 9, 8);">
           <div style="font: 500 13px / 1 &quot;IBM Plex Mono&quot;, monospace; color: rgb(255, 176, 6); margin-bottom: 10px;">Sobol indices</div>
@@ -259,7 +259,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         </div>
         <div style="border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 4px; padding: 22px; background: rgb(10, 9, 8);">
           <div style="font: 500 13px / 1 &quot;IBM Plex Mono&quot;, monospace; color: rgb(255, 176, 6); margin-bottom: 10px;">Correlation</div>
-          <p style="font: 400 14.5px / 1.6 &quot;IBM Plex Sans&quot;, sans-serif; color: rgb(184, 184, 178); margin: 0px;">Linear or monotonic association. A fast first look; it misses nonlinear effects.</p>
+          <p style="font: 400 14.5px / 1.6 &quot;IBM Plex Sans&quot;, sans-serif; color: rgb(184, 184, 178); margin: 0px;">Distance correlation: any dependence, linear or not. For a fast first look.</p>
         </div>
       </div>
       <p style="margin-top: 30px; color: rgb(156, 156, 150); font-size: 15.5px; line-height: 1.65; max-width: 66ch;">STOCHOS runs all of these. Once you know the drivers, tune them with <a href="/probaligence-site-preview/bayesian-optimization/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">Bayesian optimization</a>.</p>

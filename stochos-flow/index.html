@@ -8,7 +8,7 @@
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
-<title>STOCHOS Flow: The Visual Workbench for R&amp;D | PI Probaligence</title><meta name="description" content="STOCHOS Flow is the local-first, AI-assisted visual workbench where R&amp;D teams build, automate, and share technical workflows, connected to the tools they run."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/stochos-flow/"><meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="STOCHOS Flow: The Visual Workbench for R&amp;D | PI Probaligence"><meta property="og:description" content="The local-first, AI-assisted visual workbench where R&amp;D teams build, automate, reuse, and share technical workflows, connected to the tools they already run."><meta property="og:url" content="https://probaligence.com/stochos-flow/"><meta property="og:image" content="https://probaligence.com/assets/media/flow-canvas-timelapse-poster-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+<title>STOCHOS Flow: The Visual Workbench for R&amp;D | PI Probaligence</title><meta name="description" content="STOCHOS Flow is the local-first, AI-assisted visual workbench where R&amp;D teams build, automate, and share technical workflows, connected to the tools they run."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/stochos-flow/"><meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="STOCHOS Flow: The Visual Workbench for R&amp;D | PI Probaligence"><meta property="og:description" content="The local-first, AI-assisted visual workbench where R&amp;D teams build, automate, reuse, and share technical workflows, connected to the tools they already run."><meta property="og:url" content="https://probaligence.com/stochos-flow/"><meta property="og:image" content="https://probaligence.com/assets/media/flow-window-1-3-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"STOCHOS Flow","applicationCategory":"EngineeringApplication","operatingSystem":"Windows, Linux","description":"A local-first, AI-assisted visual workbench for building, automating, reusing, sharing, and exporting technical workflows, connected to existing tools.","publisher":{"@type":"Organization","name":"PI Probaligence GmbH"},"url":"https://probaligence.com/stochos-flow/"}
 </script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"STOCHOS Flow","item":"https://probaligence.com/stochos-flow/"}]}
@@ -74,10 +74,12 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .ag-beat span{font:500 11px/1 'IBM Plex Mono',monospace;color:#FFB006;letter-spacing:.14em}
 .ag-beat b{display:block;margin:10px 0 7px;font:600 17px/1.2 'Space Grotesk',sans-serif;color:#F4F3EF;letter-spacing:-.01em}
 .ag-beat p{color:#9C9C96;font-size:14px;line-height:1.55}
-/* 05 lean builder */
-.fb-wrap{margin-top:clamp(34px,4vw,48px);border:1px solid #3a3a3c;border-radius:10px;overflow:hidden;
- --sf-chrome-2:#222;--sf-border:#3a3a3c;--sf-ink:#e6e6e6;--sf-muted:#9b9b9b;--sf-canvas:#000;--sf-green:#39d353;
- --sf-edge:#e9e9e9;--sf-blue:#c9890a;--sf-play:#2ecc40;--sf-stop:#e74c3c;--sf-orange:#e8632a;--sf-tile:#262629;--sf-tile-idle:#4a4a4a;
+/* 05 lean builder: the Flow 1.3.0 window look (F06, 2026-12-03). Colours read off Kevin's 1.3.0 pictures:
+   chrome #202020, canvas #191919, agent panel #2b2b2b, port and wire colour by data type */
+.fb-wrap{margin-top:clamp(34px,4vw,48px);border:1px solid #3a3a3a;border-radius:10px;overflow:hidden;
+ --sf-chrome-2:#202020;--sf-border:#343434;--sf-ink:#e6e6e6;--sf-muted:#9b9b9b;--sf-canvas:#191919;--sf-panel:#2b2b2b;--sf-green:#3fb768;
+ --sf-amber:#f2c14e;--sf-orange:#e8632a;--sf-tile:#363b41;--sf-tile-line:#7d838b;
+ --dt-array:#2badee;--dt-model:#c76bb8;--dt-bo:#ee7330;--dt-other:#8e908d;
  background:var(--sf-chrome-2);display:grid;grid-template-rows:auto auto auto 1fr;font-family:'IBM Plex Sans',sans-serif}
 .fb-titlebar{display:flex;align-items:center;height:36px;border-bottom:1px solid var(--sf-border);background:var(--sf-chrome-2)}
 .fb-logo{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--sf-orange);padding:0 8px;flex-shrink:0}
@@ -86,64 +88,80 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .fb-winctl{display:flex;align-items:center;gap:6px;padding:0 10px;flex-shrink:0}
 .fb-winctl i{display:inline-block;width:12px;height:12px;border-radius:50%;background:#555}
 .fb-winctl .mn{background:#f4bf4f}.fb-winctl .mx{background:#5ec45e}.fb-winctl .cl{background:#e3584f}
-.fb-menubar{display:flex;align-items:center;height:28px;padding:0 8px;border-bottom:1px solid var(--sf-border)}
-.fb-menubar>span{padding:0 10px;height:100%;display:inline-flex;align-items:center;font-size:12px;color:var(--sf-muted);cursor:default}
-.fb-menubar .fb-menu-agent{color:#d4b87e}
-.fb-toolbar{display:flex;align-items:center;gap:4px;padding:0 10px;height:36px;border-bottom:1px solid var(--sf-border);background:var(--sf-chrome-2)}
-.fb-drag{flex:0 0 8px;color:#5a5a5e;font-size:12px;line-height:1;letter-spacing:-1px}
-.fb-tool{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;flex-shrink:0;
- border:1px solid #3a3a3c;background:#2c2c2e;color:#cfcfd2;font-size:11px;line-height:1;cursor:default}
+.fb-menubar{display:flex;align-items:center;height:26px;padding:0 4px;background:var(--sf-chrome-2)}
+.fb-menubar>span{padding:0 8px;height:100%;display:inline-flex;align-items:center;font-size:12px;color:#dcdcdc;cursor:default}
+.fb-toolbar{display:flex;align-items:center;gap:2px;padding:0 8px;height:34px;border-bottom:1px solid var(--sf-border);background:var(--sf-chrome-2)}
+.fb-drag{flex:0 0 10px;color:#5a5a5e;font-size:12px;line-height:1;letter-spacing:-1px}
+.fb-tool{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;padding:0;border-radius:4px;flex-shrink:0;
+ border:0;background:transparent;color:#a9a9a9;line-height:1;cursor:default;transition:background .15s}
+.fb-tool svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 button.fb-tool{cursor:pointer}
-.fb-tool.fb-play{background:var(--sf-play);border-color:#27a838;color:#062a0c}
-.fb-tool.fb-play:hover:not(:disabled){box-shadow:0 0 16px -3px var(--sf-play)}
-.fb-tool.fb-play:disabled{opacity:.4;cursor:default;box-shadow:none}
-.fb-tool.fb-stop{background:var(--sf-stop);border-color:#c1392f;color:#2a0606}
-.fb-tool.fb-stop:hover{box-shadow:0 0 16px -3px var(--sf-stop)}
-.fb-tool.fb-save{background:var(--sf-blue);border-color:#a87009;color:#1a0d00}
+button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
+.fb-tool.fb-play{color:#5bb562}
+.fb-tool.fb-play:disabled{opacity:.35;cursor:default}
+.fb-tool.fb-stop{color:#a9a9a9}
+.fb-tool.fb-save{color:#d0605a}
+.fb-tool.fb-export{color:#e8873a}
 .fb-main{display:grid;grid-template-columns:1fr 300px;height:470px;min-height:0}
-.fb-canvas{position:relative;overflow:hidden;background:radial-gradient(circle at center,rgba(255,255,255,.035) 1px,transparent 1.4px) 0 0/26px 26px,var(--sf-canvas)}
+.fb-canvas{position:relative;overflow:hidden;background:var(--sf-canvas)}
 .fb-stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 /* V8, 2026-11-17: the canvas is focusable only while it pans (page script); .fb-wrap clips its overflow, so the
    site ring is drawn inside the canvas edge, or its left and right sides are cut off (the ticker's rule in site.css) */
 #fbCanvas:focus-visible{outline-offset:-2px}
 .fb-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.fb-edge{fill:none;stroke:var(--sf-edge);stroke-width:1.6;opacity:0;transition:opacity .45s,stroke .2s}
-.fb-edge.running{stroke:var(--sf-green);stroke-width:2;stroke-dasharray:5 6;filter:drop-shadow(0 0 5px rgba(57,211,83,.8));animation:fbdash .55s linear infinite}
+/* a wire takes the colour of the port it leaves (--w, set by the page script) */
+.fb-edge{fill:none;stroke:var(--w,var(--dt-other));stroke-width:1.3;opacity:0;transition:opacity .45s}
+.fb-edge.running{stroke-width:1.9;stroke-dasharray:5 6;filter:drop-shadow(0 0 4px var(--w,#fff));animation:fbdash .55s linear infinite}
 @keyframes fbdash{to{stroke-dashoffset:-22}}
-.fb-packet{fill:var(--sf-green);filter:drop-shadow(0 0 6px var(--sf-green))}
+.fb-packet{fill:#fff;filter:drop-shadow(0 0 5px var(--w,#fff))}
+/* the number badge where several wires leave one port */
+.fb-bdg{opacity:0;transition:opacity .45s}
+.fb-bdg circle{fill:#2a2f35;stroke:#cfd3d7;stroke-width:1}
+.fb-bdg text{fill:#f0f0f0;font:600 8px 'IBM Plex Sans',sans-serif;text-anchor:middle;dominant-baseline:central}
 .fb-node{position:absolute;width:78px;text-align:center;opacity:0;transform:scale(.78);transition:opacity .34s cubic-bezier(.2,.8,.2,1),transform .34s cubic-bezier(.2,.8,.2,1)}
-.fb-card{position:relative;width:66px;height:66px;margin:0 auto;border-radius:12px;background:var(--sf-tile);border:2.5px solid var(--sf-tile-idle);
- box-shadow:0 8px 20px -10px #000,inset 0 1px 0 rgba(255,255,255,.05);display:grid;place-items:center;transition:border-color .18s,box-shadow .18s}
-.fb-card img{width:44px;height:44px;pointer-events:none;display:block}
-.fb-label{margin-top:6px;font-size:11px;line-height:1.25;color:#d8d8da;white-space:nowrap}
-.fb-port{position:absolute;width:8px;height:8px;border-radius:50%;background:#6d6d70;border:2px solid #141416}
+/* one tile style for every node: the 1.3 icon is the tile, with a thin light border and a status dot */
+.fb-card{position:relative;width:66px;height:66px;margin:0 auto;border-radius:9px;background:var(--sf-tile);border:1px solid var(--sf-tile-line);
+ box-shadow:0 6px 16px -8px #000;transition:border-color .18s,box-shadow .18s}
+.fb-card img{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:8px;pointer-events:none;display:block}
+.fb-st{position:absolute;right:3px;top:3px;width:11px;height:11px;border-radius:50%;border:1.3px solid #9aa0a6;
+ background:radial-gradient(circle,#9aa0a6 0 1.5px,transparent 2px)}
+.fb-node.running .fb-st{border-color:var(--sf-amber);
+ background:radial-gradient(circle at 26% 50%,#3b2e0c 0 .9px,transparent 1.3px),radial-gradient(circle at 50% 50%,#3b2e0c 0 .9px,transparent 1.3px),radial-gradient(circle at 74% 50%,#3b2e0c 0 .9px,transparent 1.3px) var(--sf-amber)}
+.fb-node.done .fb-st{border-color:var(--sf-green);background:var(--sf-green)}
+.fb-node.done .fb-st::after{content:"";position:absolute;left:2.6px;top:.9px;width:2.4px;height:4.6px;border:solid #0b2414;border-width:0 1.4px 1.4px 0;transform:rotate(45deg)}
+.fb-label{position:absolute;left:50%;top:72px;transform:translateX(-50%);width:max-content;max-width:132px;padding:2px 6px;border-radius:3px;
+ background:rgba(0,0,0,.6);font-size:10.5px;line-height:1.3;color:#cfd2d6;text-align:center}
+/* ports: small rounded bars on the tile edges, coloured by data type (--pc); size and place set by the page script */
+.fb-port{position:absolute;width:7px;border-radius:3.5px;background:var(--pc,var(--dt-other));border:1.5px solid #111}
 .fb-node.done .fb-card{border-color:var(--sf-green)}
-.fb-node.done .fb-port{background:var(--sf-green)}
-.fb-node.running .fb-card{border-color:var(--sf-green);box-shadow:0 0 0 2px var(--sf-green),0 0 26px -4px var(--sf-green)}
+.fb-node.running .fb-card{border-color:var(--sf-amber);box-shadow:0 0 0 1px rgba(242,193,78,.35),0 0 18px -6px var(--sf-amber)}
 .fb-hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6a6a6e;font:500 12px 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;pointer-events:none;transition:opacity .4s}
-.fb-cap{position:absolute;left:14px;right:14px;bottom:12px;font:500 12px 'IBM Plex Mono',monospace;color:var(--sf-muted)}
+/* the Data types pill of the 1.3 canvas, inert */
+.fb-dt{position:absolute;left:12px;bottom:10px;display:flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid #4a4f56;border-radius:7px;
+ background:#15181c;color:#d5d8dc;font:600 11px 'IBM Plex Sans',sans-serif;pointer-events:none}
+.fb-dt-arw{font-size:8px;color:#aeb3b8}.fb-dt-dot{font-size:7px}
+.fb-cap{position:absolute;left:126px;right:14px;bottom:14px;font:500 12px 'IBM Plex Mono',monospace;color:var(--sf-muted)}
 .fb-cap b{color:var(--sf-green)}
-.fb-chat{border-left:1px solid var(--sf-border);display:flex;flex-direction:column;background:#0c0c0e;min-height:0}
-.fb-head{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--sf-border);font:700 12.5px 'IBM Plex Sans',sans-serif;color:#F4F3EF}
-.fb-adot{width:7px;height:7px;border-radius:50%;background:#FFB006;box-shadow:0 0 8px #FFB006;flex:none}
-.fb-head span{margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;color:#82827C;letter-spacing:.12em}
-.fb-body{flex:1;padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0}
-.fb-msg{max-width:96%;font-size:12.5px;line-height:1.5;padding:9px 12px;border-radius:12px}
-.fb-msg.a{align-self:flex-start;background:rgba(255,176,6,.07);border:1px solid rgba(255,176,6,.18);color:#ece7da;border-bottom-left-radius:3px}
-.fb-msg.u{align-self:flex-end;background:#0e0e11;border:1px solid rgba(255,255,255,.11);color:#F4F3EF;border-bottom-right-radius:3px}
+.fb-chat{border-left:1px solid #3a3a3a;display:flex;flex-direction:column;background:var(--sf-panel);min-height:0}
+.fb-head{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid #3a3a3a;background:#262626;font:600 12px 'IBM Plex Sans',sans-serif;color:#ececec}
+.fb-head span{margin-left:auto;font:500 10px 'IBM Plex Mono',monospace;color:#a1a1a1;letter-spacing:.08em;padding:2px 8px;border:1px solid #4a4a4a;border-radius:9px}
+.fb-body{flex:1;padding:12px 12px 8px;display:flex;flex-direction:column;gap:10px;overflow-y:auto;min-height:0}
+.fb-msg{max-width:100%;font-size:12.5px;line-height:1.5;padding:2px 2px;border-radius:8px}
+.fb-msg.a{align-self:stretch;background:none;border:0;color:#e4e4e4}
+.fb-msg.u{align-self:stretch;background:#3a3d42;border:0;color:#f2f2f2;padding:8px 11px}
 .fb-msg .mn{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#FFB006}
-.fb-chips{display:flex;flex-direction:column;gap:8px;margin-top:2px}
-.fb-chip{text-align:left;background:#141417;border:1px solid rgba(255,255,255,.11);color:#e6e5df;font:500 12.5px 'IBM Plex Sans',sans-serif;padding:10px 12px;border-radius:9px;cursor:pointer;transition:.15s;display:flex;gap:9px;align-items:center}
-.fb-chip:hover{border-color:rgba(255,176,6,.5);background:#1a1710}
+.fb-chips{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+.fb-chip{text-align:left;background:#333;border:1px solid #474747;color:#e6e6e6;font:500 12.5px 'IBM Plex Sans',sans-serif;padding:9px 11px;border-radius:8px;cursor:pointer;transition:.15s;display:flex;gap:9px;align-items:center}
+.fb-chip:hover{border-color:rgba(255,176,6,.55);background:#3a362e}
 .fb-chip .k{font:500 10.5px 'IBM Plex Mono',monospace;color:#FFB006}
 .fb-chip:disabled{opacity:.4;cursor:default}
 .fb-cur{display:inline-block;width:6px;height:12px;background:#FFB006;vertical-align:-2px;animation:fbbl 1s steps(2) infinite}
 @keyframes fbbl{50%{opacity:0}}
-.fb-foot{padding:12px;border-top:1px solid var(--sf-border)}
+.fb-foot{padding:12px;border-top:1px solid #3a3a3a}
 .fb-cta{display:flex;align-items:center;justify-content:center;gap:8px;background:#FFB006;color:#1a0d05;font:600 13px 'IBM Plex Sans',sans-serif;padding:11px;border-radius:6px;text-decoration:none;transition:filter .15s}
 .fb-cta:hover{filter:brightness(1.07)}
-.fb-note{margin-top:9px;text-align:center;font:500 10.5px 'IBM Plex Mono',monospace;color:#82827C}
-@media (max-width:820px){.fb-main{grid-template-columns:1fr;height:auto}.fb-canvas{min-height:340px}.fb-chat{border-left:0;border-top:1px solid var(--sf-border);height:400px}.fb-menubar{display:none}}
+.fb-note{margin-top:9px;text-align:center;font:500 10.5px 'IBM Plex Mono',monospace;color:#8f8f8a}
+@media (max-width:820px){.fb-main{grid-template-columns:1fr;height:auto}.fb-canvas{min-height:340px}.fb-chat{border-left:0;border-top:1px solid var(--sf-border);height:400px}.fb-menubar{display:none}.fb-dt{display:none}.fb-cap{left:14px}}
 /* 06 agents deck */
 .car{margin-top:clamp(20px,2.2vw,26px)}
 
@@ -326,7 +344,7 @@ button.fb-tool{cursor:pointer}
 @media (max-width:560px){.fqq .fq summary{grid-template-columns:26px 1fr auto}.fqq .fq .ab{padding-left:38px}}
 @media (prefers-reduced-motion:reduce){.fqq .fq .aw,.fqq .fq .plus{transition:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a visual workflow in STOCHOS Flow?","acceptedAnswer":{"@type":"Answer","text":"A visual workflow is a node-based pipeline on a canvas: data input, preprocessing, modeling, validation, sensitivity, design of experiments (DoE) and optimization, solver, and output nodes connected with typed ports. You can see and configure every step before it runs, which keeps the process transparent and reusable across a team."}},{"@type":"Question","name":"What does the Workflow Agent do?","acceptedAnswer":{"@type":"Answer","text":"The Workflow Agent is the AI assistant that helps build, configure, validate, debug, and document workflows from a prompt. It is not the predictive model. The prediction comes from STOCHOS and DIM-GP; the agent helps you assemble and maintain the workflow around them."}},{"@type":"Question","name":"Can STOCHOS Flow use local language models?","acceptedAnswer":{"@type":"Answer","text":"Yes. STOCHOS Flow is local-first and can run a local language model through Ollama, with at least a 16k context recommended. Optional cloud models such as OpenAI or Anthropic are available if you choose them. Core features work without any AI agent."}},{"@type":"Question","name":"Can workflows be exported and reused?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workflows can be saved as projects, exported as a standalone Python script, or published as a Streamlit web app, and custom logic can become a reusable node. This turns a one-off analysis into a repeatable asset the team can run again."}},{"@type":"Question","name":"Does the Workflow Agent cost tokens?","acceptedAnswer":{"@type":"Answer","text":"Not if you run it locally. On your own GPU the agents run a local model through Ollama, with no per-token API fees and no external model costs. Optional cloud models are available if you choose them, never required, and core features work without any AI agent."}},{"@type":"Question","name":"Does STOCHOS Flow replace the tools I already use?","acceptedAnswer":{"@type":"Answer","text":"No. STOCHOS Flow connects to what you already run: your data, your Ansys Workbench parameters, and your Python. It sits at the center of the dataflow instead of replacing your stack, and open customization means almost any connection point can be wired in."}},{"@type":"Question","name":"Can you build a custom node for my workflow?","acceptedAnswer":{"@type":"Answer","text":"Yes. STOCHOS Flow gets new features every week, and we build custom nodes on request. If something is programmable, we can usually turn it into a reusable node in your workflow."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a visual workflow in STOCHOS Flow?","acceptedAnswer":{"@type":"Answer","text":"A visual workflow is a node-based pipeline on a canvas: data input, preprocessing, modeling, validation, sensitivity, design of experiments (DoE) and optimization, solver, and output nodes connected with typed ports. You can see and configure every step before the workflow runs, which keeps the process transparent and reusable across a team."}},{"@type":"Question","name":"What does the Workflow Agent do?","acceptedAnswer":{"@type":"Answer","text":"The Workflow Agent is the AI assistant that helps build, configure, validate, debug, and document workflows from a prompt. It is not the predictive model. The prediction comes from STOCHOS and DIM-GP; the agent helps you assemble and maintain the workflow around them."}},{"@type":"Question","name":"Can STOCHOS Flow use local language models?","acceptedAnswer":{"@type":"Answer","text":"Yes. STOCHOS Flow is local-first and can run a local language model through Ollama, with at least a 16k context recommended. Optional cloud models such as OpenAI or Anthropic are available if you choose them. Core features work without any AI agent."}},{"@type":"Question","name":"Can workflows be exported and reused?","acceptedAnswer":{"@type":"Answer","text":"Yes. Workflows can be saved as projects, exported as a standalone Python script or as a Streamlit web app, and custom logic can become a reusable node. This turns a one-off analysis into a repeatable asset the team can run again."}},{"@type":"Question","name":"Does the Workflow Agent cost tokens?","acceptedAnswer":{"@type":"Answer","text":"Not if you run it locally. On your own GPU the agents run a local model through Ollama, with no per-token API fees and no external model costs. Optional cloud models are available if you choose them, never required, and core features work without any AI agent."}},{"@type":"Question","name":"Does STOCHOS Flow replace the tools I already use?","acceptedAnswer":{"@type":"Answer","text":"No. STOCHOS Flow connects to what you already run: your data, your Ansys Workbench parameters, and your Python. It sits at the center of the dataflow instead of replacing your stack, and open customization means almost any connection point can be wired in."}},{"@type":"Question","name":"Can you build a custom node for my workflow?","acceptedAnswer":{"@type":"Answer","text":"Yes. STOCHOS Flow gets new features every week, and we build custom nodes on request. If something is programmable, we can usually turn it into a reusable node in your workflow."}}]}</script>
 </head>
 <body>
 <header class="site-header" role="banner">
@@ -355,7 +373,7 @@ button.fb-tool{cursor:pointer}
         <div class="submenu">
           <a href="/probaligence-site-preview/science/"><b>Science overview</b></a>
           <a href="/probaligence-site-preview/how-stochos-works/"><b>How STOCHOS works</b><span>The DIM-GP model</span></a>
-          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 public tasks</span></a>
+          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 tasks and studies</span></a>
           <div class="sep"></div>
           <a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
           <a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
@@ -465,19 +483,19 @@ button.fb-tool{cursor:pointer}
           <div class="oob" id="oobStage">
             <div class="oob-box"><span class="gap"></span></div>
             <div class="oob-blabel">standard nodes</div>
-            <div class="oob-nt ghost" style="left:70px;top:92px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/excel_reader.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Excel Reader</div></div>
-            <div class="oob-nt ghost" style="left:250px;top:92px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/train_test_split.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Train/Test Split</div></div>
-            <div class="oob-nt ghost" style="left:430px;top:92px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/dimgp_fit.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">DIM-GP Fit</div></div>
-            <div class="oob-nt ghost" style="left:70px;top:220px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/dimgp_predict.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">DIM-GP Predict</div></div>
-            <div class="oob-nt ghost" style="left:250px;top:220px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/sobol_indices.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Sobol Indices</div></div>
-            <div class="oob-nt ghost" style="left:430px;top:220px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/plot_scatter.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Pred vs True</div></div>
+            <div class="oob-nt ghost" style="left:70px;top:92px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/excel_reader.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Excel Reader</div></div>
+            <div class="oob-nt ghost" style="left:250px;top:92px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/train_test_split.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Train/Test Split</div></div>
+            <div class="oob-nt ghost" style="left:430px;top:92px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/dimgp_fit.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">DIM-GP Fit</div></div>
+            <div class="oob-nt ghost" style="left:70px;top:220px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/dimgp_predict.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">DIM-GP Predict</div></div>
+            <div class="oob-nt ghost" style="left:250px;top:220px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/sobol_indices.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Sobol Indices</div></div>
+            <div class="oob-nt ghost" style="left:430px;top:220px"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/plot_scatter.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Pred vs True</div></div>
             <svg class="oob-svg" width="1000" height="400" viewBox="0 0 1000 400" aria-hidden="true">
               <path class="oob-wire" d="M600,200 C635,200 640,200 660,200"/>
               <path class="oob-wire" d="M724,200 C785,200 780,164 828,164"/>
               <path class="oob-wire" d="M724,200 C790,200 792,240 848,240"/>
               <path class="oob-wire" d="M724,200 C785,200 780,316 828,316"/>
             </svg>
-            <div class="oob-pyn oob-nt"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons/python-solver.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Python node</div></div>
+            <div class="oob-pyn oob-nt"><div class="oob-card"><img src="/probaligence-site-preview/assets/media/node-icons-1-3/python-solver.svg" alt="" loading="lazy" decoding="async"></div><div class="oob-label">Python node</div></div>
             <div class="oob-pin" style="left:828px;top:150px">your database</div>
             <div class="oob-pin" style="left:848px;top:226px">your solver</div>
             <div class="oob-pin" style="left:828px;top:302px">internal API</div>
@@ -499,9 +517,9 @@ button.fb-tool{cursor:pointer}
         </div>
         <div class="flow-pin-stage">
           <canvas id="laptop-scrub" role="img" aria-label="A laptop opens to a basic STOCHOS Flow workflow: load data, split into training and testing, train a model, predict outputs, check the quality"></canvas>
-          <img id="laptop-screen-content" src="/probaligence-site-preview/assets/media/flow-workflow-screen.webp" alt="" aria-hidden="true" decoding="async">
-          <img width="2000" height="1518" id="laptop-poster" src="/probaligence-site-preview/assets/media/laptop-workflow-poster.webp" alt="A basic STOCHOS Flow workflow on a laptop screen: load data, split, train, predict, check quality" hidden>
-          <noscript><img width="2000" height="1518" src="/probaligence-site-preview/assets/media/laptop-workflow-poster.webp" alt="A basic STOCHOS Flow workflow on a laptop screen: load data, split, train, predict, check quality" style="width:100%;height:auto;"></noscript>
+          <img id="laptop-screen-content" src="/probaligence-site-preview/assets/media/flow-workflow-screen-1-3.webp" width="1124" height="778" alt="" aria-hidden="true" decoding="async">
+          <img width="2000" height="1518" id="laptop-poster" src="/probaligence-site-preview/assets/media/laptop-workflow-poster-1-3.webp" alt="A basic STOCHOS Flow workflow on a laptop screen: load data, split, train, predict, check quality" hidden>
+          <noscript><img width="2000" height="1518" src="/probaligence-site-preview/assets/media/laptop-workflow-poster-1-3.webp" alt="A basic STOCHOS Flow workflow on a laptop screen: load data, split, train, predict, check quality" style="width:100%;height:auto;"></noscript>
         </div>
       </div>
     </div>
@@ -530,22 +548,23 @@ button.fb-tool{cursor:pointer}
           <span class="fb-title"><span class="fb-dot"></span> Stochos Flow: paint-doe.sfpj</span>
           <span class="fb-winctl"><i class="mn"></i><i class="mx"></i><i class="cl"></i></span>
         </div>
-        <div class="fb-menubar"><span>File</span><span>Scene</span><span>View</span><span>Tools</span><span>Help</span><span class="fb-menu-agent">Agent</span></div>
+        <div class="fb-menubar"><span>File</span><span>Scene</span><span>Run</span><span>View</span><span>Tools</span><span>Agent</span><span>Help</span></div>
         <div class="fb-toolbar">
           <span class="fb-drag" aria-hidden="true">&#8942;</span>
-          <button type="button" class="fb-tool fb-play" id="fbRun" title="Run flow" aria-label="Run flow" disabled>&#9654;</button>
-          <button type="button" class="fb-tool fb-stop" id="fbReset" title="Reset" aria-label="Reset">&#9632;</button>
-          <span class="fb-tool fb-save" aria-hidden="true" title="Save">&#128190;</span>
-          <span class="fb-tool" aria-hidden="true" title="Export">&#11123;</span>
+          <button type="button" class="fb-tool fb-play" id="fbRun" title="Run flow" aria-label="Run flow" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M8.3 6.9v6.2l4.9-3.1z" fill="currentColor"/></svg></button>
+          <button type="button" class="fb-tool fb-stop" id="fbReset" title="Reset" aria-label="Reset"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><rect x="7.2" y="7.2" width="5.6" height="5.6" rx=".8" fill="currentColor" stroke="none"/></svg></button>
+          <span class="fb-tool fb-save" aria-hidden="true" title="Save"><svg viewBox="0 0 20 20"><path d="M4 3.5h9.5l2.5 2.5v10.5H4z"/><path d="M7 3.5v4h6v-4M7 16.5v-5h6v5"/></svg></span>
+          <span class="fb-tool fb-export" aria-hidden="true" title="Export"><svg viewBox="0 0 20 20"><path d="M11.5 3.5H5v13h10V7z"/><path d="M11.5 3.5V7H15M10 9.5v5M7.8 12.3 10 14.5l2.2-2.2"/></svg></span>
         </div>
         <div class="fb-main">
           <div class="fb-canvas" id="fbCanvas">
             <div class="fb-stage" id="fbStage"><svg class="fb-svg" id="fbSvg"></svg></div>
             <div class="fb-hint" id="fbHint">Pick a task &rarr;</div>
+            <div class="fb-dt" aria-hidden="true"><span class="fb-dt-arw">&#9656;</span><span class="fb-dt-dot">&#9679;</span>Data types</div>
             <div class="fb-cap" id="fbCap">idle</div>
           </div>
           <div class="fb-chat">
-            <div class="fb-head"><span class="fb-adot"></span>Agent<span>LOCAL</span></div>
+            <div class="fb-head">Agent<span>LOCAL</span></div>
             <div class="fb-body" id="fbBody">
               <div class="fb-msg a">What should we build? Pick one and I will wire the pipeline.</div>
               <div class="fb-chips" id="fbChips"></div>
@@ -593,7 +612,7 @@ button.fb-tool{cursor:pointer}
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="1 of 9, Custom Agent">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/custom-agent.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/custom-agent.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">01</span>
           </div>
           <b>Custom Agent</b>
@@ -623,17 +642,17 @@ button.fb-tool{cursor:pointer}
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="4 of 9, Smart Data Loader">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/smart-data-loader.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/smart-data-loader.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">04</span>
           </div>
           <b>Smart Data Loader</b>
-          <p>Describe your archive structure and it finds the right files, then writes the loader for you to read before it runs.</p>
+          <p>Describe your archive structure and it finds the right files, then writes the loader for you to read before the workflow runs.</p>
           <q>load every measurement file under 2024 that has more than 500 rows</q>
         </article>
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="5 of 9, Smart Preprocessor">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/smart-preprocessor.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/smart-preprocessor.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">05</span>
           </div>
           <b>Smart Preprocessor</b>
@@ -643,7 +662,7 @@ button.fb-tool{cursor:pointer}
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="6 of 9, Smart Plot">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/smart-plot.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/smart-plot.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">06</span>
           </div>
           <b>Smart Plot</b>
@@ -653,7 +672,7 @@ button.fb-tool{cursor:pointer}
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="7 of 9, Python Solver">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/python-solver.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/python-solver.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">07</span>
           </div>
           <b>Python Solver</b>
@@ -663,7 +682,7 @@ button.fb-tool{cursor:pointer}
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="8 of 9, PyMechanical FEM Evaluator">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/pymech-fem-evaluator.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/pymech-fem-evaluator.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">08</span>
           </div>
           <b>PyMechanical FEM Evaluator</b>
@@ -673,7 +692,7 @@ button.fb-tool{cursor:pointer}
 
         <article class="car-card" role="group" aria-roledescription="slide" aria-label="9 of 9, Bayesian Optimization Init">
           <div class="car-head">
-            <img src="/probaligence-site-preview/assets/media/node-icons/bayesian-opt-init.svg" alt="" loading="lazy" decoding="async">
+            <img src="/probaligence-site-preview/assets/media/node-icons-1-3/bayesian-opt-init.svg" alt="" loading="lazy" decoding="async">
             <span class="car-idx">09</span>
           </div>
           <b>Bayesian Optimization Init</b>
@@ -693,7 +712,7 @@ button.fb-tool{cursor:pointer}
       <div class="car-box">
         <span>Context</span>
         <b>Knowledge bases</b>
-        <p>Point them at your standards, your codes, your past projects. Every answer comes back in your company's context.</p>
+        <p>Point them at your standards, your codes, your past projects. Answers come back in your company's context.</p>
       </div>
       <div class="car-box">
         <span>Rules</span>
@@ -720,10 +739,10 @@ button.fb-tool{cursor:pointer}
     <div class="fqq-wrap">
       <h2 id="common-questions" class="fqq-title">Common questions</h2>
       <div class="fqq" id="fqq" data-single-open="">
-        <details class="fq" id="faq-1"><summary><span class="ix">01</span><span class="q">What is a visual workflow in STOCHOS Flow?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>A visual workflow is a node-based pipeline on a canvas: data input, preprocessing, modeling, validation, sensitivity, design of experiments (DoE) and optimization, solver, and output nodes connected with typed ports. You can see and configure every step before it runs, which keeps the process transparent and reusable across a team.</p></div></div></details>
+        <details class="fq" id="faq-1"><summary><span class="ix">01</span><span class="q">What is a visual workflow in STOCHOS Flow?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>A visual workflow is a node-based pipeline on a canvas: data input, preprocessing, modeling, validation, sensitivity, design of experiments (DoE) and optimization, solver, and output nodes connected with typed ports. You can see and configure every step before the workflow runs, which keeps the process transparent and reusable across a team.</p></div></div></details>
         <details class="fq" id="faq-2"><summary><span class="ix">02</span><span class="q">What does the Workflow Agent do?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>The Workflow Agent is the AI assistant that helps build, configure, validate, debug, and document workflows from a prompt. It is not the predictive model. The prediction comes from STOCHOS and DIM-GP; the agent helps you assemble and maintain the workflow around them.</p></div></div></details>
         <details class="fq" id="faq-3"><summary><span class="ix">03</span><span class="q">Can STOCHOS Flow use local language models?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Yes. STOCHOS Flow is local-first and can run a local language model through Ollama, with at least a 16k context recommended. Optional cloud models such as OpenAI or Anthropic are available if you choose them. Core features work without any AI agent.</p></div></div></details>
-        <details class="fq" id="faq-4"><summary><span class="ix">04</span><span class="q">Can workflows be exported and reused?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Yes. Workflows can be saved as projects, <a href="/probaligence-site-preview/guides/workflow-to-production-code/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">exported as a standalone Python script</a>, or published as a Streamlit web app, and custom logic can become a reusable node. This turns a one-off analysis into a repeatable asset the team can run again.</p></div></div></details>
+        <details class="fq" id="faq-4"><summary><span class="ix">04</span><span class="q">Can workflows be exported and reused?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Yes. Workflows can be saved as projects, <a href="/probaligence-site-preview/guides/workflow-to-production-code/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">exported as a standalone Python script</a> or as a Streamlit web app, and custom logic can become a reusable node. This turns a one-off analysis into a repeatable asset the team can run again.</p></div></div></details>
         <details class="fq" id="faq-5"><summary><span class="ix">05</span><span class="q">Does the Workflow Agent cost tokens?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Not if you run it locally. On your own GPU the agents run a local model through Ollama, with no per-token API fees and no external model costs. Optional cloud models are available if you choose them, never required, and core features work without any AI agent.</p></div></div></details>
         <details class="fq" id="faq-6"><summary><span class="ix">06</span><span class="q">Does STOCHOS Flow replace the tools I already use?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>No. STOCHOS Flow connects to what you already run: your data, your Ansys Workbench parameters, and your Python. It sits at the center of the dataflow instead of replacing your stack, and open customization means almost any connection point can be wired in.</p></div></div></details>
         <details class="fq" id="faq-7"><summary><span class="ix">07</span><span class="q">Can you build a custom node for my workflow?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Yes. STOCHOS Flow gets <a href="/probaligence-site-preview/news/stochos-flow-1-3-0-released/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">new features every week</a>, and we build custom nodes on request. If something is programmable, we can usually turn it into a reusable node in your workflow.</p></div></div></details>
@@ -939,8 +958,12 @@ else{finish();panToPoint();startPk();}
 }catch(e){}})();</script>
 <script>(function(){'use strict';try{
 var canvas=document.getElementById('fbCanvas');if(!canvas)return;
-var IC='/probaligence-site-preview/assets/media/node-icons/';
-var CAT={input:'#58c46a',preprocessing:'#c89a3a',modelling:'#d4872a',validation:'#4CAF50',sensitivity:'#d4a040',optimization:'#b08030',plots:'#ff9f40',misc:'#9a9488'};
+var IC='/probaligence-site-preview/assets/media/node-icons-1-3/';
+/* F06, 2026-12-03: the 1.3 icons. ICO points a node at another icon file (Opt History shows plot_opt_history).
+   PT gives each node's port data types (inputs, outputs): a array, m model, b BO object, o other; DT their colours */
+var ICO={plot_line:'plot_opt_history'};
+var PT={excel_reader:['','a'],train_test_split:['a','aaaa'],dimgp_fit:['aa','m'],dimgp_predict:['ma','a'],pam_regr:['m','o'],plot_scatter:['aa',''],bo_init:['','b'],bo_next:['mb','a'],plot_line:['a',''],sobol_indices:['ma','o'],plot_bar:['o','']};
+var DT={a:'var(--dt-array)',m:'var(--dt-model)',b:'var(--dt-bo)',o:'var(--dt-other)'};
 var DESC={excel_reader:'reads your data table from Excel',train_test_split:'splits the data into train and test sets',dimgp_fit:'trains a DIM-GP model on the data',dimgp_predict:'predicts new points with uncertainty',pam_regr:'checks accuracy on held-out data',plot_scatter:'plots predictions against measured values',bo_init:'seeds the Bayesian optimization',bo_next:'proposes the next experiment to run',plot_line:'tracks the best result over the budget',sobol_indices:'ranks how much each input matters',plot_bar:'plots the driver ranking'};
 var COLX=142,COLY=112;
 var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.__PIFX_FORCE;
@@ -948,29 +971,46 @@ var stage=document.getElementById('fbStage'),svg=document.getElementById('fbSvg'
 var TASKS=[
  {k:'A',chip:'Build and validate a surrogate',user:'Build and validate a surrogate from my Excel data',
   plan:'Excel Reader &rarr; Train/Test Split &rarr; DIM-GP Fit &rarr; Predict + PAM validation &rarr; Pred-vs-True',
-  nodes:[['excel','excel_reader','Excel Reader','input',0,1,0,1],['split','train_test_split','Train/Test Split','preprocessing',1,1,1,4],['fit','dimgp_fit','DIM-GP Fit','modelling',2,1,2,1],['predict','dimgp_predict','DIM-GP Predict','modelling',3,0.35,2,1],['pam','pam_regr','PAM Validation','validation',3,1.7,1,1],['scatter','plot_scatter','Pred vs True','plots',4,0.35,2,0]],
+  nodes:[['excel','excel_reader','Excel Reader','input',0,1,0,1],['split','train_test_split','Train/Test Split','preprocessing',1,1,1,4],['fit','dimgp_fit','Fit (dimgp_regr)','modelling',2,1,2,1],['predict','dimgp_predict','Predict (dimgp_regr)','modelling',3,0.35,2,1],['pam','pam_regr','PAM Regression Score','validation',3,1.7,1,1],['scatter','plot_scatter','Predicted vs Observed Plot','plots',4,0.35,2,0]],
   edges:[['excel',0,'split',0],['split',0,'fit',0],['split',2,'fit',1],['fit',0,'predict',0],['split',1,'predict',1],['predict',0,'scatter',0],['split',3,'scatter',1],['fit',0,'pam',0]],
   order:['excel','split','fit','predict','pam','scatter'],cap:'6 nodes wired &middot; validated surrogate'},
  {k:'B',chip:'Optimize a recipe under a budget',user:'Find the best recipe within a run budget',
   plan:'Excel Reader &rarr; Train/Test Split &rarr; DIM-GP Fit &rarr; BO Init &rarr; Next Sample &rarr; opt history',
-  nodes:[['excel','excel_reader','Excel Reader','input',0,1,0,1],['split','train_test_split','Train/Test Split','preprocessing',1,1,1,4],['fit','dimgp_fit','DIM-GP Fit','modelling',2,1,2,1],['boinit','bo_init','BO Init','optimization',2,2.2,0,1],['bonext','bo_next','Next Sample','optimization',3,1.6,2,1],['optplot','plot_line','Opt History','plots',4,1.6,1,0]],
+  nodes:[['excel','excel_reader','Excel Reader','input',0,1,0,1],['split','train_test_split','Train/Test Split','preprocessing',1,1,1,4],['fit','dimgp_fit','Fit (dimgp_regr)','modelling',2,1,2,1],['boinit','bo_init','Bayesian Optimization Init','optimization',2,2.2,0,1],['bonext','bo_next','Next Sample','optimization',3,1.6,2,1],['optplot','plot_line','Optimization History Plot','plots',4,1.6,1,0]],
   edges:[['excel',0,'split',0],['split',0,'fit',0],['split',2,'fit',1],['fit',0,'bonext',0],['boinit',0,'bonext',1],['bonext',0,'optplot',0]],
-  order:['excel','split','fit','boinit','bonext','optplot'],cap:'closed loop &middot; run budget tracked'},
+  order:['excel','split','fit','boinit','bonext','optplot'],cap:'next recipes proposed &middot; run budget tracked'},
  {k:'C',chip:'Rank what drives the result',user:'Rank which inputs drive the result',
   plan:'Excel Reader &rarr; Train/Test Split &rarr; DIM-GP Fit &rarr; Sobol indices &rarr; sensitivity',
-  nodes:[['excel','excel_reader','Excel Reader','input',0,1,0,1],['split','train_test_split','Train/Test Split','preprocessing',1,1,1,4],['fit','dimgp_fit','DIM-GP Fit','modelling',2,1,2,1],['sobol','sobol_indices','Sobol Indices','sensitivity',3,1,2,1],['bar','plot_bar','Sensitivity','plots',4,1,1,0]],
+  nodes:[['excel','excel_reader','Excel Reader','input',0,1,0,1],['split','train_test_split','Train/Test Split','preprocessing',1,1,1,4],['fit','dimgp_fit','Fit (dimgp_regr)','modelling',2,1,2,1],['sobol','sobol_indices','Sobol Indices','sensitivity',3,1,2,1],['bar','plot_bar','Bar Plot','plots',4,1,1,0]],
   edges:[['excel',0,'split',0],['split',0,'fit',0],['split',2,'fit',1],['fit',0,'sobol',0],['excel',0,'sobol',1],['sobol',0,'bar',0]],
   order:['excel','split','fit','sobol','bar'],cap:'drivers ranked &middot; Sobol indices'}
 ];
-var nodes={},edgeEls=[];
+var nodes={},edgeEls=[],bdgs=[];
 var SC=1,TX=0,panHint=document.getElementById('fbPanHint');
 function port(n,kind,idx){var count=kind==='out'?n.outN:n.inN,cardLeft=n.x+6;return{x:kind==='out'?cardLeft+66:cardLeft,y:n.y+(idx+1)/(count+1)*66};}
-function renderNode(n){var el=document.createElement('div');el.className='fb-node';el.style.left=n.x+'px';el.style.top=n.y+'px';el.style.setProperty('--cat',CAT[n.cat]||'#888');
- var p='';for(var i=0;i<n.inN;i++)p+='<span class="fb-port" style="left:-2px;top:'+((i+1)/(n.inN+1)*66-4)+'px"></span>';
- for(var j=0;j<n.outN;j++)p+='<span class="fb-port" style="left:60px;top:'+((j+1)/(n.outN+1)*66-4)+'px"></span>';
- el.innerHTML='<div class="fb-card" title="'+n.desc+'"><img src="'+IC+n.icon+'.svg" alt="" loading="lazy" decoding="async">'+p+'</div><div class="fb-label">'+n.label+'</div>';
+/* F06, 2026-12-03: the 1.3 tile. Ports are short bars coloured by data type, the status dot walks not run, running, done */
+function ptype(n,kind,idx){var s=(PT[n.icon]||['',''])[kind==='out'?1:0];return DT[s.charAt(idx)]||DT.o;}
+function bar(n,kind,idx){var count=kind==='out'?n.outN:n.inN,h=Math.min(14,66/(count+1)-4),y=(idx+1)/(count+1)*66-1-h/2;
+ return '<span class="fb-port" style="left:'+(kind==='out'?61:-5)+'px;top:'+y+'px;height:'+h+'px;--pc:'+ptype(n,kind,idx)+'"></span>';}
+function renderNode(n){var el=document.createElement('div');el.className='fb-node';el.style.left=n.x+'px';el.style.top=n.y+'px';
+ var p='';for(var i=0;i<n.inN;i++)p+=bar(n,'in',i);
+ for(var j=0;j<n.outN;j++)p+=bar(n,'out',j);
+ el.innerHTML='<div class="fb-card" title="'+n.desc+'"><img src="'+IC+(ICO[n.icon]||n.icon)+'.svg" alt="" loading="lazy" decoding="async"><span class="fb-st" aria-hidden="true"></span>'+p+'</div><div class="fb-label">'+n.label+'</div>';
  stage.appendChild(el);n.el=el;}
-function drawEdges(){edgeEls.forEach(function(e){var s=port(nodes[e.from[0]],'out',e.from[1]),t=port(nodes[e.to[0]],'in',e.to[1]);var dx=Math.max(36,Math.abs(t.x-s.x)*0.5);e.el.setAttribute('d','M '+s.x+','+s.y+' C '+(s.x+dx)+','+s.y+' '+(t.x-dx)+','+t.y+' '+t.x+','+t.y);});}
+/* wires run square with rounded corners, as in the 1.3 editor; a curve only where the gap is too short */
+function wire(s,t){var dx=t.x-s.x,dy=t.y-s.y;
+ if(Math.abs(dy)<0.5)return 'M '+s.x+','+s.y+' L '+t.x+','+t.y;
+ if(dx<24){var c=Math.max(36,Math.abs(dx)*0.5);return 'M '+s.x+','+s.y+' C '+(s.x+c)+','+s.y+' '+(t.x-c)+','+t.y+' '+t.x+','+t.y;}
+ var mx=s.x+Math.min(dx/2,40),r=Math.min(8,Math.abs(dy)/2,mx-s.x,t.x-mx),sg=dy>0?1:-1;
+ return 'M '+s.x+','+s.y+' L '+(mx-r)+','+s.y+' Q '+mx+','+s.y+' '+mx+','+(s.y+sg*r)+' L '+mx+','+(t.y-sg*r)+' Q '+mx+','+t.y+' '+(mx+r)+','+t.y+' L '+t.x+','+t.y;}
+/* a number badge where two or more wires leave the same port */
+function mkBdg(){var g={},out=[];edgeEls.forEach(function(e){var k=e.from[0]+':'+e.from[1];(g[k]=g[k]||[]).push(e);});
+ for(var k in g){if(g[k].length<2)continue;var b=document.createElementNS('http://www.w3.org/2000/svg','g');b.setAttribute('class','fb-bdg');
+  b.innerHTML='<circle r="6"></circle><text>'+g[k].length+'</text>';svg.appendChild(b);out.push({edges:g[k],el:b});}
+ return out;}
+function syncBdg(){bdgs.forEach(function(b){b.el.style.opacity=b.edges.some(function(e){return e.el.style.opacity==='1';})?'1':'';});}
+function drawEdges(){edgeEls.forEach(function(e){var s=port(nodes[e.from[0]],'out',e.from[1]),t=port(nodes[e.to[0]],'in',e.to[1]);e.el.setAttribute('d',wire(s,t));});
+ bdgs.forEach(function(b){var s=port(nodes[b.edges[0].from[0]],'out',b.edges[0].from[1]);b.el.setAttribute('transform','translate('+(s.x+16)+','+s.y+')');});}
 function fit(){var xs=[],ys=[],xe=[],ye=[];for(var id in nodes){var n=nodes[id];xs.push(n.x);ys.push(n.y);xe.push(n.x+78);ye.push(n.y+88);}
  if(!xs.length)return;var minX=Math.min.apply(0,xs),minY=Math.min.apply(0,ys),maxX=Math.max.apply(0,xe),maxY=Math.max.apply(0,ye);
  var gw=maxX-minX,gh=maxY-minY,cw=canvas.clientWidth,ch=canvas.clientHeight,pad=48;
@@ -993,26 +1033,26 @@ function follow(n){if(getComputedStyle(canvas).overflowX!=='auto')return;/* desk
 /* the caption and the placeholder are positioned against the canvas, so they would scroll off with
    the graph; translating them by the scroll offset keeps them where they were authored */
 canvas.addEventListener('scroll',function(){var t='translateX('+canvas.scrollLeft+'px)';cap.style.transform=t;hint.style.transform=t;canvasA11y();},{passive:true});
-function clearGraph(){for(var id in nodes)nodes[id].el.remove();nodes={};edgeEls.forEach(function(e){e.el.remove();});edgeEls=[];
+function clearGraph(){for(var id in nodes)nodes[id].el.remove();nodes={};edgeEls.forEach(function(e){e.el.remove();});edgeEls=[];bdgs.forEach(function(b){b.el.remove();});bdgs=[];
  stage.style.width=stage.style.height='';/* drop the pan extent with the graph that needed it */}
 function loadTask(t){clearGraph();
  t.nodes.forEach(function(d){nodes[d[0]]={id:d[0],icon:d[1],label:d[2],cat:d[3],x:d[4]*COLX,y:d[5]*COLY,inN:d[6],outN:d[7],desc:DESC[d[1]]||''};});
  for(var id in nodes)renderNode(nodes[id]);
- edgeEls=t.edges.map(function(e){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','fb-edge');svg.appendChild(p);return{from:[e[0],e[1]],to:[e[2],e[3]],el:p};});
+ edgeEls=t.edges.map(function(e){var p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('class','fb-edge');svg.appendChild(p);p.style.setProperty('--w',ptype(nodes[e[0]],'out',e[1]));return{from:[e[0],e[1]],to:[e[2],e[3]],el:p};});bdgs=mkBdg();
  drawEdges();fit();canvas.scrollLeft=0;
  if(panHint)panHint.style.display=canvas.scrollWidth>canvas.clientWidth?'':'none';canvasA11y();}
 var currentTask=null,placed={};
 var runBtn=document.getElementById('fbRun'),resetBtn=document.getElementById('fbReset');
 function assemble(t){return new Promise(function(res){placed={};
- if(reduce){for(var id in nodes){nodes[id].el.style.opacity='1';nodes[id].el.style.transform='scale(1)';nodes[id].el.classList.add('done');placed[id]=true;}edgeEls.forEach(function(e){e.el.style.opacity='1';});res();return;}
+ if(reduce){for(var id in nodes){nodes[id].el.style.opacity='1';nodes[id].el.style.transform='scale(1)';nodes[id].el.classList.add('placed');placed[id]=true;}edgeEls.forEach(function(e){e.el.style.opacity='1';});syncBdg();res();return;}
  var i=0;(function step(){if(i>=t.order.length){res();return;}var n=nodes[t.order[i]];
   cap.innerHTML='<b>'+n.label+'</b> &middot; '+n.desc;
   n.el.style.opacity='1';n.el.style.transform='scale(1)';placed[n.id]=true;follow(n);
-  edgeEls.forEach(function(e){if(placed[e.from[0]]&&placed[e.to[0]])e.el.style.opacity='1';});
-  setTimeout(function(){n.el.classList.add('done');},300);i++;setTimeout(step,560);})();});}
+  edgeEls.forEach(function(e){if(placed[e.from[0]]&&placed[e.to[0]])e.el.style.opacity='1';});syncBdg();
+  setTimeout(function(){n.el.classList.add('placed');},300);i++;setTimeout(step,560);})();});}
 function packet(e){return new Promise(function(res){var path=e.el,len=path.getTotalLength();
  if(!len){res();return;}
- var c2=document.createElementNS('http://www.w3.org/2000/svg','circle');c2.setAttribute('r','3.4');c2.setAttribute('class','fb-packet');svg.appendChild(c2);
+ var c2=document.createElementNS('http://www.w3.org/2000/svg','circle');c2.setAttribute('r','3.4');c2.setAttribute('class','fb-packet');c2.style.setProperty('--w',path.style.getPropertyValue('--w'));svg.appendChild(c2);
  var t0=null;(function step(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/620);var pt=path.getPointAtLength(p*len);
   c2.setAttribute('cx',pt.x);c2.setAttribute('cy',pt.y);
   if(p<1)requestAnimationFrame(step);else{c2.remove();res();}})(performance.now());});}
