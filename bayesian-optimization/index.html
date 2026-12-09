@@ -9,7 +9,7 @@
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
 <title>Bayesian Optimization and AI-Assisted DoE | PI Probaligence</title><meta name="description" content="AI-assisted design of experiments (DoE): STOCHOS picks each next run from every result so far, so you reach the target in fewer runs. See it in STOCHOS Flow."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/bayesian-optimization/"><meta property="og:type" content="article"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="Bayesian Optimization and AI-Assisted DoE | PI Probaligence"><meta property="og:description" content="AI-assisted design of experiments (DoE): STOCHOS picks each next run from every result so far, so you reach the target in fewer runs. See it in STOCHOS Flow."><meta property="og:url" content="https://probaligence.com/bayesian-optimization/"><meta property="og:image" content="https://probaligence.com/assets/media/bo-loop-diagram-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"What is Bayesian optimization?","description":"Bayesian optimization finds the best design or recipe in the fewest expensive tries and makes design of experiments (DoE) adaptive. See the loop and how STOCHOS applies it as PI-BO and GEN-BO.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-06-18","dateModified":"2026-12-07","mainEntityOfPage":"https://probaligence.com/bayesian-optimization/","inLanguage":"en","image":["https://probaligence.com/assets/media/bo-loop-diagram.webp"]}</script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What is Bayesian optimization?","description":"Bayesian optimization finds the best design or recipe in the fewest expensive tries and makes design of experiments (DoE) adaptive. See the loop and how STOCHOS applies it as PI-BO and GEN-BO.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-06-18","dateModified":"2026-12-09","mainEntityOfPage":"https://probaligence.com/bayesian-optimization/","inLanguage":"en","image":["https://probaligence.com/assets/media/bo-loop-diagram.webp"]}</script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"Bayesian Optimization","item":"https://probaligence.com/bayesian-optimization/"}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -29,7 +29,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=a8ed1256">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=5256d1b9">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -158,7 +158,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
           <div class="fig-pan" style="--fig-min:700px">
           <img decoding="async" src="/probaligence-site-preview/assets/media/bo-loop-diagram.webp" width="1400" height="933" alt="The Bayesian optimization loop: a task feeds a model, the acquisition step chooses an experiment, the observation updates the model, and the cycle repeats, carrying uncertainty and cost back each time." style="display: block; width: 100%; height: auto; border-radius: 2px;">
           </div>
-          <figcaption style="font: 400 12.5px / 1.5 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124); margin-top: 12px;">Each result updates the model, which chooses the next experiment.</figcaption>
+          <figcaption style="font: 400 12.5px / 1.5 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124); margin-top: 12px;">Adaptive design of experiments: each result updates the model, which chooses the next experiment.</figcaption>
           <p class="fig-hint">Scroll sideways to read the labels.</p>
         </figure>
       </div>
@@ -225,8 +225,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <div>
           <div style="font: 500 12px / 1 &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 20px;">In STOCHOS</div>
           <h2 id="the-model-picks-your-next-experiment" style="font: 700 clamp(26px, 3.6vw, 40px) / 1.12 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em; max-width: 20ch;">AI-assisted design of experiments</h2>
-          <p style="margin-top: 20px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.65; max-width: 58ch;">STOCHOS runs this loop with DIM-GP, a probabilistic surrogate for small, noisy data. Its acquisition step balances exploration and exploitation, handles constraints and competing targets, and reports confidence at every turn. PI-BO drives parameters; GEN-BO searches geometry. In STOCHOS Flow, the Optimize node samples the starting runs and picks every run after that.</p>
-          <p style="margin-top: 18px; color: rgb(156, 156, 150); font-size: 15px; line-height: 1.65; max-width: 58ch;">Use it where each try is expensive: formulation, process tuning, design, and simulation. It runs on a <a href="/probaligence-site-preview/surrogate-modeling/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">surrogate model</a> and its <a href="/probaligence-site-preview/uncertainty-quantification/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">uncertainty</a>; for new shapes, see <a href="/probaligence-site-preview/generative-design/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">generative design</a>.</p>
+          <p style="margin-top: 20px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.65; max-width: 58ch;">STOCHOS runs this loop with DIM-GP, a probabilistic surrogate for small, noisy data, <a href="/probaligence-site-preview/science/benchmarks/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">evaluated on 14 tasks and studies</a>. Its acquisition step balances exploration and exploitation, handles constraints and competing targets, and reports confidence at every turn. PI-BO drives parameters; GEN-BO searches geometry. In STOCHOS Flow, the Optimize node samples the starting runs and picks every run after that. For a lab or a long simulation, the Next Sample node proposes the next designs, one or several per round, and you add the results.</p>
+          <p style="margin-top: 18px; color: rgb(156, 156, 150); font-size: 15px; line-height: 1.65; max-width: 58ch;">Use Bayesian optimization for experiments and simulations where each try is expensive: formulation, process tuning, and design. It runs on a <a href="/probaligence-site-preview/surrogate-modeling/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">surrogate model</a> and its <a href="/probaligence-site-preview/uncertainty-quantification/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">uncertainty</a>; for new shapes, see <a href="/probaligence-site-preview/generative-design/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline; text-underline-offset: 3px;">generative design</a>.</p>
         </div>
         <figure style="margin: 0px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 14px; background: rgb(0, 0, 0);">
           <div class="fig-pan" style="--fig-min:700px">
@@ -303,7 +303,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <a href="/probaligence-site-preview/contact/" class="scp1" style="background: rgb(255, 176, 6); color: rgb(8, 7, 10); font: 600 15.5px / 1 &quot;IBM Plex Sans&quot;, sans-serif; padding: 16px 28px; border-radius: 2px; text-decoration: none; transition: filter 0.15s, transform 0.15s;">Request a Demo</a>
         <a href="/probaligence-site-preview/how-stochos-works/" class="scp2" style="border: 1px solid rgba(255, 255, 255, 0.2); color: rgb(244, 243, 239); font: 600 15.5px / 1 &quot;IBM Plex Sans&quot;, sans-serif; padding: 16px 28px; border-radius: 2px; text-decoration: none; transition: border-color 0.15s, background 0.15s;">How STOCHOS works</a>
       </div>
-      <p style="margin: 26px auto 0px; font: 500 11.5px / 1.7 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124);">Local-first. Your data stays on your infrastructure.</p>
+      <p style="margin: 26px auto 0px; font: 500 11.5px / 1.7 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124);">Local-first design of experiments software. Your data stays on your infrastructure.</p>
     </div>
   </section>
 
@@ -374,7 +374,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   </div>
 </footer>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=c67a8e9f" defer></script>
+<script src="/probaligence-site-preview/site.js?v=604aab41" defer></script>
 <a href="../feedback/?page=Bayesian%20Optimization" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>

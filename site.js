@@ -188,45 +188,79 @@
     else if (wide.addListener) wide.addListener(onWidth);
   })();
 
-  /* ---------- desktop dropdowns: click to toggle (touch), Escape, outside-click ----------
-     :hover and :focus-within show a menu whatever aria-expanded says, so Escape
-     also marks the group .is-dismissed, which site.css hides. The mark goes when
-     the trigger is clicked, when focus leaves the group (a click on bare page
-     counts), or when the pointer leaves a group that does not hold focus (with
-     focus inside, :focus-within would show the menu again). */
-  var groups = Array.prototype.slice.call(document.querySelectorAll(".site-header .has-menu"));
-  groups.forEach(function (group) {
+  /* ---------- desktop dropdowns: the script alone decides whether a menu shows ----------
+     2026-12-09: the button's aria-expanded is the one source of truth. Once a
+     group carries .js-menu, site.css shows its menu from that attribute only, so
+     a screen reader hears "expanded" exactly while the menu is on screen. Before
+     this code runs, or without it, site.css falls back to :hover and
+     :focus-within, as it always did.
+     A menu shows while the pointer is over its group, focus is inside it, or a
+     click pinned it (a tap, Enter, and Space are clicks too), unless Escape
+     dismissed it; the same four conditions site.css used before. A touch
+     "hover" stays until the next press elsewhere, the way a browser keeps :hover
+     after a tap, so taps work as they did. The dismissal ends when the button is
+     clicked, when focus leaves the group (a click on bare page counts), or when
+     the pointer leaves a group that does not hold focus. .is-pinned and
+     .is-dismissed only style the button and its caret, as aria-expanded and
+     .is-dismissed did before. */
+  var menus = [];
+  Array.prototype.slice.call(document.querySelectorAll(".site-header .has-menu")).forEach(function (group) {
     var trigger = group.querySelector(".nav-trigger");
-    group.addEventListener("focusout", function (e) {
-      if (!e.relatedTarget || !group.contains(e.relatedTarget)) group.classList.remove("is-dismissed");
-    });
-    group.addEventListener("pointerleave", function () {
-      if (!group.contains(document.activeElement)) group.classList.remove("is-dismissed");
-    });
     if (!trigger) return;
+    // mouse and touch "hover" are kept apart: a tap elsewhere ends a touch hover,
+    // never the hover of a mouse that still rests on the menu
+    var m = { group: group, trigger: trigger, pinned: false, dismissed: false, touch: false,
+              mouse: group.matches(":hover"), focus: group.contains(document.activeElement) };
+    menus.push(m);
+    group.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "touch") m.touch = true; else m.mouse = true;
+      syncMenu(m);
+    });
+    group.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "touch") m.mouse = false;
+      if (!group.contains(document.activeElement)) m.dismissed = false;
+      syncMenu(m);
+    });
+    group.addEventListener("focusin", function () { m.focus = true; syncMenu(m); });
+    group.addEventListener("focusout", function (e) {
+      if (!e.relatedTarget || !group.contains(e.relatedTarget)) { m.focus = false; m.dismissed = false; }
+      syncMenu(m);
+    });
     trigger.addEventListener("click", function (e) {
       e.preventDefault();
-      group.classList.remove("is-dismissed");
-      var open = trigger.getAttribute("aria-expanded") === "true";
+      var pin = !m.pinned;
       closeAll();
-      trigger.setAttribute("aria-expanded", open ? "false" : "true");
+      m.pinned = pin;
+      m.dismissed = false;
+      syncMenu(m);
     });
+    group.classList.add("js-menu");
+    syncMenu(m);
   });
-  function closeAll() {
-    groups.forEach(function (g) {
-      var t = g.querySelector(".nav-trigger");
-      if (t) t.setAttribute("aria-expanded", "false");
-    });
+  function syncMenu(m) {
+    var shown = !m.dismissed && (m.mouse || m.touch || m.focus || m.pinned);
+    m.trigger.setAttribute("aria-expanded", shown ? "true" : "false");
+    m.group.classList.toggle("is-pinned", m.pinned);
+    m.group.classList.toggle("is-dismissed", m.dismissed);
   }
+  function closeAll() {
+    menus.forEach(function (m) { m.pinned = false; syncMenu(m); });
+  }
+  // a press anywhere else ends a touch "hover"
+  document.addEventListener("pointerdown", function (e) {
+    menus.forEach(function (m) {
+      if (m.touch && !m.group.contains(e.target)) { m.touch = false; syncMenu(m); }
+    });
+  }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      groups.forEach(function (g) {
-        var focused = g.contains(document.activeElement);
-        if (!focused && !g.matches(":hover")) return;
+      menus.forEach(function (m) {
+        var focused = m.group.contains(document.activeElement);
+        if (!focused && !m.mouse && !m.touch) return;
         // a link in the menu is about to be hidden, so focus goes back to its trigger
-        var sub = g.querySelector(".submenu"), t = g.querySelector(".nav-trigger");
-        if (focused && sub && t && sub.contains(document.activeElement)) t.focus();
-        g.classList.add("is-dismissed");
+        var sub = m.group.querySelector(".submenu");
+        if (focused && sub && sub.contains(document.activeElement)) m.trigger.focus();
+        m.dismissed = true;
       });
       closeAll();
       if (panel && panel.classList.contains("open")) {
