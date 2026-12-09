@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var q=location.search;if(/[?&]motion=1/.test(q)){try{localStorage.setItem("pi-motion","on")}catch(e){}}if(/[?&]motion=0/.test(q)){try{localStorage.removeItem("pi-motion")}catch(e){}}var f=false;try{f=localStorage.getItem("pi-motion")==="on"}catch(e){}if(f)window.__PIFX_FORCE=true;if(f||!matchMedia("(prefers-reduced-motion:reduce)").matches){var d=document.documentElement;d.className+=" anim";setTimeout(function(){d.className+=" anim-done"},900);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<title>Adaptive Design of Experiments Software | PI Probaligence</title><meta name="description" content="Design of experiments software that adapts: STOCHOS learns from every result, proposes the next runs, and tells you its confidence with each prediction.">
+<!-- Landing page for an ad run (Jason's Q6, way 2): out of search, no canonical line, and no link from any page, sitemap, feed, or llms.txt. -->
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="Adaptive Design of Experiments Software | PI Probaligence"><meta property="og:description" content="Design of experiments software that adapts: STOCHOS learns from every result, proposes the next runs, and tells you its confidence with each prediction."><meta property="og:image" content="https://probaligence.com/assets/media/doe-film-2026-10-30-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"Design of Experiments Software","item":"https://probaligence.com/design-of-experiments-software/"}]}
+</script><style>
+@font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-sans-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+/* overflow-x is clip, not hidden. hidden forces overflow-y to compute to auto, which makes
+   body a scroll container, and a scroll container that never scrolls is the scrollport every
+   descendant position:sticky then measures against, so sticky silently does nothing anywhere
+   on the page. clip does the same clipping without that side effect (site.css already relies
+   on it for html), and the use-case readout below needs sticky to work. */
+body{margin:0;background:#060607;color:#F4F3EF;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:#FFB006;color:#000}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript><style>
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
+</style>
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=a8ed1256">
+<link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/probaligence-site-preview/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/probaligence-site-preview/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060607">
+<noscript><style>@media(max-width:960px){.nav-toggle{display:none}.mobile-panel{max-height:none!important;opacity:1!important;overflow:visible!important;border-bottom:1px solid rgba(255,255,255,.08)}}[data-uc-body]{max-height:none!important;opacity:1!important;display:block!important}</style></noscript>
+<noscript><style>[data-video-start]{display:none!important}</style></noscript>
+</head>
+<body>
+<header class="site-header" role="banner">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="nav-inner">
+    <a href="/probaligence-site-preview/" class="brand" aria-label="PI Probaligence home">
+      <img width="35" height="34" src="/probaligence-site-preview/assets/logos/pi-mark-dark.svg" alt="" aria-hidden="true">
+      <img width="128" height="15" class="brand-word" src="/probaligence-site-preview/assets/logos/pi-wordmark-dark.svg" alt="Probaligence">
+    </a>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" aria-label="Primary">
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Products <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/stochos/"><b>STOCHOS</b><span>The predictive engine</span></a>
+          <a href="/probaligence-site-preview/stochos-flow/"><b>STOCHOS Flow</b><span>Visual, agentic workflows</span></a>
+          <a href="/probaligence-site-preview/stochos-flow-server/"><b>STOCHOS Flow Server</b><span>Expert tools for the whole company</span></a>
+        </div>
+      </div>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/ai-for-engineering/"><b>AI for Engineering</b><span>Accelerate CFD, FEM, and CAE</span></a>
+          <a href="/probaligence-site-preview/paint-coating/"><b>AI for Paint and Coatings</b><span>Target formulation, fewer trials</span></a>
+          <a href="/probaligence-site-preview/ai-for-chemical-process-optimization/"><b>AI for Chemical R&amp;D</b><span>Smarter experiments and scale-up</span></a>
+        </div>
+      </div>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Science <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/science/"><b>Science overview</b></a>
+          <a href="/probaligence-site-preview/how-stochos-works/"><b>How STOCHOS works</b><span>The DIM-GP model</span></a>
+          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 tasks and studies</span></a>
+          <div class="sep"></div>
+          <a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
+          <a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
+          <a href="/probaligence-site-preview/multi-fidelity-modeling/">Multi-Fidelity Modeling</a>
+          <a href="/probaligence-site-preview/uncertainty-quantification/">Uncertainty Quantification</a>
+          <a href="/probaligence-site-preview/sensitivity-analysis/">Sensitivity Analysis</a>
+          <a href="/probaligence-site-preview/generative-design/">Generative Design</a>
+        </div>
+      </div>
+      <a class="nav-link" href="/probaligence-site-preview/news/">News and Guides</a>
+      <a class="nav-link" href="/probaligence-site-preview/about/">About</a>
+      <a class="nav-cta" href="/probaligence-site-preview/contact/">Request a Demo</a>
+      <a class="nav-portal" href="https://downloads.probaligence.com/login" target="_blank" rel="noopener" aria-label="Customer Portal" title="Customer Portal"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.2c.5-3.3 3.5-5.3 7.4-5.3s6.9 2 7.4 5.3"/></svg><span>Customer Portal</span></a>
+    </nav>
+  </div>
+  <div class="mobile-panel" id="mobile-nav">
+    <nav aria-label="Mobile">
+      <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
+      <div class="m-label">Solutions</div>
+      <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
+      <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
+      <a class="m-sub" href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a>
+      <div class="m-label">Science</div>
+      <a class="m-sub" href="/probaligence-site-preview/science/">Science overview</a>
+      <a class="m-sub" href="/probaligence-site-preview/how-stochos-works/">How STOCHOS works</a>
+      <a class="m-sub" href="/probaligence-site-preview/science/benchmarks/">Benchmarks</a>
+      <a class="m-sub" href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
+      <a class="m-sub" href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
+      <a class="m-sub" href="/probaligence-site-preview/multi-fidelity-modeling/">Multi-Fidelity Modeling</a>
+      <a class="m-sub" href="/probaligence-site-preview/uncertainty-quantification/">Uncertainty Quantification</a>
+      <a class="m-sub" href="/probaligence-site-preview/sensitivity-analysis/">Sensitivity Analysis</a>
+      <a class="m-sub" href="/probaligence-site-preview/generative-design/">Generative Design</a>
+      <div class="m-sep"></div>
+      <a class="m-item" href="/probaligence-site-preview/news/">News and Guides</a>
+      <a class="m-item" href="/probaligence-site-preview/about/">About</a>
+      <a class="nav-cta-ghost" href="/probaligence-site-preview/challenge/">Try to beat STOCHOS</a>
+      <a class="nav-cta" href="/probaligence-site-preview/contact/">Request a Demo</a>
+      <a class="m-portal" href="https://downloads.probaligence.com/login" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.2c.5-3.3 3.5-5.3 7.4-5.3s6.9 2 7.4 5.3"/></svg><span>Customer Portal</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1" style="display: block;">
+
+  <!-- Staged sample, 2026-12-03 (site update board, job buyer-pages-2). One short page for the search
+       "design of experiments software", in the frame of the first sample (ai-simulation-software):
+       one screen of offer, one of proof, one of next step. Not linked from any page, not in the sitemap, noindex.
+       The film player is the one of /paint-coating/ (the source gets its address on the click, so the
+       30 MB file loads only when a visitor starts it). -->
+  <style id="ais-css">
+  /* 1280px with the sections' 24px side padding: the same content edge as the live pages and the footer. */
+  .ais-wrap{max-width:1280px;margin:0 auto;position:relative}
+  .ais-eyebrow{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#FFB006}
+  .ais-btn-p,.ais-btn-s{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:2px;font:600 15.5px/1 'IBM Plex Sans',sans-serif;text-decoration:none}
+  .ais-btn-p{background:#FFB006;color:#08070A;transition:filter .15s,transform .15s}
+  .ais-btn-p:hover{filter:brightness(1.08);transform:translateY(-1px)}
+  .ais-btn-s{border:1px solid rgba(255,255,255,.22);color:#F4F3EF;transition:border-color .15s,background .15s}
+  .ais-btn-s:hover{border-color:rgba(255,255,255,.46);background:rgba(255,255,255,.05)}
+  .ais-btn-p:focus-visible,.ais-btn-s:focus-visible,.ais-next:focus-visible,.ais-more a:focus-visible{outline:2px solid #FFCA4D;outline-offset:3px}
+
+  /* Screen 1: the offer. No hero photo: the headline, the answer, and the button are the first paint. */
+  .ais-hero{position:relative;padding:124px 24px 76px;overflow:clip;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ais-hero-glow{position:absolute;top:-14%;right:-6%;width:740px;height:540px;max-width:90vw;background:radial-gradient(rgba(255,176,6,.1),transparent 64%);pointer-events:none}
+  .ais-crumb{font:400 13px/1 'IBM Plex Mono',monospace;color:#82827C;margin-bottom:36px}
+  .ais-crumb a{color:#82827C;text-decoration:none}
+  .ais-crumb a:hover{color:#B8B8B2}
+  .ais-crumb .sep{color:#3A3A38}
+  .ais-crumb .here{color:#9C9C96}
+  .ais-hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(36px,5vw,68px);align-items:center}
+  .ais-hero h1{margin-top:20px;font:700 clamp(2.25rem,1.3rem + 3.6vw,3.875rem)/1.05 'Space Grotesk',sans-serif;letter-spacing:-.025em;max-width:17ch;text-wrap:balance}
+  .ais-hero h1 span{color:#FFB006}
+  .ais-lede{margin-top:22px;color:#B8B8B2;font-size:clamp(1rem,.94rem + .3vw,1.125rem);line-height:1.65;max-width:58ch}
+  .ais-lede b{color:#F4F3EF;font-weight:600}
+  .ais-cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+  .ais-trust{margin-top:22px;font:500 11.5px/1.7 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#82827C}
+  .ais-fig{margin:0;border:1px solid rgba(255,255,255,.09);border-radius:4px;padding:14px;background:#000}
+  .ais-fig-k{font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#82827C;margin-bottom:12px}
+  .ais-fig img{display:block;width:100%;height:auto;border-radius:2px}
+  .ais-fig video{display:block;width:100%;height:auto;border-radius:2px;background:#000}
+  .ais-fig-labels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;font:500 12px/1.35 'IBM Plex Mono',monospace;color:#B9B9B2}
+  .ais-fig-labels span:last-child{color:#FFB006}
+  .ais-stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ais-fig figcaption{font:400 12.5px/1.5 'IBM Plex Mono',monospace;color:#82827C;margin-top:10px}
+
+  /* Screen 2: the proof. One reference example, its three numbers, and the sentence that scopes them. */
+  .ais-proof{padding:clamp(56px,7vw,96px) 24px;background:#0A0908;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ais-h2{margin-top:16px;font:700 clamp(1.625rem,1.1rem + 2.2vw,2.5rem)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;max-width:24ch;text-wrap:balance}
+  .ais-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:clamp(28px,3.4vw,44px);border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}
+  .ais-stat{padding:22px 18px 22px 0}
+  .ais-stat + .ais-stat{padding-left:clamp(14px,2.4vw,30px);border-left:1px solid rgba(255,255,255,.09)}
+  .ais-stat-n{font:700 clamp(1.75rem,1.1rem + 3vw,3.25rem)/1 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#FFB006;white-space:nowrap}
+  .ais-stat-l{margin-top:10px;color:#B8B8B2;font-size:14px;line-height:1.45;max-width:22ch}
+  .ais-proof-p{margin-top:26px;color:#B8B8B2;font-size:16.5px;line-height:1.65;max-width:68ch}
+  .ais-more{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;line-height:1.5}
+  .ais-more a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.38);padding:6px 0}
+  .ais-more a:hover{border-bottom-color:#FFB006}
+
+  /* What the model does: four short rows, two by two on a desktop. */
+  .ais-what{padding:clamp(56px,7vw,96px) 24px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ais-what-intro{margin-top:14px;color:#B8B8B2;font-size:16.5px;line-height:1.65;max-width:62ch}
+  .ais-what-intro a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.38)}
+  .ais-rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:clamp(24px,3vw,38px)}
+  .ais-row{padding:24px 0;border-top:1px solid rgba(255,255,255,.09)}
+  .ais-row-n{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:rgba(255,176,6,.75)}
+  .ais-row h3{margin-top:12px;font:600 18.5px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#F4F3EF}
+  .ais-row p{margin-top:8px;color:#B8B8B2;font-size:15px;line-height:1.6;max-width:52ch}
+
+  /* Where to go next: the pages a reader of this one opens. */
+  .ais-nexts{padding:clamp(48px,6vw,80px) 24px;background:#0A0908;border-bottom:1px solid rgba(255,255,255,.07)}
+  .ais-next-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+  .ais-next{display:block;padding:18px 18px 20px;border:1px solid rgba(255,255,255,.1);border-radius:4px;text-decoration:none;color:#F4F3EF;transition:border-color .15s,background .15s}
+  .ais-next:hover{border-color:rgba(255,176,6,.5);background:rgba(255,176,6,.04)}
+  .ais-next b{display:block;font:600 16px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.01em}
+  .ais-next span{display:block;margin-top:8px;color:#9C9C96;font-size:14px;line-height:1.5}
+
+  /* Screen 3: the next step (toolbox cta-closing-section, shortened from a full viewport to its content). */
+  .cta-close{position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(84px,11vw,136px) 24px;overflow:clip}
+  .cta-close .glow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(820px,120vw);height:520px;background:radial-gradient(closest-side,rgba(255,176,6,.1),transparent 62%);pointer-events:none}
+  .cta-close .frame{position:absolute;inset:22px;pointer-events:none}
+  .cta-close .tick{position:absolute;width:14px;height:14px}
+  .cta-close .tick::before,.cta-close .tick::after{content:'';position:absolute;background:rgba(255,176,6,.5)}
+  .cta-close .tick::before{width:100%;height:1px;top:50%}
+  .cta-close .tick::after{height:100%;width:1px;left:50%}
+  .cta-close .tick.tl{top:0;left:0}.cta-close .tick.tr{top:0;right:0}
+  .cta-close .tick.bl{bottom:0;left:0}.cta-close .tick.br{bottom:0;right:0}
+  .cta-close .inner{position:relative;text-align:center;max-width:760px}
+  .cta-close h2{margin-top:20px;font:700 clamp(1.875rem,1.2rem + 3vw,3.375rem)/1.06 'Space Grotesk',sans-serif;letter-spacing:-.025em;text-wrap:balance}
+  .cta-close .sub{margin:18px auto 0;max-width:46ch;color:#9C9C96;font-size:16px;line-height:1.65}
+  .cta-close .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .cta-close .foot{margin-top:26px;font:500 11.5px/1.7 'IBM Plex Mono',monospace;color:#82827C}
+
+  @media (max-width:900px){
+    .ais-hero-grid{grid-template-columns:minmax(0,1fr)}
+    .ais-next-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .ais-hero{padding:104px 24px 52px}
+    .ais-crumb{margin-bottom:26px}
+    /* One thumb, one column: both buttons take the full width and keep a 50px touch height. */
+    .ais-cta-row,.cta-close .row{flex-direction:column;align-items:stretch}
+    .ais-rows{grid-template-columns:minmax(0,1fr)}
+    .ais-stat{padding:18px 10px 18px 0}
+    .ais-stat-l{font-size:13px}
+    .ais-next-grid{grid-template-columns:minmax(0,1fr)}
+    .cta-close .frame{inset:12px}
+  }
+  @media (prefers-reduced-motion:reduce){.ais-btn-p,.ais-btn-s,.ais-next{transition:none}.ais-btn-p:hover{transform:none}}
+  </style>
+  <style id="ais-doe-css">
+  .ais-stats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Follow-up 2 (B7): each tile reads name, colon, figure: "STOCHOS: 149 of 150 runs". The name stands over the
+     figure, "of 150 runs" beside it, and one small line under it. On a phone the 2 tiles stand one under the other. */
+  .ais-stats.named .ais-stat-k{font:600 16px/1.35 'Space Grotesk',sans-serif;color:#F4F3EF;margin-bottom:10px}
+  .ais-stats.named .ais-stat-n{white-space:normal}
+  .ais-stats.named .ais-stat-n span{display:inline-block;white-space:nowrap;margin-left:.12em;font:600 clamp(16px,.9rem + .5vw,22px)/1.2 'Space Grotesk',sans-serif;letter-spacing:0;color:#F4F3EF}
+  .ais-stats.named .ais-stat-l{max-width:none}
+  @media (max-width:640px){
+    .ais-stats.named{grid-template-columns:minmax(0,1fr)}
+    .ais-stats.named .ais-stat{padding:18px 0}
+    .ais-stats.named .ais-stat + .ais-stat{padding-left:0;border-left:0;border-top:1px solid rgba(255,255,255,.09)}
+  }
+  .ais-film{position:relative;overflow:hidden;border-radius:2px;background:#000}
+  .ais-film video{display:block;width:100%;height:auto}
+  [data-video-start]:hover{background:rgba(255,176,6,.05)!important}
+  /* the play button sits in the thumbnail's empty band above the logo, as on /paint-coating/ */
+  .film-play{position:absolute;left:50%;top:17%;width:40px;height:40px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FFB006;box-shadow:rgba(0,0,0,.45) 0 8px 26px;transition:transform .2s ease}
+  @supports (aspect-ratio:1/1){.film-play{width:clamp(28px,7.2%,76px);height:auto;aspect-ratio:1/1}}
+  .film-play svg{width:34%;height:auto;margin-left:8%;display:block}
+  [data-video-start]:hover .film-play{transform:translate(-50%,-50%) scale(1.06)}
+  @media (prefers-reduced-motion:reduce){.film-play{transition:none}[data-video-start]:hover .film-play{transform:translate(-50%,-50%)}}
+  [data-video-start]:focus-visible{outline:2px solid #FFB006;outline-offset:-4px}
+  .ais-fig figcaption a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.38)}
+  </style>
+
+  <section data-hero-in class="ais-hero">
+    <div class="ais-hero-glow" aria-hidden="true"></div>
+    <div class="ais-wrap">
+      <nav class="ais-crumb" aria-label="Breadcrumb"><a href="/probaligence-site-preview/">Home</a> <span class="sep">/</span> <span class="here">Design of experiments software</span></nav>
+      <div class="ais-hero-grid">
+        <div>
+          <div class="ais-eyebrow">For R&amp;D and lab teams</div>
+          <h1>Design of experiments software <span>that learns from every result</span></h1>
+          <p class="ais-lede"><b>STOCHOS plans your experiments as the results come in.</b> It starts with a space-filling first batch inside your constraints. Then it learns from every result so far and proposes the next runs, each with its predicted outcome and a 95 percent range. It replaces neither the lab nor the solver: you run the proposed experiments, and you decide when to stop.</p>
+          <div class="ais-cta-row">
+            <a class="ais-btn-p" href="/probaligence-site-preview/contact/">Request a Demo</a>
+            <a class="ais-btn-s" href="/probaligence-site-preview/stochos/">Explore STOCHOS</a>
+          </div>
+          <p class="ais-trust">Ansys Technology Partner &middot; Part of CADFEM Group since 2024</p>
+        </div>
+        <figure class="ais-fig">
+          <div class="ais-fig-k">Film: AI-enhanced design of experiments (DoE)</div>
+          <div class="ais-film">
+            <video id="doe-film-video" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="1920" height="1080" poster="/probaligence-site-preview/assets/media/doe-film-2026-10-30-thumbnail.webp" aria-label="Film: AI-enhanced design of experiments with STOCHOS"><source data-src="/probaligence-site-preview/assets/media/doe-film-2026-10-30.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/probaligence-site-preview/assets/media/doe-film-2026-10-30.vtt"></video>
+            <button type="button" data-video-start aria-controls="doe-film-video" aria-label="Play the film" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; transition: background 0.2s ease;"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M2 2.2 20 12 2 21.8Z" fill="#08070A"></path></svg></span></button>
+          </div>
+          <figcaption>The loop as a film, with English captions. It starts when you press play.</figcaption>
+          <noscript><p style="margin-top: 10px; font-size: 14px; line-height: 1.6;"><a href="/probaligence-site-preview/assets/media/doe-film-2026-10-30.mp4" style="color: rgb(255, 176, 6);">Open the video file (MP4)</a></p></noscript>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="proof" class="ais-proof" data-reveal="">
+    <div class="ais-wrap">
+      <div class="ais-eyebrow">Benchmark study</div>
+      <h2 class="ais-h2" id="target-reached-in-149-of-150-runs">Target reached in 149 of 150 runs</h2>
+      <div class="ais-stats two named">
+        <div class="ais-stat"><div class="ais-stat-k">STOCHOS:</div><div class="ais-stat-n">149 <span>of 150 runs</span></div><div class="ais-stat-l">found a recipe that met every target</div></div>
+        <div class="ais-stat"><div class="ais-stat-k">Classical design of experiments:</div><div class="ais-stat-n">78 <span>of 150 runs</span></div><div class="ais-stat-l">in the same study</div></div>
+      </div>
+      <p class="ais-proof-p">In a virtual study on concrete recipes, built on public laboratory data, each method had to find a recipe that met a strength target, a CO<sub>2</sub> limit, and a cost limit at once. STOCHOS found one in 149 of 150 runs, classical design of experiments in 78. The lab in this study is a computer model, not a real laboratory.</p>
+      <div class="ais-more">
+        <a href="/probaligence-site-preview/science/benchmarks/">The full study on the benchmarks page</a>
+        <a href="/probaligence-site-preview/bayesian-optimization/">The method behind the loop: Bayesian optimization</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="what-it-does" class="ais-what" data-reveal="">
+    <div class="ais-wrap">
+      <div class="ais-eyebrow">What it does</div>
+      <h2 class="ais-h2" id="what-the-software-does-in-a-campaign">What the software does in a campaign</h2>
+      <p class="ais-what-intro">STOCHOS is the predictive engine. You run a campaign in <a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>, the visual workflow layer, or from Python.</p>
+      <div class="ais-rows">
+        <div class="ais-row">
+          <div class="ais-row-n">01</div>
+          <h3>Starts inside your constraints</h3>
+          <p>You set the variables, the objectives, and the constraints: a mixture that adds up to 100 percent, a ratio, a range. The first batch already holds them.</p>
+        </div>
+        <div class="ais-row">
+          <div class="ais-row-n">02</div>
+          <h3>Proposes each next batch</h3>
+          <p>The lab sheet lists every proposed run with its predicted properties, a 95 percent range, and the probability of meeting all constraints.</p>
+        </div>
+        <div class="ais-row">
+          <div class="ais-row-n">03</div>
+          <h3>Handles several goals at once</h3>
+          <p>Several objectives, several runs per round for a lab batch or parallel simulations, and failed runs that teach the model which regions to avoid.</p>
+        </div>
+        <div class="ais-row">
+          <div class="ais-row-n">04</div>
+          <h3>Shows when more runs stop paying</h3>
+          <p>A tracker reports the best result per batch, the lab result against the prediction, and the expected gain of the next batch. The decision to stop stays with you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="read-further" class="ais-nexts" data-reveal="">
+    <div class="ais-wrap">
+      <div class="ais-eyebrow">Read further</div>
+      <div class="ais-next-grid">
+        <a class="ais-next" href="/probaligence-site-preview/bayesian-optimization/"><b>Bayesian optimization</b><span>The method that picks each next run.</span></a>
+        <a class="ais-next" href="/probaligence-site-preview/paint-coating/"><b>AI for Paint and Coatings</b><span>Formulation work in paint and coatings R&amp;D.</span></a>
+        <a class="ais-next" href="/probaligence-site-preview/ai-for-chemical-process-optimization/"><b>AI for Chemical R&amp;D</b><span>Experiments, process settings, and scale-up.</span></a>
+        <a class="ais-next" href="/probaligence-site-preview/stochos/"><b>STOCHOS</b><span>The predictive engine and its methods.</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-close" id="next-step" data-reveal="">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="frame" aria-hidden="true">
+      <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+    </div>
+    <div class="inner">
+      <div class="ais-eyebrow">Next step</div>
+      <h2 id="see-stochos-on-your-own-data">See STOCHOS on your own data</h2>
+      <p class="sub">Bring one use case, bottleneck, or dataset, and we will show where probabilistic AI fits.</p>
+      <div class="row">
+        <a class="ais-btn-p" href="/probaligence-site-preview/contact/">Request a Demo</a>
+        <a class="ais-btn-s" href="/probaligence-site-preview/stochos/">Explore STOCHOS</a>
+      </div>
+      <p class="foot">Local, probabilistic AI for engineering and R&amp;D.</p>
+    </div>
+  </section>
+</main>
+<section class="logo-marquee" aria-label="Partners, customers and research collaborators">
+  <div class="label">Partners, customers, and research collaborators</div>
+  <div class="marquee-mask">
+    <div class="marquee-track"><div class="row"><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/ansys.svg" alt="Ansys" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/cadfem.svg" alt="CADFEM" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/simutech-group.png" alt="SimuTech Group" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mesco.png" alt="MESco" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/tsne.png" alt="TSNE" loading="lazy"></span><span class="logo-cell"><img class="logo-badge" src="/probaligence-site-preview/assets/partners/nafems-member.png" alt="NAFEMS Member" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/bosch.svg" alt="Bosch" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/zf.svg" alt="ZF" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/gemu.svg" alt="GEMU" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dlr.svg" alt="DLR" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/adler-lacke.jpg" alt="Adler Lacke" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mankiewicz.svg" alt="Mankiewicz" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dulux.png" alt="Dulux" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/plixxent.svg" alt="Plixxent" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fraunhofer.svg" alt="Fraunhofer" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/hochschule-niederrhein.svg" alt="Hochschule Niederrhein" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fuell.png" alt="FUELL Lab Automation" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/humotion.png" alt="Humotion" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/uni-hamburg.svg" alt="Universitaet Hamburg" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/robert-bosch-stiftung.svg" alt="Robert Bosch Stiftung" loading="lazy"></span><span class="logo-cell"><img class="logo-wide" src="/probaligence-site-preview/assets/partners/itficient.png" alt="ITficient" loading="lazy"></span></div><div class="row" aria-hidden="true"><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/ansys.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/cadfem.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/simutech-group.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mesco.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/tsne.png" alt="" loading="lazy"></span><span class="logo-cell"><img class="logo-badge" src="/probaligence-site-preview/assets/partners/nafems-member.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/bosch.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/zf.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/gemu.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dlr.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/adler-lacke.jpg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mankiewicz.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dulux.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/plixxent.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fraunhofer.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/hochschule-niederrhein.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fuell.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/humotion.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/uni-hamburg.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/robert-bosch-stiftung.svg" alt="" loading="lazy"></span><span class="logo-cell"><img class="logo-wide" src="/probaligence-site-preview/assets/partners/itficient.png" alt="" loading="lazy"></span></div></div>
+  </div>
+</section>
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/probaligence-site-preview/" class="brand"><img width="33" height="32" src="/probaligence-site-preview/assets/logos/pi-mark-dark.svg" alt="" aria-hidden="true"><img width="120" height="14" class="brand-word" src="/probaligence-site-preview/assets/logos/pi-wordmark-dark.svg" alt="Probaligence"></a>
+        <p>Local, probabilistic AI for engineering and R&amp;D. Fast predictions with quantified uncertainty, run on your own infrastructure.</p>
+        <div class="footer-cred">
+          <img width="157" height="40" loading="lazy" class="cred-ansys" src="/probaligence-site-preview/assets/logos/ansys-technology-partner.svg" alt="Official Ansys Technology Partner">
+          <img width="135" height="19" loading="lazy" class="cred-cadfem" src="/probaligence-site-preview/assets/logos/cadfem-part-of.svg" alt="Part of the CADFEM Group">
+        </div>
+        <div class="footer-social">
+          <a class="social-btn" href="https://www.linkedin.com/company/pi-probaligence-gmbh/" target="_blank" rel="noopener" aria-label="PI Probaligence on LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.youtube.com/channel/UC9zfHL5cgR0WpY5wdn9RQCQ" target="_blank" rel="noopener" aria-label="PI Probaligence on YouTube" title="YouTube">
+            <svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+          </a>
+        </div>
+        <a class="footer-newsletter" href="/probaligence-site-preview/newsletter/" style="display: inline-flex; align-items: center; margin-top: 18px; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255, 176, 6, 0.55); border-radius: 6px; color: rgb(255, 176, 6); font: 600 13.5px / 1 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: 0.01em; text-decoration: none;">Subscribe to the newsletter</a>
+      </div>
+      <div>
+        <div class="f-h">Products</div>
+        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
+      </div>
+      <div>
+        <div class="f-h">Solutions</div>
+        <ul><li><a href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a></li><li><a href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a></li><li><a href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a></li></ul>
+      </div>
+      <div>
+        <div class="f-h">Science</div>
+        <ul><li><a href="/probaligence-site-preview/science/">Science overview</a></li><li><a href="/probaligence-site-preview/how-stochos-works/">How STOCHOS works</a></li><li><a href="/probaligence-site-preview/science/benchmarks/">Benchmarks</a></li><li><a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a></li><li><a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a></li><li><a href="/probaligence-site-preview/multi-fidelity-modeling/">Multi-Fidelity Modeling</a></li><li><a href="/probaligence-site-preview/uncertainty-quantification/">Uncertainty Quantification</a></li><li><a href="/probaligence-site-preview/sensitivity-analysis/">Sensitivity Analysis</a></li><li><a href="/probaligence-site-preview/generative-design/">Generative Design</a></li></ul>
+      </div>
+      <div>
+        <div class="f-h">Company</div>
+        <ul><li><a href="/probaligence-site-preview/about/">About</a></li><li><a href="/probaligence-site-preview/news/">News and Guides</a></li><li><a href="/probaligence-site-preview/contact/">Contact</a></li><li><a class="amber" href="/probaligence-site-preview/contact/">Request a Demo</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="copy">&copy; <span data-year>2026</span> PI Probaligence GmbH</span>
+      <span class="legal">
+        <a href="/probaligence-site-preview/imprint/">Imprint</a>
+        <a href="/probaligence-site-preview/privacy/">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
+<script src="/probaligence-site-preview/site.js?v=c67a8e9f" defer></script>
+<script>(function(){var bs=document.querySelectorAll('[data-video-start]');for(var i=0;i<bs.length;i++)(function(b){var v=document.getElementById(b.getAttribute('aria-controls'));if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){var s=v.querySelector('source[data-src]');if(s&&!s.getAttribute('src')){s.setAttribute('src',s.getAttribute('data-src'));v.load();}v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})(bs[i]);})();</script>
+<a href="../feedback/?page=General%20/%20whole%20site" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
+</body>
+</html>

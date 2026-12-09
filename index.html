@@ -13,7 +13,7 @@
 </script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"PI Probaligence","alternateName":["PI Probaligence GmbH","Probaligence"],"url":"https://probaligence.com/","publisher":{"@type":"Organization","name":"PI Probaligence GmbH","url":"https://probaligence.com/"}}
 </script><script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does PI Probaligence do?","acceptedAnswer":{"@type":"Answer","text":"PI Probaligence develops local, probabilistic AI for engineering and R&D. It uses your existing simulation, experimental, and process data to build fast surrogate models that predict results for new variants and quantify uncertainty. This shortens development cycles and supports more reliable decisions, without needing an in-house ML team."}},{"@type":"Question","name":"What is probabilistic AI?","acceptedAnswer":{"@type":"Answer","text":"Probabilistic AI returns a prediction together with a measure of confidence, not a single number with no context. For engineering, that means you can see where a model is reliable and where it is not, which matters when decisions carry cost or risk and data is limited."}},{"@type":"Question","name":"What is the difference between STOCHOS and STOCHOS Flow?","acceptedAnswer":{"@type":"Answer","text":"STOCHOS is the probabilistic intelligence layer: the modeling, prediction, and optimization engine. STOCHOS Flow is the visual, agentic workflow layer to build, automate, reuse, and export workflows. STOCHOS does the predicting; STOCHOS Flow makes it accessible and repeatable for a team."}},{"@type":"Question","name":"Does the software run locally?","acceptedAnswer":{"@type":"Answer","text":"Yes. PI is local-first. Every workflow runs on your own infrastructure, and STOCHOS Flow can use a local language model through Ollama. Optional cloud models are available only if you choose them. Local execution keeps sensitive data and IP on your systems, which matters for confidentiality and compliance."}},{"@type":"Question","name":"Can it run offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Using an offline license, STOCHOS supports fully air-gapped deployment: installed and run with no outbound network connections, so the entire workflow stays sealed on your own systems. The predictive engine and a local language model through Ollama run offline, and cloud models are simply off. The default networked install performs an online license check."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does PI Probaligence do?","acceptedAnswer":{"@type":"Answer","text":"PI Probaligence develops local, probabilistic AI for engineering and R&D. It uses your existing simulation, experimental, and process data to build fast surrogate models that predict results for new variants and quantify uncertainty. This shortens development cycles and supports more reliable decisions, without needing an in-house ML team."}},{"@type":"Question","name":"What is probabilistic AI?","acceptedAnswer":{"@type":"Answer","text":"Probabilistic AI returns a prediction together with a measure of confidence, not a single number with no context. For engineering, that means you can see where a model is reliable and where it is not, which matters when decisions carry cost or risk and data is limited."}},{"@type":"Question","name":"What is the difference between STOCHOS and STOCHOS Flow?","acceptedAnswer":{"@type":"Answer","text":"STOCHOS is the probabilistic intelligence layer: the modeling, prediction, and optimization engine. STOCHOS Flow is the visual, agentic workflow layer to build, automate, reuse, and export workflows. STOCHOS does the predicting; STOCHOS Flow makes it accessible and repeatable for a team. STOCHOS Flow Server, the third layer, is the company platform where experts publish the Engineering Agents they built in STOCHOS Flow, and colleagues use them in the browser."}},{"@type":"Question","name":"Does the software run locally?","acceptedAnswer":{"@type":"Answer","text":"Yes. PI is local-first. Every workflow runs on your own infrastructure, and STOCHOS Flow can use a local language model through Ollama. Optional cloud models are available only if you choose them. Local execution keeps sensitive data and IP on your systems, which matters for confidentiality and compliance."}},{"@type":"Question","name":"Can it run offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. Using an offline license, STOCHOS supports fully air-gapped deployment: installed and run with no outbound network connections, so the entire workflow stays sealed on your own systems. The predictive engine and a local language model through Ollama run offline, and cloud models are simply off. The default networked install performs an online license check."}}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-500.woff2') format('woff2');font-weight:500;font-display:swap}
@@ -90,8 +90,14 @@ h1,h2,h3,h4,p{margin:0}
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
     <nav class="nav" id="primary-nav" aria-label="Primary">
-      <a class="nav-link" href="/probaligence-site-preview/stochos/">STOCHOS</a>
-      <a class="nav-link" href="/probaligence-site-preview/stochos-flow/">STOCHOS&nbsp;Flow</a>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Products <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/stochos/"><b>STOCHOS</b><span>The predictive engine</span></a>
+          <a href="/probaligence-site-preview/stochos-flow/"><b>STOCHOS Flow</b><span>Visual, agentic workflows</span></a>
+          <a href="/probaligence-site-preview/stochos-flow-server/"><b>STOCHOS Flow Server</b><span>Expert tools for the whole company</span></a>
+        </div>
+      </div>
       <div class="has-menu">
         <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
         <div class="submenu">
@@ -125,6 +131,7 @@ h1,h2,h3,h4,p{margin:0}
     <nav aria-label="Mobile">
       <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
       <div class="m-label">Solutions</div>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
       <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
@@ -424,15 +431,16 @@ h1,h2,h3,h4,p{margin:0}
 
   <section data-reveal="" style="padding: clamp(50px, 6.5vw, 92px) 24px; background: rgb(10, 9, 8); opacity: 1; transform: none; filter: none; transition: opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);">
     <div style="max-width: 1100px; margin: 0px auto;">
-      <div style="font: 500 12px / 1 'IBM Plex Mono',monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 22px;">Two layers, one local system</div>
+      <div style="font: 500 12px / 1.5 'IBM Plex Mono',monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 19px;">Three layers, <span style="white-space:nowrap">built to scale your knowledge</span></div>
       <h2 id="what-pi-probaligence-provides" style="font: 700 clamp(28px, 4.4vw, 50px) / 1.1 'Space Grotesk',sans-serif; letter-spacing: -0.02em; max-width: 20ch;">What PI Probaligence provides</h2>
-      <p style="margin-top: 22px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.65; max-width: 60ch;">STOCHOS predicts. STOCHOS Flow turns it into agentic, reusable workflows. Both run locally.</p>
+      <p style="margin-top: 22px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.65; max-width: 60ch;">STOCHOS predicts. STOCHOS Flow turns it into agentic, reusable workflows. STOCHOS Flow Server brings the finished tool to the whole company. STOCHOS and STOCHOS Flow run locally, and each company runs its own server.</p>
 
       <div data-layers style="margin-top: 30px;">
         <div role="tablist" aria-label="Product layers" data-toggle style="position:relative;display:inline-flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px;">
-          <span data-pill aria-hidden="true" style="position:absolute;top:5px;bottom:5px;left:0;width:0;background:#FFB006;border-radius:999px;transition:left .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1);pointer-events:none;"></span>
-          <button type="button" data-layer-btn="stochos" role="tab" id="layer-tab-stochos" aria-controls="layer-panel-stochos" aria-selected="true" style="position:relative;z-index:1;border:0;background:transparent;color:#08070A;font:600 14px/1 'IBM Plex Sans',sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;transition:color .3s">STOCHOS</button>
+          <span data-pill aria-hidden="true" style="position:absolute;top:5px;left:0;width:0;height:calc(100% - 10px);background:#FFB006;border-radius:999px;transition:left .55s cubic-bezier(.2,.7,.2,1),top .55s cubic-bezier(.2,.7,.2,1),width .55s cubic-bezier(.2,.7,.2,1),height .55s cubic-bezier(.2,.7,.2,1);pointer-events:none;"></span>
+          <button type="button" data-layer-btn="stochos" role="tab" id="layer-tab-stochos" aria-controls="layer-panel-stochos" aria-selected="true" style="position:relative;z-index:1;border:0;background:#FFB006;color:#08070A;font:600 14px/1 'IBM Plex Sans',sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;transition:color .3s">STOCHOS</button>
           <button type="button" data-layer-btn="flow" role="tab" id="layer-tab-flow" aria-controls="layer-panel-flow" aria-selected="false" style="position:relative;z-index:1;border:0;background:transparent;color:#F4F3EF;font:600 14px/1 'IBM Plex Sans',sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;transition:color .3s">STOCHOS Flow</button>
+          <button type="button" data-layer-btn="server" role="tab" id="layer-tab-server" aria-controls="layer-panel-server" aria-selected="false" style="position:relative;z-index:1;border:0;background:transparent;color:#F4F3EF;font:600 14px/1 'IBM Plex Sans',sans-serif;padding:11px 20px;border-radius:999px;cursor:pointer;transition:color .3s">STOCHOS Flow Server</button>
         </div>
         <style>/* Both panels sit in the same single grid cell, so the row is sized by whichever
            is taller. On a phone the hidden Flow panel is the taller one and leaves a large empty
@@ -440,21 +448,25 @@ h1,h2,h3,h4,p{margin:0}
            Below 700px only the selected panel is laid out. Without JS the STOCHOS panel stays
            visible and Flow stays hidden, which is the correct fallback. The slide is unchanged
            above 700px. */
-        @media (max-width:700px){[data-layer-stage]>[data-panel="flow"]{display:none}[data-layer-stage]>[data-panel="flow"].is-on{display:block}[data-layer-stage]>[data-panel="stochos"].is-off{display:none}}</style>
+        @media (max-width:700px){[data-layer-stage]>[data-panel="flow"],[data-layer-stage]>[data-panel="server"]{display:none}[data-layer-stage]>[data-panel].is-on{display:block}[data-layer-stage]>[data-panel="stochos"].is-off{display:none}}
+        /* Three layers: three tab names do not fit one row on a phone, so the
+           tabs stack below 560px and the amber pill moves up and down between them. */
+        @media (max-width:560px){[data-layers] [data-toggle]{display:flex!important;flex-direction:column;border-radius:18px!important}[data-layers] [data-pill]{border-radius:13px!important}[data-layers] [data-layer-btn]{text-align:left;padding:13px 16px!important;border-radius:13px!important}}
+        @media (prefers-reduced-motion:reduce){[data-layers] [data-pill],[data-layer-stage]>[data-panel]{transition:none!important}}</style>
         <div data-layer-stage style="margin-top:20px;display:grid;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:4px;background:radial-gradient(at 80% 0%, rgba(255,176,6,.06), transparent 55%)">
           <div data-panel="stochos" id="layer-panel-stochos" role="tabpanel" aria-labelledby="layer-tab-stochos" style="grid-column:1;grid-row:1;background:#0A0908;padding:clamp(24px,3.4vw,38px);z-index:1">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
               <img src="/probaligence-site-preview/assets/logos/stochos-wordmark-dark.svg" width="1260" height="300" alt="STOCHOS" style="height:24px;width:auto;display:block">
-              <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9C9C96">Intelligence layer &middot; DIM-GP</span>
+              <span style="font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9C9C96">Layer 1 &middot; Intelligence layer &middot; <span style="white-space:nowrap">DIM-GP</span></span>
             </div>
             <p style="margin:16px 0 0;color:#B8B8B2;font:400 16px/1.55 'IBM Plex Sans',sans-serif;max-width:54ch">Probabilistic ML for small, noisy engineering data. Six methods:</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(275px, 100%), 1fr));gap:10px;margin-top:18px"><a href="/probaligence-site-preview/surrogate-modeling/" class="scp3" style="border:1px solid rgba(255,255,255,.09);border-radius:3px;padding:15px 16px;background:#060607;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font:600 15px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Surrogate modeling</div><span aria-hidden="true" style="color:#FFB006;font-size:14px">&rarr;</span></div><div style="margin-top:6px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Predict new variants in seconds</div></a><a href="/probaligence-site-preview/uncertainty-quantification/" class="scp3" style="border:1px solid rgba(255,255,255,.09);border-radius:3px;padding:15px 16px;background:#060607;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font:600 15px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Uncertainty quantification</div><span aria-hidden="true" style="color:#FFB006;font-size:14px">&rarr;</span></div><div style="margin-top:6px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Know where to trust the model</div></a><a href="/probaligence-site-preview/bayesian-optimization/" class="scp3" style="border:1px solid rgba(255,255,255,.09);border-radius:3px;padding:15px 16px;background:#060607;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font:600 15px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Bayesian optimization</div><span aria-hidden="true" style="color:#FFB006;font-size:14px">&rarr;</span></div><div style="margin-top:6px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Choose the next best run</div></a><a href="/probaligence-site-preview/multi-fidelity-modeling/" class="scp3" style="border:1px solid rgba(255,255,255,.09);border-radius:3px;padding:15px 16px;background:#060607;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font:600 15px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Multi-fidelity modeling</div><span aria-hidden="true" style="color:#FFB006;font-size:14px">&rarr;</span></div><div style="margin-top:6px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Combine cheap and expensive data</div></a><a href="/probaligence-site-preview/sensitivity-analysis/" class="scp3" style="border:1px solid rgba(255,255,255,.09);border-radius:3px;padding:15px 16px;background:#060607;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font:600 15px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Sensitivity analysis</div><span aria-hidden="true" style="color:#FFB006;font-size:14px">&rarr;</span></div><div style="margin-top:6px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">See which inputs drive the result</div></a><a href="/probaligence-site-preview/generative-design/" class="scp3" style="border:1px solid rgba(255,255,255,.09);border-radius:3px;padding:15px 16px;background:#060607;text-decoration:none;display:block"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div style="font:600 15px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Generative design</div><span aria-hidden="true" style="color:#FFB006;font-size:14px">&rarr;</span></div><div style="margin-top:6px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Explore new geometries</div></a></div>
             <a href="/probaligence-site-preview/stochos/" style="display:inline-block;margin-top:22px;color:#FFB006;text-decoration:none;font:500 14.5px/1 'IBM Plex Sans',sans-serif">Explore STOCHOS &rarr;</a>
           </div>
-          <div data-panel="flow" id="layer-panel-flow" role="tabpanel" aria-labelledby="layer-tab-flow" style="grid-column:1;grid-row:1;background:#0A0908;padding:clamp(24px,3.4vw,38px);z-index:2;transform:translateX(101%);transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform;box-shadow:-24px 0 40px rgba(0,0,0,.4)">
+          <div data-panel="flow" id="layer-panel-flow" role="tabpanel" aria-labelledby="layer-tab-flow" inert style="grid-column:1;grid-row:1;background:#0A0908;padding:clamp(24px,3.4vw,38px);z-index:2;transform:translateX(101%);transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform;box-shadow:-24px 0 40px rgba(0,0,0,.4)">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
               <div style="display:flex;align-items:center;gap:11px"><video data-logo-video muted playsinline preload="metadata" width="480" height="318" poster="/probaligence-site-preview/assets/media/stochos-flow-logo-mark-poster.webp" aria-hidden="true" style="height:34px;width:auto;display:block;mix-blend-mode:screen"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-mark.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-mark.mp4" type="video/mp4"></video><h3 id="stochos-flow" style="font:600 22px/1 'Space Grotesk',sans-serif;color:#F4F3EF">STOCHOS Flow</h3></div>
-              <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB006">Workflow layer</span>
+              <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB006">Layer 2 &middot; Workflow layer</span>
             </div>
             <p style="margin:16px 0 0;color:#B8B8B2;font:400 16px/1.55 'IBM Plex Sans',sans-serif;max-width:54ch">From a sentence to a running workflow, in three steps.</p>
             <style>@media (max-width:700px){[data-step-arrow]{display:none}}@keyframes flowCaret{50%{opacity:0}}</style>
@@ -483,31 +495,75 @@ h1,h2,h3,h4,p{margin:0}
             <script>(function(){var root=document.querySelector('[data-flow-steps]');if(!root)return;var steps=root.querySelectorAll('[data-step]');var arrows=root.querySelectorAll('[data-step-arrow]');var usps=root.querySelectorAll('[data-usp]');var typeEl=root.querySelector('[data-flow-type]');var caret=root.querySelector('[data-flow-caret]');function showAll(){steps.forEach(function(el){el.style.opacity='1';el.style.transform='none';});arrows.forEach(function(a){a.style.opacity='1';});usps.forEach(function(u){u.style.opacity='1';u.style.transform='none';});}if(!document.documentElement.classList.contains('anim')){showAll();return;}var full=typeEl.textContent,started=false;function seq(){if(started)return;started=true;typeEl.textContent='';steps[0].style.opacity='1';steps[0].style.transform='none';caret.style.display='inline-block';var i=0;var t=setInterval(function(){typeEl.textContent=full.slice(0,++i);if(i>=full.length){clearInterval(t);caret.style.display='none';setTimeout(function(){arrows[0].style.opacity='1';},200);setTimeout(function(){steps[1].style.opacity='1';steps[1].style.transform='none';},450);setTimeout(function(){arrows[1].style.opacity='1';},1150);setTimeout(function(){steps[2].style.opacity='1';steps[2].style.transform='none';},1400);usps.forEach(function(u,j){setTimeout(function(){u.style.opacity='1';u.style.transform='none';},1750+j*220);});}},30);}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){seq();io.disconnect();}});},{threshold:.3});io.observe(root);})();</script>
             <a href="/probaligence-site-preview/stochos-flow/" style="display:inline-block;margin-top:20px;color:#FFB006;text-decoration:none;font:500 14.5px/1 'IBM Plex Sans',sans-serif">Explore STOCHOS Flow &rarr;</a>
           </div>
+          <div data-panel="server" id="layer-panel-server" role="tabpanel" aria-labelledby="layer-tab-server" inert style="grid-column:1;grid-row:1;background:#0A0908;padding:clamp(24px,3.4vw,38px);z-index:3;transform:translateX(101%);transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform;box-shadow:-24px 0 40px rgba(0,0,0,.4)">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+              <h3 id="stochos-flow-server" style="font:600 22px/1 'Space Grotesk',sans-serif;color:#F4F3EF">STOCHOS Flow Server</h3>
+              <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB006">Layer 3 &middot; Company platform</span>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(20px,3vw,40px);align-items:center;margin-top:16px">
+              <div>
+                <p style="margin:0;color:#B8B8B2;font:400 16px/1.55 'IBM Plex Sans',sans-serif;max-width:54ch">Experts publish finished STOCHOS Flow tools as Engineering Agents. Colleagues use them in the browser.</p>
+                <div style="margin-top:18px;display:flex;flex-direction:column;gap:12px">
+                  <div style="border-left:2px solid #FFB006;padding-left:13px"><div style="font:600 14.5px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Inside the validated range</div><div style="margin-top:3px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Each input shows its valid range. Values outside it are refused.</div></div>
+                  <div style="border-left:2px solid #FFB006;padding-left:13px"><div style="font:600 14.5px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Controlled</div><div style="margin-top:3px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">The server manages access, approvals, compute machines, and licenses.</div></div>
+                  <div style="border-left:2px solid #FFB006;padding-left:13px"><div style="font:600 14.5px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF">Traceable</div><div style="margin-top:3px;color:#9C9C96;font:400 13px/1.45 'IBM Plex Sans',sans-serif">Every result has a record: who started the run, and who set each input.</div></div>
+                </div>
+                <p style="margin:16px 0 0;color:#9C9C96;font:400 13px/1.5 'IBM Plex Sans',sans-serif;max-width:54ch">Each company runs its own server, and it sends no usage data to PI Probaligence.</p>
+                <a href="/probaligence-site-preview/stochos-flow-server/" style="display:inline-block;margin-top:20px;color:#FFB006;text-decoration:none;font:500 14.5px/1 'IBM Plex Sans',sans-serif">Explore STOCHOS Flow Server &rarr;</a>
+              </div>
+              <img src="/probaligence-site-preview/assets/news/three-layers-one-stack/stack-three-layers.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Three decks stacked in isometric view. At the bottom STOCHOS, with a prediction curve and its uncertainty band. In the middle STOCHOS Flow, with a workflow of connected nodes. On top STOCHOS Flow Server, with a server and three agents." style="width:100%;height:auto;display:block;border:1px solid rgba(255,255,255,.1);border-radius:6px">
+            </div>
+          </div>
           
         </div>
       </div>
       <script>
       (function(){
+        /* Three layers: the switch of the earlier two-panel page, extended from two panels to
+           three. A panel at or below the selected layer sits in place, a panel above it waits
+           off-canvas at the right, so each layer slides in over the one beneath it. */
         var root=document.querySelector('[data-layers]'); if(!root) return;
-        var flow=root.querySelector('[data-panel="flow"]');
-        var stoch=root.querySelector('[data-panel="stochos"]');
+        var order=['stochos','flow','server'];
+        var panels={};
+        order.forEach(function(k){ panels[k]=root.querySelector('[data-panel="'+k+'"]'); });
+        var flow=panels.flow;
         var pill=root.querySelector('[data-pill]');
+        var list=root.querySelector('[data-toggle]');
         var btns=root.querySelectorAll('[data-layer-btn]');
         var cur='stochos';
         function btnOf(a){ for(var i=0;i<btns.length;i++) if(btns[i].getAttribute('data-layer-btn')===a) return btns[i]; }
-        function placePill(l,w){ pill.style.left=l+'px'; pill.style.width=w+'px'; }
-        function pillTo(a){ var b=btnOf(a); if(b) placePill(b.offsetLeft, b.offsetWidth); }
-        function set(a){ cur=a; flow.style.transform = a==='flow' ? 'translateX(0)' : 'translateX(101%)'; pillTo(a);
-          flow.classList.toggle('is-on', a==='flow');
-          if(stoch) stoch.classList.toggle('is-off', a!=='stochos');
-          flow.inert = a!=='flow'; if(stoch) stoch.inert = a!=='stochos';
-          btns.forEach(function(b){ var on=b.getAttribute('data-layer-btn')===a; b.setAttribute('aria-selected', on?'true':'false'); b.style.color=on?'#08070A':'#F4F3EF'; });
+        function placePill(l,t,w,h){ pill.style.left=l+'px'; pill.style.top=t+'px'; pill.style.width=w+'px'; pill.style.height=h+'px'; }
+        function pillTo(a){ var b=btnOf(a); if(b) placePill(b.offsetLeft, b.offsetTop, b.offsetWidth, b.offsetHeight); }
+        function set(a){ cur=a; var at=order.indexOf(a);
+          order.forEach(function(k,i){ var p=panels[k]; if(!p) return;
+            if(i>0) p.style.transform = i<=at ? 'translateX(0)' : 'translateX(101%)';
+            p.classList.toggle('is-on', k===a);
+            p.classList.toggle('is-off', k!==a);
+            p.inert = k!==a;
+          });
+          pillTo(a);
+          btns.forEach(function(b){ var on=b.getAttribute('data-layer-btn')===a; b.setAttribute('aria-selected', on?'true':'false'); b.tabIndex=on?0:-1; b.style.color=on?'#08070A':'#F4F3EF'; b.style.background='transparent'; });
         }
+        /* Without script the selected tab carries its own amber ground; with script the pill does. */
+        function stacked(){ return !!window.matchMedia && window.matchMedia('(max-width:560px)').matches; }
+        function orient(){ list.setAttribute('aria-orientation', stacked() ? 'vertical' : 'horizontal'); }
+        orient();
         btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-layer-btn')); }); });
-        window.addEventListener('resize', function(){ pillTo(cur); });
+        /* Arrow keys move between the three tabs, as the ARIA tabs pattern asks. */
+        list.addEventListener('keydown', function(e){
+          var i=order.indexOf(cur), n=order.length, k=e.key, v=stacked();
+          if(k===(v?'ArrowDown':'ArrowRight')) i=(i+1)%n;
+          else if(k===(v?'ArrowUp':'ArrowLeft')) i=(i+n-1)%n;
+          else if(k==='Home') i=0;
+          else if(k==='End') i=n-1;
+          else return;
+          e.preventDefault(); set(order[i]); btnOf(order[i]).focus();
+        });
+        window.addEventListener('resize', function(){ orient(); pillTo(cur); });
         requestAnimationFrame(function(){ pillTo('stochos'); });
+        if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ pillTo(cur); });
         set('stochos');
-        /* The peek teaser slides the Flow panel to 80% to hint at the second tab. Below 700px
+        /* The peek teaser slides the Flow panel to 80% to hint at the next tab. Below 700px
            only one panel is laid out, so the peek would show a sliver of the wrong panel. */
         var _wide = !window.matchMedia || window.matchMedia('(min-width:700px)').matches;
         if(_wide && document.documentElement.classList.contains('anim') && 'IntersectionObserver' in window){
@@ -515,8 +571,9 @@ h1,h2,h3,h4,p{margin:0}
           var _io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting && !_n){ _n=true;
             setTimeout(function(){
               if(cur!=='stochos') return;
+              if(window.matchMedia && !window.matchMedia('(min-width:700px)').matches) return;
               var s=btnOf('stochos'), f=btnOf('flow'), k=0.34;
-              placePill(s.offsetLeft+(f.offsetLeft-s.offsetLeft)*k, s.offsetWidth+(f.offsetWidth-s.offsetWidth)*k);
+              placePill(s.offsetLeft+(f.offsetLeft-s.offsetLeft)*k, s.offsetTop, s.offsetWidth+(f.offsetWidth-s.offsetWidth)*k, s.offsetHeight);
               flow.style.transform='translateX(80%)';
               setTimeout(function(){ if(cur!=='stochos') return; pillTo('stochos'); flow.style.transform='translateX(101%)'; }, 950);
             }, 700);
@@ -613,7 +670,7 @@ h1,h2,h3,h4,p{margin:0}
       <div class="fqq" id="fqq" data-single-open="">
         <details class="fq" id="faq-1"><summary><span class="ix">01</span><span class="q">What does PI Probaligence do?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>PI Probaligence develops local, probabilistic AI for engineering and R&amp;D. It uses your existing simulation, experimental, and process data to build fast surrogate models that predict results for new variants and quantify uncertainty. This shortens development cycles and supports more reliable decisions, without needing an in-house ML team.</p></div></div></details>
         <details class="fq" id="faq-2"><summary><span class="ix">02</span><span class="q">What is probabilistic AI?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Probabilistic AI returns a prediction together with a measure of confidence, not a single number with no context. For engineering, that means you can see where a model is reliable and where it is not, which matters when decisions carry cost or risk and data is limited.</p></div></div></details>
-        <details class="fq" id="faq-3"><summary><span class="ix">03</span><span class="q">What is the difference between STOCHOS and STOCHOS Flow?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>STOCHOS is the probabilistic intelligence layer: the modeling, prediction, and optimization engine. STOCHOS Flow is the visual, agentic workflow layer to build, automate, reuse, and export workflows. STOCHOS does the predicting; STOCHOS Flow makes it accessible and repeatable for a team.</p></div></div></details>
+        <details class="fq" id="faq-3"><summary><span class="ix">03</span><span class="q">What is the difference between STOCHOS and STOCHOS Flow?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>STOCHOS is the probabilistic intelligence layer: the modeling, prediction, and optimization engine. STOCHOS Flow is the visual, agentic workflow layer to build, automate, reuse, and export workflows. STOCHOS does the predicting; STOCHOS Flow makes it accessible and repeatable for a team. STOCHOS Flow Server, the third layer, is the company platform where experts publish the Engineering Agents they built in STOCHOS Flow, and colleagues use them in the browser.</p></div></div></details>
         <details class="fq" id="faq-4"><summary><span class="ix">04</span><span class="q">Does the software run locally?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Yes. PI is local-first. Every workflow runs on your own infrastructure, and STOCHOS Flow can use a local language model through Ollama. Optional cloud models are available only if you choose them. Local execution keeps sensitive data and IP on your systems, which matters for confidentiality and compliance.</p></div></div></details>
         <details class="fq" id="faq-5"><summary><span class="ix">05</span><span class="q">Can it run offline?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Yes. Using an offline license, STOCHOS supports fully air-gapped deployment: installed and run with no outbound network connections, so the entire workflow stays sealed on your own systems. The predictive engine and a local language model through Ollama run offline, and cloud models are simply off. The default networked install performs an online license check.</p></div></div></details>
       </div>
@@ -644,7 +701,7 @@ h1,h2,h3,h4,p{margin:0}
       </div>
       <div>
         <div class="f-h">Products</div>
-        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li></ul>
+        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
       </div>
       <div>
         <div class="f-h">Solutions</div>

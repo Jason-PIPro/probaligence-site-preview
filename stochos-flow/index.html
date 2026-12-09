@@ -8,7 +8,7 @@
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
-<title>STOCHOS Flow: The Visual Workbench for R&amp;D | PI Probaligence</title><meta name="description" content="STOCHOS Flow is the local-first, AI-assisted visual workbench where R&amp;D teams build, automate, and share technical workflows, connected to the tools they run."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/stochos-flow/"><meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="STOCHOS Flow: The Visual Workbench for R&amp;D | PI Probaligence"><meta property="og:description" content="The local-first, AI-assisted visual workbench where R&amp;D teams build, automate, reuse, and share technical workflows, connected to the tools they already run."><meta property="og:url" content="https://probaligence.com/stochos-flow/"><meta property="og:image" content="https://probaligence.com/assets/media/flow-window-1-3-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+<title>STOCHOS Flow: Local AI Workflow Software | PI Probaligence</title><meta name="description" content="STOCHOS Flow is local AI workflow software for R&amp;D teams: build visual workflows from around 130 built-in nodes, with the STOCHOS engine at the core."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/stochos-flow/"><meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="STOCHOS Flow: Local AI Workflow Software | PI Probaligence"><meta property="og:description" content="STOCHOS Flow is local AI workflow software for R&amp;D teams: build visual workflows from around 130 built-in nodes, with the STOCHOS engine at the core."><meta property="og:url" content="https://probaligence.com/stochos-flow/"><meta property="og:image" content="https://probaligence.com/assets/media/flow-window-1-3-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"STOCHOS Flow","applicationCategory":"EngineeringApplication","operatingSystem":"Windows, Linux","description":"A local-first, AI-assisted visual workbench for building, automating, reusing, sharing, and exporting technical workflows, connected to existing tools.","publisher":{"@type":"Organization","name":"PI Probaligence GmbH"},"url":"https://probaligence.com/stochos-flow/"}
 </script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"STOCHOS Flow","item":"https://probaligence.com/stochos-flow/"}]}
@@ -27,7 +27,7 @@ body{margin:0;background:#060607;color:#F4F3EF;font-family:'IBM Plex Sans',sans-
 ::selection{background:#FFB006;color:#000}
 h1,h2,h3,h4,p,ul,ol{margin:0}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
-</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript><style>
+</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}[data-video-start]{display:none!important}</style></noscript><style>
 @keyframes nbDrift{0%,100%{transform:scale(1.16) translate(0%,0%)}50%{transform:scale(1.26) translate(-2.5%,-1.6%)}}
 @media (prefers-reduced-motion:reduce){[data-bg-img]{animation:none!important}}
 </style><style>
@@ -41,16 +41,49 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .flow-field-link:hover .arw{transform:translateX(4px)}
 @media (max-width:880px){.flow-split{grid-template-columns:1fr!important;gap:40px!important}.flow-split .flow-split-media{order:-1}}
 @media (max-width:760px){.flow-statements{grid-template-columns:1fr!important}}
-[data-video-start]:hover{background:rgba(0,0,0,.2)!important}
-/* the tour has no soundtrack: keep the native controls without the volume UI */
-#flow-tour::-webkit-media-controls-mute-button,
-#flow-tour::-webkit-media-controls-volume-slider,
-#flow-tour::-webkit-media-controls-volume-control-container,
-#flow-tour::-webkit-media-controls-volume-control-hover-background{display:none!important}
+[data-video-start]:hover{background:rgba(255,176,6,.05)!important}
+/* the play button sits in the poster's empty band below its end line, "Engineering intelligence, built to
+   scale." (about 76 to 100 percent of the height); its size follows the video width so it fits the band at
+   any width */
+.film-play{position:absolute;left:50%;top:88%;width:40px;height:40px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FFB006;box-shadow:rgba(0,0,0,.45) 0 8px 26px;transition:transform .2s ease}
+/* older Safari (before iOS 15) has no aspect-ratio: it keeps the fixed 40px square above */
+@supports (aspect-ratio:1/1){.film-play{width:clamp(28px,7.2%,76px);height:auto;aspect-ratio:1/1}}
+.film-play svg{width:34%;height:auto;margin-left:8%;display:block}
+[data-video-start]:hover .film-play{transform:translate(-50%,-50%) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.film-play{transition:none}[data-video-start]:hover .film-play{transform:translate(-50%,-50%)}}
 [data-video-start]:focus-visible{outline:2px solid #FFB006;outline-offset:-4px}
-[data-video-start] span:first-child{transition:transform .2s ease}
-[data-video-start]:hover span:first-child{transform:scale(1.06)}
-@media (prefers-reduced-motion:reduce){[data-video-start] span:first-child,[data-video-start]{transition:none}[data-video-start]:hover span:first-child{transform:none}}
+/* staged draft, flow-page-rebuild: the cards of section 06 (the look of .car-box, at reading size) */
+.rb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px;margin-top:clamp(24px,2.8vw,36px)}
+.rb-card{padding:20px 22px 22px;border:1px solid rgba(255,255,255,.09);border-radius:3px;border-left:2px solid rgba(255,176,6,.55);background:rgb(6,6,7)}
+.rb-card span{display:block;font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFB006}
+.rb-card h3{margin:10px 0 0;font:600 18px/1.25 'Space Grotesk',sans-serif;color:#F4F3EF;letter-spacing:-.01em}
+.rb-card p{margin:9px 0 0;color:#B8B8B2;font:400 14.5px/1.55 'IBM Plex Sans',sans-serif}
+.rb-links{display:flex;flex-wrap:wrap;gap:14px 28px;margin-top:22px}
+/* third round: compact cards. A small diagram, one or two lines, and a native details row for the rest
+   (the pattern of the toolbox's details variant: no script, a plus that turns, a reduced-motion guard) */
+.rb-card{display:flex;flex-direction:column}
+.rb-card>p{margin-bottom:16px}
+.rb-steps{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:38px}
+.rb-steps li{display:flex;align-items:center;gap:7px;padding:9px 10px;border:1px solid rgba(255,255,255,.16);border-radius:3px;background:rgb(10,9,8);font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#C6C6C0;white-space:nowrap}
+.rb-steps li+li{position:relative;margin-left:16px}
+.rb-steps li+li::before{content:"\2192";position:absolute;left:-16px;top:50%;transform:translateY(-50%);color:rgba(255,176,6,.85);font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:0}
+.rb-steps--pair li+li::before{content:"\2194"}
+.rb-steps--set li+li{margin-left:0}
+.rb-steps--set li+li::before{content:none}
+.rb-steps--set li.is-out{margin-left:16px;border-color:rgba(255,176,6,.55);color:#FFB006}
+.rb-steps--set li.is-out::before{content:"\2192"}
+.rb-steps img{width:20px;height:20px;display:block}
+.rb-card details{margin-top:auto;border-top:1px solid rgba(255,255,255,.09)}
+.rb-card summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 2px;cursor:pointer;list-style:none;font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#C6C6C0}
+.rb-card summary::-webkit-details-marker{display:none}
+.rb-card summary::after{content:"+";flex:none;color:#FFB006;font:400 18px/1 'IBM Plex Mono',monospace;transition:transform .2s ease}
+.rb-card details[open] summary::after{transform:rotate(45deg)}
+.rb-card summary:hover{color:#F4F3EF}
+.rb-card summary:focus-visible{outline:2px solid #FFB006;outline-offset:3px}
+.rb-card details p{margin:10px 0 0;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.rb-card summary::after{transition:none}}
+/* where subgrid exists, the five parts of each card sit on shared rows; elsewhere the cards stay flex columns */
+@supports (grid-template-rows:subgrid){.rb-card{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0}.rb-card details{margin-top:0;align-self:start}}
 .pin-wrap{position:relative}
 .pin-stick{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
 .flow-pin-grid{width:100%;max-width:1360px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.65fr 0.85fr;gap:clamp(24px,4vw,56px);align-items:center}
@@ -358,8 +391,14 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
     <nav class="nav" aria-label="Primary">
-      <a class="nav-link" href="/probaligence-site-preview/stochos/">STOCHOS</a>
-      <a class="nav-link" href="/probaligence-site-preview/stochos-flow/">STOCHOS&nbsp;Flow</a>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Products <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/stochos/"><b>STOCHOS</b><span>The predictive engine</span></a>
+          <a href="/probaligence-site-preview/stochos-flow/"><b>STOCHOS Flow</b><span>Visual, agentic workflows</span></a>
+          <a href="/probaligence-site-preview/stochos-flow-server/"><b>STOCHOS Flow Server</b><span>Expert tools for the whole company</span></a>
+        </div>
+      </div>
       <div class="has-menu">
         <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
         <div class="submenu">
@@ -393,6 +432,7 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
     <nav aria-label="Mobile">
       <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
       <div class="m-label">Solutions</div>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
       <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
@@ -434,8 +474,8 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
       <div style="max-width: 880px; margin: 0px auto; text-align: center;">
         <video id="flow-logo" data-logo-video muted playsinline preload="metadata" width="900" height="506" poster="/probaligence-site-preview/assets/media/stochos-flow-logo-dark-poster.webp" aria-label="STOCHOS Flow" data-hero="" style="width: clamp(200px, 24vw, 320px); max-width: 100%; height: auto; display: block; margin: 0px auto 18px; mix-blend-mode: screen; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-dark.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-dark.mp4" type="video/mp4"></video>
         <div data-hero="" style="font: 500 12px / 1 &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 12px; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.07s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);"><span id="flow-eyebrow" aria-hidden="true">The workflow bench</span><span class="sr-only">The workflow bench</span></div>
-        <h1 style="font: 700 clamp(38px, 5.6vw, 72px) / 1.04 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.025em; max-width: 16ch; margin: 0px auto;"><span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">The</span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">visual</span> <span style="color: rgb(255, 176, 6);"><span style="display: inline-block; color: rgb(255, 176, 6); opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">workbench</span></span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">for</span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">modern</span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">R&amp;D</span></h1>
-        <p data-hero="" style="margin: 24px auto 0px; color: rgb(184, 184, 178); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; max-width: 56ch; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">STOCHOS Flow is the visual workbench where R&amp;D teams build technical workflows from nodes, with the STOCHOS engine at the core, and ship the finished workflow to the team as a web app.</p>
+        <h1 style="font: 700 clamp(38px, 5.6vw, 72px) / 1.04 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.025em; max-width: 18ch; margin: 0px auto;"><span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">Local</span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">AI</span> <span style="color: rgb(255, 176, 6);"><span style="display: inline-block; color: rgb(255, 176, 6); opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">workflow</span></span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">software</span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">for</span> <span style="display: inline-block; opacity: 1; transform: none; filter: none; transition: opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;">R&amp;D</span></h1>
+        <p data-hero="" style="margin: 24px auto 0px; color: rgb(184, 184, 178); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; max-width: 56ch; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">STOCHOS Flow is local AI workflow software for R&amp;D and engineering teams. You build a visual workflow from around 130 built-in nodes, or describe the task and the Workflow Agent builds it. The predictions come from the STOCHOS engine, and the finished workflow ships to your team as a web app.</p>
       </div>
     </div>
   </section>
@@ -454,14 +494,13 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
       <div style="font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 22px;">01 &middot; The platform</div>
       <h2 id="one-canvas-raw-data-to-running-model" style="font: 700 clamp(31px, 4.6vw, 52px)/1.08 'Space Grotesk', sans-serif; letter-spacing: -0.022em; max-width: 20ch;">One canvas, raw data to running model</h2>
       <div class="flow-split-media" style="position: relative; margin-top: clamp(30px,3.6vw,44px); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; overflow: hidden; background: rgb(0, 0, 0); box-shadow: rgba(0, 0, 0, 0.6) 0px 40px 100px;">
-        <video id="flow-tour" muted playsinline preload="none" loading="lazy" controlslist="nodownload noplaybackrate" disablepictureinpicture width="1600" height="900" poster="/probaligence-site-preview/assets/media/flow-product-video-poster.webp" aria-label="STOCHOS Flow product tour: the node canvas, agent-built pipelines, plots, and exports in motion" style="display: block; width: 100%; height: auto;"><source src="/probaligence-site-preview/assets/media/flow-product-video.mp4" type="video/mp4"></video>
-        <button type="button" data-video-start aria-controls="flow-tour" style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; width: 100%; border: 0; padding: 0; background: rgba(0, 0, 0, 0.34); cursor: pointer; color: rgb(244, 243, 239); transition: background 0.2s ease;">
-          <span aria-hidden="true" style="display: flex; align-items: center; justify-content: center; width: 66px; height: 66px; border-radius: 50%; background: rgb(255, 176, 6); box-shadow: rgba(0, 0, 0, 0.45) 0px 8px 26px;"><svg width="22" height="24" viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M2 2.2 20 12 2 21.8Z" fill="#08070A"></path></svg></span>
-          <span style="font: 500 11.5px / 1 'IBM Plex Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase;">Play the tour, 43 seconds</span>
-        </button>
+        <video id="flow-film" playsinline preload="none" loading="lazy" controlslist="nodownload noplaybackrate" disablepictureinpicture width="1920" height="1080" poster="/probaligence-site-preview/assets/media/stochos-flow-film-11-poster.webp" aria-label="Film: STOCHOS Flow" style="display: block; width: 100%; height: auto;"><source data-src="/probaligence-site-preview/assets/media/stochos-flow-film-11-hd.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/probaligence-site-preview/assets/media/stochos-flow-film-11.vtt"></video>
+        <button type="button" data-video-start aria-controls="flow-film" aria-label="Play the STOCHOS Flow film, 3 minutes 38 seconds" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; transition: background 0.2s ease;"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M2 2.2 20 12 2 21.8Z" fill="#08070A"></path></svg></span></button>
       </div>
+      <noscript><p style="margin-top: 10px; font-size: 15px; line-height: 1.6;"><a href="/probaligence-site-preview/assets/media/stochos-flow-film-11-hd.mp4" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">Open the video file (MP4, 107 MB)</a></p></noscript>
+      <p id="rb-film-note" style="margin-top: 12px; color: rgb(130, 130, 124); font: 400 13px/1.45 'IBM Plex Sans', sans-serif;">The STOCHOS Flow film, 3 minutes 38 seconds, with sound and English captions.</p>
       <div class="s1-below">
-        <p style="color: rgb(198,198,192); font-size: clamp(16px,1.5vw,19px); line-height: 1.7; max-width: 56ch;">STOCHOS Flow is the visual workbench where R&amp;D teams build technical workflows from nodes, with STOCHOS at the core. <a href="/probaligence-site-preview/guides/ml-workflow-without-an-ml-team/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">Standard workflows need no code</a>, and the finished workflow <a href="/probaligence-site-preview/guides/share-a-model-not-a-manual/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">ships to your team as a web app</a>.</p>
+        <p style="color: rgb(198,198,192); font-size: clamp(16px,1.5vw,19px); line-height: 1.7; max-width: 56ch;"><a href="/probaligence-site-preview/guides/ml-workflow-without-an-ml-team/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">Standard workflows need no code</a>, and the finished workflow <a href="/probaligence-site-preview/guides/share-a-model-not-a-manual/" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">ships to your team as a web app</a>.</p>
         <div>
           <div style="font: 500 11px/1 'IBM Plex Mono', monospace; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(130, 130, 124); margin-bottom: 4px;">See it for your field</div>
           <a class="flow-field-link" href="/probaligence-site-preview/ai-for-engineering/"><span>AI for Engineering</span><span class="arw" aria-hidden="true">&#8594;</span></a>
@@ -719,7 +758,81 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
         <b>Instructions</b>
         <p>Save how your team works once, then reuse it. The same rules on every project, so two engineers get the same answer.</p>
       </div>
+      <div class="car-box" id="rb-control">
+        <span>Control</span>
+        <b>Permission modes</b>
+        <p>Four modes set how far an agent may go: Ask first, Accept edits, Auto, or Plan first. Starting a workflow run always needs your confirmation, and Undo takes back all changes of a request.</p>
+      </div>
+      <div class="car-box" id="rb-checked">
+        <span>Checks</span>
+        <b>A last line that says what was tested</b>
+        <p>The final line of a request says how the result was checked, for example &ldquo;tested: ran with real inputs&rdquo; or &ldquo;checked statically only&rdquo;.</p>
+      </div>
     </div>
+    </div>
+  </section>
+
+  <section data-reveal="" id="rb-more" style="padding: clamp(52px, 6vw, 84px) 24px; border-top: 1px solid rgba(255, 255, 255, 0.07);">
+    <div style="max-width: 1200px; margin: 0px auto;">
+      <div style="font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 22px;">06 &middot; Also built in</div>
+      <h2 id="simulation-lab-campaigns-and-a-record-behind-every-result" style="font: 700 clamp(24px, 3.2vw, 34px)/1.12 'Space Grotesk', sans-serif; letter-spacing: -0.02em; max-width: 26ch;">Simulation, lab campaigns, and a record behind every result</h2>
+      <div class="rb-cards">
+        <article class="rb-card" id="rb-sim">
+          <ul class="rb-steps rb-steps--pair" aria-hidden="true"><li>CFD</li><li><img src="/probaligence-site-preview/assets/media/node-icons-1-3/pymech-fem-evaluator.svg" alt="" width="20" height="20" loading="lazy" decoding="async">FEM</li></ul>
+          <span>Simulation</span>
+          <h3>CFD, coupling, and invalid runs</h3>
+          <p>The PyFluent CFD Evaluator is one node for flow. It couples with the PyMechanical FEM Evaluator for fluid-structure interaction, one-way or two-way.</p>
+          <details>
+            <summary>How a case is set up and judged</summary>
+            <p>You describe the case to the CFD node&rsquo;s assistant, and it meshes, solves, and reports values such as drag, lift, and total-pressure loss. A run that did not converge is marked invalid as a design point, and optimizers and agents can act on that.</p>
+          </details>
+        </article>
+        <article class="rb-card" id="rb-lab">
+          <ul class="rb-steps" aria-hidden="true"><li>Batch</li><li>Lab sheet</li><li>Logbook</li></ul>
+          <span>Lab work</span>
+          <h3>Lab campaigns</h3>
+          <p>A campaign starts with a batch of space-filling experiments inside your recipe constraints. The decision to stop stays with you.</p>
+          <details>
+            <summary>What the lab sheet and the logbook hold</summary>
+            <p>The batch is issued with sample IDs and a lab sheet. The sheet lists each proposed recipe with its predicted properties, a 95 percent range, and the probability of meeting all constraints. A logbook stores every batch with the predictions made before the test.</p>
+          </details>
+        </article>
+        <article class="rb-card" id="rb-record">
+          <ul class="rb-steps rb-steps--set" aria-hidden="true"><li>Inputs</li><li>Run</li><li>Results</li><li class="is-out">PDF</li></ul>
+          <span>Traceability</span>
+          <h3>How was this computed?</h3>
+          <p>Every result in an exported app carries a record, and the record exports as a PDF.</p>
+          <details>
+            <summary>What the record holds</summary>
+            <p>Who set which input (a person or the assistant), what ran, fingerprints of the data and the models, and the results.</p>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" id="rb-server" style="padding: clamp(52px, 6vw, 84px) 24px; border-top: 1px solid rgba(255, 255, 255, 0.07);">
+    <div style="max-width: 1200px; margin: 0px auto;">
+      <div style="font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 22px;">Layer 3 &middot; STOCHOS Flow Server</div>
+      <h2 id="publish-a-finished-tool-to-stochos-flow-server" style="font: 700 clamp(24px, 3.2vw, 34px)/1.12 'Space Grotesk', sans-serif; letter-spacing: -0.02em; max-width: 24ch;">Publish a finished tool to STOCHOS Flow Server</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: clamp(24px, 4vw, 56px); align-items: center; margin-top: clamp(22px, 2.6vw, 32px);">
+        <div>
+          <p style="color: rgb(198, 198, 192); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; max-width: 52ch;">Build the tool in STOCHOS Flow, export it as an app, and publish it to STOCHOS Flow Server, the company platform.</p>
+          <ol role="list" style="list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 1px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 3px; overflow: hidden;">
+            <li style="background: rgb(6, 6, 7); padding: 16px 18px; display: grid; grid-template-columns: minmax(118px, auto) 1fr; gap: 6px 18px; align-items: baseline;"><span style="font: 500 11px/1.3 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255, 176, 6);">01 &middot; Build</span><span style="color: rgb(184, 184, 178); font: 400 14.5px/1.5 'IBM Plex Sans', sans-serif;">Build the workflow on the canvas.</span></li>
+            <li style="background: rgb(6, 6, 7); padding: 16px 18px; display: grid; grid-template-columns: minmax(118px, auto) 1fr; gap: 6px 18px; align-items: baseline;"><span style="font: 500 11px/1.3 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255, 176, 6);">02 &middot; Export</span><span style="color: rgb(184, 184, 178); font: 400 14.5px/1.5 'IBM Plex Sans', sans-serif;">Export as App turns it into a browser app for end users, in five guided steps. The app runs without the editor.</span></li>
+            <li style="background: rgb(6, 6, 7); padding: 16px 18px; display: grid; grid-template-columns: minmax(118px, auto) 1fr; gap: 6px 18px; align-items: baseline;"><span style="font: 500 11px/1.3 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255, 176, 6);">03 &middot; Publish</span><span style="color: rgb(184, 184, 178); font: 400 14.5px/1.5 'IBM Plex Sans', sans-serif;">Publish sends the exported app to STOCHOS Flow Server.</span></li>
+          </ol>
+          <div class="rb-links">
+            <a href="/probaligence-site-preview/stochos-flow-server/" style="color: rgb(255, 176, 6); text-decoration: none; font: 500 14.5px/1.3 'IBM Plex Sans', sans-serif;">STOCHOS Flow Server in detail &rarr;</a>
+            <a href="/probaligence-site-preview/news/three-layers-one-stack/" style="color: rgb(255, 176, 6); text-decoration: none; font: 500 14.5px/1.3 'IBM Plex Sans', sans-serif;">How the three layers fit together &rarr;</a>
+          </div>
+        </div>
+        <figure style="margin: 0;">
+          <img src="/probaligence-site-preview/assets/news/three-layers-one-stack/stack-layer-3-stochos-flow-server.webp" width="1400" height="788" loading="lazy" decoding="async" alt="A third deck labeled STOCHOS Flow Server on top of the other two, showing a server and three agents." style="width: 100%; height: auto; display: block; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px;">
+          <figcaption style="margin-top: 10px; color: rgb(130, 130, 124); font: 400 13px/1.45 'IBM Plex Sans', sans-serif;">Layer 3: STOCHOS Flow Server, the company platform.</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -779,7 +892,7 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
       </div>
       <div>
         <div class="f-h">Products</div>
-        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li></ul>
+        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
       </div>
       <div>
         <div class="f-h">Solutions</div>
@@ -805,7 +918,7 @@ button.fb-tool:hover:not(:disabled){background:rgba(255,255,255,.07)}
 </footer>
 <script>(function(){var vids=document.querySelectorAll('[data-logo-video]');if(!vids.length)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(!(window.__PIFX_FORCE||!reduce))return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.ended){io.unobserve(v);return;}if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});vids.forEach(function(v){v.addEventListener('ended',function(){io.unobserve(v);});io.observe(v);});}else{vids.forEach(function(v){v.play().catch(function(){});});}})();</script>
 <!-- Product tour: user-initiated only. preload="none" means nothing downloads until this click. -->
-<script>(function(){var b=document.querySelector('[data-video-start]');if(!b)return;var v=document.getElementById('flow-tour');if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})();</script>
+<script>(function(){var bs=document.querySelectorAll('[data-video-start]');for(var i=0;i<bs.length;i++)(function(b){var v=document.getElementById(b.getAttribute('aria-controls'));if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){var s=v.querySelector('source[data-src]');if(s&&!s.getAttribute('src')){s.setAttribute('src',s.getAttribute('data-src'));v.load();}v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})(bs[i]);})();</script>
 <script>(function(){try{var el=document.getElementById('flow-eyebrow');if(!el)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.__PIFX_FORCE;if(reduce)return;var T=el.textContent,G='π∑σ√∂0147',S=34,D=520,t0=null;function frame(now){if(t0===null)t0=now;var out='',done=true;for(var i=0;i<T.length;i++){if(T.charAt(i)===' '){out+=' ';continue}var p=(now-t0-i*S)/D;if(p>=1){out+=T.charAt(i)}else{done=false;out+=(p>0&&Math.random()<p)?T.charAt(i):G.charAt((Math.random()*G.length)|0)}}el.textContent=out;if(!done)requestAnimationFrame(frame);else el.textContent=T}setTimeout(function(){requestAnimationFrame(frame)},1600)}catch(e){}})();</script>
 <script>document.addEventListener('DOMContentLoaded',function(){try{var h=document.querySelector('[data-hero-in] h1');if(!h)return;var col=h.parentElement;var kids=Array.prototype.filter.call(col.children,function(c){return c.nodeType===1});for(var i=1;i<kids.length;i++){if(kids[i].classList.contains('pi-hero-item')){kids[i].style.animationDelay=(850+(i-1)*160)+'ms'}}}catch(e){}});</script>
 <script>(function(){'use strict';try{var canvas=document.getElementById('flow-dotgrid');if(!canvas)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.__PIFX_FORCE;var GAP=26,BASE=1.1;var ctx=canvas.getContext('2d');var W=2,H=2,raf=0,running=false,t=0;var mx=-9999,my=-9999,mPow=0;function resize(){var dpr=Math.min(devicePixelRatio||1,2);var r=canvas.getBoundingClientRect();canvas.width=Math.max(2,r.width*dpr);canvas.height=Math.max(2,r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);W=r.width;H=r.height}function draw(){ctx.clearRect(0,0,W,H);var sig2=2*90*90;for(var y=GAP/2;y<H;y+=GAP){for(var x=GAP/2;x<W;x+=GAP){var wave=reduce?0:0.65*Math.sin(t*1.05+(x*0.8+y*0.55)/46);var dx=x-mx,dy=y-my;var infl=mPow*Math.exp(-(dx*dx+dy*dy)/sig2);var r=Math.max(0.35,BASE+wave+infl*2.6);if(infl>0.04)ctx.fillStyle='rgba(255,176,6,'+Math.min(0.75,0.12+infl*0.7).toFixed(3)+')';else ctx.fillStyle='rgba(244,243,239,.13)';ctx.beginPath();ctx.arc(x,y,r,0,6.284);ctx.fill()}}}function tick(){t+=0.016;mPow+=((canvas.__hover?1:0)-mPow)*0.08;draw();if(running)raf=requestAnimationFrame(tick)}function start(){if(running||reduce)return;running=true;raf=requestAnimationFrame(tick)}function stop(){running=false;cancelAnimationFrame(raf)}var host=canvas.closest('[data-hero-in]')||canvas.parentElement||canvas;host.addEventListener('pointermove',function(e){var r=canvas.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;canvas.__hover=true});host.addEventListener('pointerleave',function(){canvas.__hover=false});resize();draw();if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){en.isIntersecting?start():stop()})},{threshold:0.05});io.observe(canvas)}else if(!reduce){start()}if('ResizeObserver' in window){new ResizeObserver(function(){resize();draw()}).observe(canvas)}}catch(e){}})();</script>

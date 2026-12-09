@@ -9,7 +9,7 @@
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
 <title>Custom Workflow Steps Without Writing the Code | PI Probaligence</title><meta name="description" content="In STOCHOS Flow, an AI assistant drafts your custom Python step from a plain description. You review the code, then export it as a reusable node."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/guides/custom-workflow-steps-python/"><meta property="og:type" content="article"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="Custom Workflow Steps Without Writing the Code | PI Probaligence"><meta property="og:description" content="An AI assistant drafts your custom Python step from a plain description. You review the code, then export it as a reusable node your team shares."><meta property="og:url" content="https://probaligence.com/guides/custom-workflow-steps-python/"><meta property="og:image" content="https://probaligence.com/assets/media/insights/ep8-workflow-1-3-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Custom steps without writing the code","description":"The Python Solver node in STOCHOS Flow takes custom logic: describe the step in plain language, the AI coding assistant drafts the script, you review and edit the code, and the finished step exports as a reusable node the whole team shares.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-07-22","dateModified":"2026-12-07","mainEntityOfPage":"https://probaligence.com/guides/custom-workflow-steps-python/","inLanguage":"en","image":["https://probaligence.com/assets/media/insights/ep8-workflow-1-3.webp"]}</script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Custom steps without writing the code","description":"The Python Solver node in STOCHOS Flow takes custom logic: describe the step in plain language, the AI coding assistant drafts the script, you review and edit the code, and the finished step exports as a reusable node the whole team shares.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-07-22","dateModified":"2026-12-09","mainEntityOfPage":"https://probaligence.com/guides/custom-workflow-steps-python/","inLanguage":"en","image":["https://probaligence.com/assets/media/insights/ep8-workflow-1-3.webp"]}</script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"News and Guides","item":"https://probaligence.com/news/"},{"@type":"ListItem","position":3,"name":"Custom steps without writing the code","item":"https://probaligence.com/guides/custom-workflow-steps-python/"}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -72,8 +72,14 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
     <nav class="nav" aria-label="Primary">
-      <a class="nav-link" href="/probaligence-site-preview/stochos/">STOCHOS</a>
-      <a class="nav-link" href="/probaligence-site-preview/stochos-flow/">STOCHOS&nbsp;Flow</a>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Products <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/stochos/"><b>STOCHOS</b><span>The predictive engine</span></a>
+          <a href="/probaligence-site-preview/stochos-flow/"><b>STOCHOS Flow</b><span>Visual, agentic workflows</span></a>
+          <a href="/probaligence-site-preview/stochos-flow-server/"><b>STOCHOS Flow Server</b><span>Expert tools for the whole company</span></a>
+        </div>
+      </div>
       <div class="has-menu">
         <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
         <div class="submenu">
@@ -107,6 +113,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <nav aria-label="Mobile">
       <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
       <div class="m-label">Solutions</div>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
       <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
@@ -184,7 +191,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         </dl>
       </div>
       <p style="margin-top: 28px; color: rgb(156, 156, 150); font-size: 15px; line-height: 1.65; max-width: 62ch;">Once the step behaves, export it. The derating rule stops being a private script and becomes a shared, versioned building block: one definition the team maintains instead of five diverging copies in five folders.</p>
-    <figure style="margin: 40px 0px 0px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 14px; background: rgb(0, 0, 0);"><img loading="lazy" decoding="async" src="/probaligence-site-preview/assets/media/insights/ep8-python-solver-1-3.webp" width="940" height="466" alt="The STOCHOS Flow Python Solver window: the input variables y_true and y_pred on the left, a short Python script in the middle that computes the residuals, the output variable beside it, and the Coding Assistant panel on the right, where you describe what you need and it helps write the code. Under the script sit the buttons to load, save, and test-run it." style="display: block; width: 100%; height: auto; border-radius: 3px;"><figcaption style="margin: 12px 4px 0px; color: rgb(150, 150, 144); font: 400 13px / 1.55 &quot;IBM Plex Mono&quot;, monospace;">The Python Solver node: describe the step in plain language, review the code the assistant writes, then save it as a node others can reuse.</figcaption></figure>
+    <figure style="margin: 40px 0px 0px; border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 8px; padding: 14px; background: rgb(0, 0, 0);"><img loading="lazy" decoding="async" src="/probaligence-site-preview/assets/media/insights/ep8-python-solver-1-3-1.webp" width="1440" height="789" alt="The STOCHOS Flow Python Solver window: the input X (96 rows, 4 columns) and the output X_corrected on the left, a Python script that applies a temperature derating in the middle, and the Coding Assistant on the right with the request in plain words and its to-do list, all 4 steps done. Labels below point to the request, the script the assistant writes, its test on the input data, and the Run button." style="display: block; width: 100%; height: auto; border-radius: 3px;"><figcaption style="margin: 12px 4px 0px; color: rgb(150, 150, 144); font: 400 13px / 1.55 &quot;IBM Plex Mono&quot;, monospace;">The Python Solver node: describe the step in plain language, review the code the assistant writes, then save it as a node others can reuse.</figcaption></figure>
       </div>
   </section>
 
@@ -273,7 +280,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       </div>
       <div>
         <div class="f-h">Products</div>
-        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li></ul>
+        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
       </div>
       <div>
         <div class="f-h">Solutions</div>

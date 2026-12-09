@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>try{var q=location.search;if(/[?&]motion=1/.test(q)){try{localStorage.setItem("pi-motion","on")}catch(e){}}if(/[?&]motion=0/.test(q)){try{localStorage.removeItem("pi-motion")}catch(e){}}var f=false;try{f=localStorage.getItem("pi-motion")==="on"}catch(e){}if(f)window.__PIFX_FORCE=true;if(f||!matchMedia("(prefers-reduced-motion:reduce)").matches){var d=document.documentElement;d.className+=" anim";setTimeout(function(){d.className+=" anim-done"},900);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+
+<title>STOCHOS Flow Server, the Company Platform | PI Probaligence</title><meta name="description" content="STOCHOS Flow Server is the company platform where experts publish STOCHOS Flow tools as Engineering Agents for colleagues. Request a demo."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/stochos-flow-server/"><meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="STOCHOS Flow Server, the Company Platform | PI Probaligence"><meta property="og:description" content="STOCHOS Flow Server is the company platform where experts publish STOCHOS Flow tools as Engineering Agents for colleagues. Request a demo."><meta property="og:url" content="https://probaligence.com/stochos-flow-server/"><meta property="og:image" content="https://probaligence.com/assets/media/stochos-flow-server-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"STOCHOS Flow Server","applicationCategory":"BusinessApplication","description":"The company platform where experts publish finished STOCHOS Flow tools as Engineering Agents that colleagues use in the browser.","publisher":{"@type":"Organization","name":"PI Probaligence GmbH"},"url":"https://probaligence.com/stochos-flow-server/"}
+</script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"STOCHOS Flow Server","item":"https://probaligence.com/stochos-flow-server/"}]}
+</script><style>
+@font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-sans-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-mono-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('/probaligence-site-preview/assets/fonts/ibm-plex-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:#060607;color:#F4F3EF;font-family:'IBM Plex Sans',sans-serif;-webkit-font-smoothing:antialiased}
+/* horizontal clipping comes from site.css html{overflow-x:clip}; body overflow-x:hidden would turn body into the sticky scrollport and break position:sticky (section 03 pin) */
+::selection{background:#FFB006;color:#000}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style><noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript><style>
+@keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
+</style>
+<style id="sfs-css">
+/* STOCHOS Flow Server v2, staged draft, compact and visual. Page rules only, prefix sfs-. Site tokens: bg #060607, alt rgb(10,9,8), amber #FFB006, text #F4F3EF. */
+.sfs-sec{padding:clamp(48px,5.5vw,76px) 24px;border-top:1px solid rgba(255,255,255,.07);background:#060607;position:relative}
+.sfs-alt{background:rgb(10,9,8)}
+.sfs-wrap{max-width:1200px;margin:0 auto}
+.sfs-eb{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#FFB006;margin-bottom:18px}
+.sfs-h2{font:700 clamp(26px,3.4vw,40px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#F4F3EF;max-width:26ch}
+.sfs-p{color:rgb(184,184,178);font-size:clamp(15.5px,1.35vw,17px);line-height:1.6;max-width:56ch;margin-top:16px}
+.sfs-link{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12);color:#E9E8E3;text-decoration:none;font:500 16px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.01em;transition:color .18s,border-color .18s}
+.sfs-link .arw{color:#FFB006;font-family:'IBM Plex Mono',monospace;transition:transform .18s}
+.sfs-link:hover{color:#FFB006;border-color:rgba(255,176,6,.5)}
+.sfs-link:hover .arw{transform:translateX(4px)}
+.sfs-link:focus-visible{outline:2px solid #FFB006;outline-offset:4px}
+.sfs-ico{display:inline-flex;width:24px;height:24px;flex:0 0 auto;color:#FFB006}
+.sfs-ico svg{display:block;width:24px;height:24px}
+.sfs-dlabel{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#9C9C96;margin-bottom:14px}
+.sfs-dcard{border:1px solid rgba(255,255,255,.09);border-radius:6px;background:#060607;padding:clamp(18px,2.4vw,28px);container-type:inline-size;min-width:0}
+.sfs-alt .sfs-dcard{background:#060607}
+.sfs-sec:not(.sfs-alt) .sfs-dcard{background:rgb(10,9,8)}
+.sfs-node{display:inline-flex;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(255,255,255,.16);border-radius:4px;background:#060607;padding:8px 12px;font:500 14px/1.25 'IBM Plex Sans',sans-serif;color:#E9E8E3}
+.sfs-node-amb{border-color:rgba(255,176,6,.6);background:rgba(255,176,6,.08);color:#F4F3EF;box-shadow:0 0 0 1px rgba(255,176,6,.1),0 14px 34px -22px rgba(255,176,6,.5)}
+
+/* hero: text left, the one picture right (layout kept from stage 1) */
+.sfs-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(40px,5vw,64px);align-items:center;padding:clamp(116px,11vw,150px) max(24px,calc((100% - 1240px) / 2)) clamp(64px,8vw,112px)}
+.sfs-hero-glow{position:absolute;top:-12%;right:-6%;width:min(980px,120vw);height:640px;background:radial-gradient(rgba(255,176,6,.11),transparent 62%);pointer-events:none;z-index:0}
+.sfs-hero-col{position:relative;z-index:1;min-width:0}
+.sfs-name{font:600 clamp(22px,2.2vw,26px)/1.2 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#F4F3EF;margin-bottom:16px}
+.sfs-hero-eb{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#FFB006;margin-bottom:20px}
+.sfs-h1{font:700 clamp(40px,5.4vw,70px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.025em;color:#F4F3EF;max-width:14ch}
+.sfs-h1 .sfs-amber{color:#FFB006}
+.sfs-hero-p{margin-top:24px;color:rgb(184,184,178);font-size:clamp(16px,1.5vw,18px);line-height:1.65;max-width:56ch}
+.sfs-hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.sfs-hero-fig{margin:0;min-width:0}
+.sfs-hero-fig img{display:block;width:100%;max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+.sfs-hero-fig figcaption{font:400 13px/1.5 'IBM Plex Mono',monospace;color:rgb(130,130,124);margin-top:12px}
+@media (min-width:1000px){.sfs-hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);min-height:calc(100svh - 140px)}}
+
+/* shared two-column head: heading left, its line right */
+.sfs-headrow{display:grid;grid-template-columns:minmax(0,1fr);gap:0 56px;align-items:end}
+@media (min-width:920px){.sfs-headrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.sfs-headrow .sfs-p{margin-top:0}}
+
+/* 01: three picture cards, the stack growing left to right */
+.sfs-small{color:#9C9C96;font-size:14.5px;line-height:1.6;max-width:70ch;margin:clamp(28px,3.4vw,40px) 0 14px}
+.sfs-layers{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sfs-lc{border:1px solid rgba(255,255,255,.09);border-radius:6px;overflow:hidden;background:#060607;min-width:0}
+.sfs-lc img{display:block;width:100%;height:auto;border-bottom:1px solid rgba(255,255,255,.07)}
+.sfs-lc-t{display:grid;gap:4px;padding:14px 16px 16px}
+.sfs-lc-lab{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#9C9C96}
+.sfs-lc-name{font:700 18px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#F4F3EF}
+.sfs-lc-name a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18);transition:color .18s,border-color .18s}
+.sfs-lc-name a:hover{color:#FFB006;border-color:rgba(255,176,6,.6)}
+.sfs-lc-name a:focus-visible{outline:2px solid #FFB006;outline-offset:3px}
+.sfs-lc-role{font:500 11px/1.4 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9C9C96}
+.sfs-lc.is-here{border-color:rgba(255,176,6,.55);background:linear-gradient(180deg,rgba(255,176,6,.09),rgba(255,176,6,.02));box-shadow:0 0 0 1px rgba(255,176,6,.12),0 18px 40px -24px rgba(255,176,6,.35)}
+.sfs-lc.is-here .sfs-lc-lab,.sfs-lc.is-here .sfs-lc-role{color:#FFB006}
+@media (max-width:700px){.sfs-layers{grid-template-columns:minmax(0,1fr);gap:10px}.sfs-lc{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center}.sfs-lc img{border-bottom:0;border-right:1px solid rgba(255,255,255,.07)}.sfs-lc-t{padding:10px 12px}.sfs-lc-name{font-size:16px}}
+
+/* film block: label and caption left, player right on desktop */
+.sfs-film{display:grid;grid-template-columns:minmax(0,1fr);gap:0 48px;align-items:start}
+.sfs-film-lab{margin-bottom:16px}
+.sfs-film-cap{font:400 13px/1.55 'IBM Plex Mono',monospace;color:rgb(150,150,144);margin-top:12px;max-width:52ch}
+@media (min-width:1000px){.sfs-film{grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);grid-template-areas:"lab vid" "cap vid" "cap ns"}.sfs-film-lab{grid-area:lab}.sfs-film-vid{grid-area:vid}.sfs-film-cap{grid-area:cap;margin-top:0}.sfs-film noscript{grid-area:ns}}
+
+/* 02: three steps with arrows */
+.sfs-steps{list-style:none;padding:0;margin:clamp(28px,3.4vw,40px) 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.sfs-step{border:1px solid rgba(255,255,255,.09);border-radius:6px;padding:18px 20px;background:#060607;position:relative;display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 16px;align-items:start}
+.sfs-step .sfs-ico{grid-row:span 2;margin-top:1px}
+.sfs-step h3{font:500 12px/1.3 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFB006;padding-top:5px}
+.sfs-step p{color:rgb(198,198,192);font-size:15px;line-height:1.55}
+.sfs-step-arw{position:absolute;color:#FFB006;display:none}
+.sfs-step-arw svg{display:block}
+@media (min-width:860px){.sfs-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}.sfs-step{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 22px 24px;align-content:start}.sfs-step .sfs-ico{grid-row:auto}.sfs-step h3{padding-top:0}.sfs-step-arw{display:block;top:50%;right:-33px;margin-top:-7px}}
+
+/* 03: head and range axis left, hub right */
+.sfs-g03{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:start}
+@media (min-width:1060px){.sfs-g03{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"head hub" "range hub"}.sfs-g03-head{grid-area:head}.sfs-g03-hub{grid-area:hub}.sfs-g03-range{grid-area:range}}
+.sfs-hub{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
+.sfs-hub-core{order:0;max-width:150px;padding:14px 18px;font:700 16px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.01em}
+.sfs-hub-lab{order:1;margin:6px 0 0;text-align:center}
+.sfs-hub-in{order:2}
+.sfs-hub-lab-out{order:3}
+.sfs-hub-out{order:4}
+.sfs-hub-ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sfs-hub-ul li{border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:7px 11px;font:400 14px/1.3 'IBM Plex Sans',sans-serif;color:#E9E8E3;background:#060607}
+.sfs-hub-out li{border-color:rgba(255,176,6,.35);background:rgba(255,176,6,.04)}
+.sfs-hub-wire{display:none}
+@container (min-width:560px){
+.sfs-hub{grid-template-columns:max-content minmax(18px,1fr) max-content minmax(18px,1fr) max-content;grid-template-areas:"ll . . . rl" "lu w1 core w2 ru";gap:0;align-items:center;justify-items:stretch}
+.sfs-hub-core{grid-area:core;max-width:132px}
+.sfs-hub-lab{grid-area:ll;margin:0 0 10px;text-align:left}
+.sfs-hub-lab-out{grid-area:rl}
+.sfs-hub-in{grid-area:lu}
+.sfs-hub-out{grid-area:ru}
+.sfs-hub-wire{display:block;height:1px;background:rgba(255,176,6,.55)}
+.sfs-hub-w1{grid-area:w1}.sfs-hub-w2{grid-area:w2}
+.sfs-hub-ul{display:grid;gap:8px;position:relative}
+.sfs-hub-ul li{height:36px;display:flex;align-items:center;white-space:nowrap;position:relative;font-size:13.5px}
+.sfs-hub-in{padding-right:20px}
+.sfs-hub-out{padding-left:20px}
+.sfs-hub-ul::before{content:"";position:absolute;top:18px;bottom:18px;width:1px;background:rgba(255,176,6,.55)}
+.sfs-hub-in::before{right:0}
+.sfs-hub-out::before{left:0}
+.sfs-hub-ul li::after{content:"";position:absolute;top:50%;width:20px;height:1px;background:rgba(255,255,255,.22)}
+.sfs-hub-in li::after{left:100%}
+.sfs-hub-out li::after{right:100%}
+}
+.sfs-range-wrap{margin-top:8px}
+.sfs-range{position:relative;padding:0 2px}
+.sfs-range-lab{display:block;font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
+.sfs-range-lab-in{color:#FFB006;padding-left:10%}
+.sfs-range-lab-out{color:#9C9C96;text-align:right}
+.sfs-axis{position:relative;height:34px;margin:8px 0}
+.sfs-axis::before{content:"";position:absolute;left:0;right:6px;top:50%;height:1px;background:rgba(255,255,255,.35)}
+.sfs-axis::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-top:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.35);transform:translateY(-50%) rotate(45deg)}
+.sfs-band{position:absolute;left:10%;width:52%;top:50%;height:16px;margin-top:-8px;background:rgba(255,176,6,.16);border:1px solid rgba(255,176,6,.7);border-radius:3px}
+.sfs-pt{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%}
+.sfs-pt-in{left:36%;background:#FFB006;box-shadow:0 0 0 3px rgba(255,176,6,.2)}
+.sfs-pt-out{left:84%;border:1.5px solid #9C9C96;background:#060607}
+.sfs-range-line{color:rgb(184,184,178);font-size:15px;line-height:1.6;margin-top:16px;max-width:52ch}
+
+/* 04: two cards with icon, line, and a details row */
+.sfs-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin-top:clamp(28px,3.4vw,40px);align-items:start}
+.sfs-uc{border:1px solid rgba(255,255,255,.09);border-radius:6px;background:#060607;padding:clamp(20px,2.6vw,28px)}
+.sfs-uc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sfs-uc h3{font:700 20px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#F4F3EF}
+.sfs-uc>p{color:rgb(198,198,192);font-size:15.5px;line-height:1.6}
+
+/* opens in place: native details, styled after the toolbox accordion-cards (frame, amber top line on open, turning plus, #FFCA4D focus ring) */
+.sfs-acc{border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;background:#060607}
+.sfs-d{border-top:1px solid rgba(255,255,255,.08)}
+.sfs-acc>.sfs-d:first-child{border-top:0}
+.sfs-d>summary{list-style:none;position:relative;display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;color:#F4F3EF;font:500 16px/1.3 'Space Grotesk',sans-serif;letter-spacing:-.005em}
+.sfs-d>summary::-webkit-details-marker{display:none}
+.sfs-d>summary::before{content:"";flex:0 0 auto;width:12px;height:12px;background:linear-gradient(#FFB006,#FFB006) center/12px 1.5px no-repeat,linear-gradient(#FFB006,#FFB006) center/1.5px 12px no-repeat;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sfs-d[open]>summary::before{transform:rotate(45deg)}
+.sfs-d>summary::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:100%;background:linear-gradient(90deg,#FFB006,rgba(255,176,6,0));transform:scaleX(0);transform-origin:left center;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sfs-d[open]>summary::after{transform:scaleX(1)}
+.sfs-d>summary:hover{background:rgba(255,255,255,.025)}
+.sfs-d>summary:focus-visible{outline:2px solid #FFCA4D;outline-offset:-2px}
+.sfs-d-body{padding:0 18px 16px 44px;color:rgb(170,170,164);font-size:15px;line-height:1.6;max-width:66ch}
+.sfs-d-body a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.45)}
+.sfs-d-body a:hover{border-bottom-color:#FFB006}
+.sfs-d-body a:focus-visible{outline:2px solid #FFB006;outline-offset:2px}
+.sfs-more{margin-top:16px;border:1px solid rgba(255,255,255,.1);border-radius:4px}
+.sfs-more>summary{font-size:15px;padding:11px 14px}
+.sfs-more .sfs-d-body{padding:0 14px 12px 40px}
+.sfs-more ul{list-style:none;padding:0;margin:0}
+.sfs-more li{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
+.sfs-more li:first-child{border-top:0;padding-top:2px}
+.sfs-d::details-content{overflow:clip;contain:layout;interpolate-size:allow-keywords}
+.sfs-d:not([open])::details-content{block-size:0}
+@media (prefers-reduced-motion:no-preference){.sfs-d::details-content{transition:block-size .3s ease-in-out,content-visibility .3s ease-in-out allow-discrete}}
+
+/* 05 and 06: head, diagram, rows */
+.sfs-g2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:start}
+.sfs-g2-head .sfs-p{max-width:52ch}
+@media (min-width:980px){
+.sfs-g05{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head diag" "acc diag"}
+.sfs-g06{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head acc" "diag acc"}
+.sfs-g2-head{grid-area:head}.sfs-g2-diag{grid-area:diag}.sfs-g2-acc{grid-area:acc}
+}
+.sfs-g2-line{color:rgb(184,184,178);font-size:15px;line-height:1.6;margin-top:16px;max-width:56ch}
+/* mission diagram */
+.sfs-m-row{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sfs-m-row li{display:flex;justify-content:center;position:relative}
+.sfs-m-agents li::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:20px;background:rgba(255,176,6,.55)}
+.sfs-m-agents .sfs-node{font:500 11.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;width:100%;padding:10px 6px}
+.sfs-m-bar{margin:20px 0;border:1px solid rgba(255,176,6,.6);background:rgba(255,176,6,.08);border-radius:4px;padding:10px 12px;text-align:center;font:500 14px/1.3 'IBM Plex Sans',sans-serif;color:#F4F3EF}
+.sfs-m-pills li::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:20px;background:rgba(255,255,255,.25)}
+.sfs-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.sfs-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.sfs-pill-met{color:#FFB006;border:1px solid rgba(255,176,6,.6);background:rgba(255,176,6,.1)}
+.sfs-pill-not{color:#E9E8E3;border:1px dashed rgba(255,255,255,.45)}
+.sfs-pill-not::before{background:transparent;border:1px solid currentColor}
+.sfs-pill-unk{color:#9C9C96;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+/* release diagram */
+.sfs-rel{display:flex;align-items:center;gap:0}
+.sfs-rel-arw{flex:1 1 22px;min-width:20px;max-width:48px;height:12px;color:rgba(255,176,6,.8);position:relative}
+.sfs-rel-arw::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.5px;margin-top:-.75px;background:currentColor}
+.sfs-rel-arw::after{content:"";position:absolute;right:3px;top:50%;width:6px;height:6px;margin-top:-3.75px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
+.sfs-rel-fork{flex:0 0 30px;color:rgba(255,176,6,.8)}
+.sfs-rel-fork svg{display:block}
+.sfs-rel-fork .sfs-rel-v{display:none}
+.sfs-rel-ends{display:grid;gap:12px}
+.sfs-rel .sfs-node{white-space:nowrap;height:36px}
+.sfs-rel-note{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14);font:500 11.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#9C9C96}
+.sfs-rel-note svg{flex:0 0 auto;color:#9C9C96}
+@container (max-width:470px){
+.sfs-rel{flex-direction:column;align-items:center}
+.sfs-rel-arw{flex:0 0 auto;width:12px;height:24px;min-width:0}
+.sfs-rel-arw::before{left:50%;right:auto;top:3px;bottom:3px;width:1.5px;height:auto;margin:0 0 0 -.75px}
+.sfs-rel-arw::after{right:auto;left:50%;top:auto;bottom:3px;margin:0 0 0 -3.75px;transform:rotate(135deg)}
+.sfs-rel-fork{flex:0 0 auto;width:100%;max-width:300px}
+.sfs-rel-fork svg{width:100%;height:28px}
+.sfs-rel-h{display:none!important}.sfs-rel-fork .sfs-rel-v{display:block}
+.sfs-rel-ends{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:300px}
+}
+
+/* 07: four tiles, each opens in place */
+.sfs-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(28px,3.4vw,40px);align-items:start}
+@media (min-width:620px){.sfs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1040px){.sfs-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sfs-tile{border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgb(10,9,8)}
+.sfs-tile>summary{flex-wrap:wrap;padding:18px 18px 18px;gap:12px 12px;border-radius:6px}
+.sfs-tile>summary .sfs-ico{order:0;flex-basis:100%}
+.sfs-tile>summary::before{order:1}
+.sfs-tile>summary .sfs-tile-name{order:2;flex:1 1 0;min-width:0}
+.sfs-tile .sfs-d-body{padding:0 18px 18px 44px;font-size:14.5px}
+.sfs-tile[open]{border-color:rgba(255,176,6,.4)}
+@media (max-width:619px){.sfs-tile>summary .sfs-ico{flex-basis:auto;order:2}.sfs-tile>summary .sfs-tile-name{order:3}}
+
+/* 08: machine tree, line, callout, one row */
+.sfs-g08{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 56px;align-items:start}
+@media (min-width:980px){.sfs-g08{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head diag" "rest diag"}.sfs-g08 .sfs-g2-head{grid-area:head}.sfs-g08 .sfs-g2-diag{grid-area:diag}.sfs-g08-rest{grid-area:rest}}
+.sfs-g08-rest .sfs-g2-line{margin-top:0}
+.sfs-tree-root{font:700 15px/1.25 'Space Grotesk',sans-serif;padding:12px 16px}
+.sfs-tree-kids{list-style:none;margin:0 0 0 22px;padding:16px 0 0 26px;display:grid;gap:12px;position:relative}
+.sfs-tree-kids::before{content:"";position:absolute;left:0;top:0;bottom:var(--sfs-last,19px);width:1px;background:rgba(255,176,6,.55)}
+.sfs-tree-kids li{position:relative;display:grid;justify-items:start;gap:6px}
+.sfs-tree-kids li::before{content:"";position:absolute;left:-26px;top:19px;width:26px;height:1px;background:rgba(255,176,6,.55)}
+.sfs-tree-kids .sfs-node{min-height:38px;justify-content:flex-start;text-align:left}
+.sfs-tree-tag{font:500 11px/1.35 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFB006;padding-left:2px}
+.sfs-callout{margin-top:18px;padding:16px 20px;border:1px solid rgba(255,176,6,.4);background:rgba(255,176,6,.07);border-radius:4px;font:500 clamp(16px,1.5vw,18px)/1.45 'Space Grotesk',sans-serif;letter-spacing:-.005em;color:#F4F3EF;max-width:56ch}
+.sfs-g08 .sfs-acc{margin-top:18px}
+
+@media (prefers-reduced-motion:reduce){.sfs-link,.sfs-link .arw,.sfs-lc-name a,.sfs-d>summary::before,.sfs-d>summary::after{transition:none}.sfs-link:hover .arw{transform:none}}
+</style>
+<style>
+[data-video-start]:hover{background:rgba(255,176,6,.05)!important}
+/* the play button sits in the poster's empty band below its end line, "Engineering intelligence, built to
+   scale." (about 76 to 100 percent of the height); its size follows the video width so it fits the band at
+   any width */
+.film-play{position:absolute;left:50%;top:88%;width:40px;height:40px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;border-radius:50%;background:#FFB006;box-shadow:rgba(0,0,0,.45) 0 8px 26px;transition:transform .2s ease}
+/* older Safari (before iOS 15) has no aspect-ratio: it keeps the fixed 40px square above */
+@supports (aspect-ratio:1/1){.film-play{width:clamp(28px,7.2%,76px);height:auto;aspect-ratio:1/1}}
+.film-play svg{width:34%;height:auto;margin-left:8%;display:block}
+[data-video-start]:hover .film-play{transform:translate(-50%,-50%) scale(1.06)}
+@media (prefers-reduced-motion:reduce){.film-play{transition:none}[data-video-start]:hover .film-play{transform:translate(-50%,-50%)}}
+[data-video-start]:focus-visible{outline:2px solid #FFB006;outline-offset:-4px}
+</style>
+<noscript><style>[data-video-start]{display:none!important}</style></noscript>
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=a8ed1256">
+<link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/probaligence-site-preview/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/probaligence-site-preview/assets/apple-touch-icon.png">
+<meta name="theme-color" content="#060607">
+<noscript><style>@media(max-width:960px){.nav-toggle{display:none}.mobile-panel{max-height:none!important;opacity:1!important;overflow:visible!important;border-bottom:1px solid rgba(255,255,255,.08)}}[data-uc-body]{max-height:none!important;opacity:1!important;display:block!important}</style></noscript>
+</head>
+<body>
+<header class="site-header" role="banner">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="nav-inner">
+    <a href="/probaligence-site-preview/" class="brand" aria-label="PI Probaligence home">
+      <img width="35" height="34" src="/probaligence-site-preview/assets/logos/pi-mark-dark.svg" alt="" aria-hidden="true">
+      <img width="128" height="15" class="brand-word" src="/probaligence-site-preview/assets/logos/pi-wordmark-dark.svg" alt="Probaligence">
+    </a>
+    <button type="button" class="nav-toggle" aria-label="Open menu" aria-controls="mobile-nav" aria-expanded="false">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav class="nav" aria-label="Primary">
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Products <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/stochos/"><b>STOCHOS</b><span>The predictive engine</span></a>
+          <a href="/probaligence-site-preview/stochos-flow/"><b>STOCHOS Flow</b><span>Visual, agentic workflows</span></a>
+          <a href="/probaligence-site-preview/stochos-flow-server/"><b>STOCHOS Flow Server</b><span>Expert tools for the whole company</span></a>
+        </div>
+      </div>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/ai-for-engineering/"><b>AI for Engineering</b><span>Accelerate CFD, FEM, and CAE</span></a>
+          <a href="/probaligence-site-preview/paint-coating/"><b>AI for Paint and Coatings</b><span>Target formulation, fewer trials</span></a>
+          <a href="/probaligence-site-preview/ai-for-chemical-process-optimization/"><b>AI for Chemical R&amp;D</b><span>Smarter experiments and scale-up</span></a>
+        </div>
+      </div>
+      <div class="has-menu">
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Science <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <div class="submenu">
+          <a href="/probaligence-site-preview/science/"><b>Science overview</b></a>
+          <a href="/probaligence-site-preview/how-stochos-works/"><b>How STOCHOS works</b><span>The DIM-GP model</span></a>
+          <a href="/probaligence-site-preview/science/benchmarks/"><b>Benchmarks</b><span>DIM-GP on 14 tasks and studies</span></a>
+          <div class="sep"></div>
+          <a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
+          <a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
+          <a href="/probaligence-site-preview/multi-fidelity-modeling/">Multi-Fidelity Modeling</a>
+          <a href="/probaligence-site-preview/uncertainty-quantification/">Uncertainty Quantification</a>
+          <a href="/probaligence-site-preview/sensitivity-analysis/">Sensitivity Analysis</a>
+          <a href="/probaligence-site-preview/generative-design/">Generative Design</a>
+        </div>
+      </div>
+      <a class="nav-link" href="/probaligence-site-preview/news/">News and Guides</a>
+      <a class="nav-link" href="/probaligence-site-preview/about/">About</a>
+      <a class="nav-cta" href="/probaligence-site-preview/contact/">Request a Demo</a>
+      <a class="nav-portal" href="https://downloads.probaligence.com/login" target="_blank" rel="noopener" aria-label="Customer Portal" title="Customer Portal"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.2c.5-3.3 3.5-5.3 7.4-5.3s6.9 2 7.4 5.3"/></svg><span>Customer Portal</span></a>
+    </nav>
+  </div>
+  <div class="mobile-panel" id="mobile-nav">
+    <nav aria-label="Mobile">
+      <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
+      <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
+      <div class="m-label">Solutions</div>
+      <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
+      <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
+      <a class="m-sub" href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a>
+      <div class="m-label">Science</div>
+      <a class="m-sub" href="/probaligence-site-preview/science/">Science overview</a>
+      <a class="m-sub" href="/probaligence-site-preview/how-stochos-works/">How STOCHOS works</a>
+      <a class="m-sub" href="/probaligence-site-preview/science/benchmarks/">Benchmarks</a>
+      <a class="m-sub" href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a>
+      <a class="m-sub" href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a>
+      <a class="m-sub" href="/probaligence-site-preview/multi-fidelity-modeling/">Multi-Fidelity Modeling</a>
+      <a class="m-sub" href="/probaligence-site-preview/uncertainty-quantification/">Uncertainty Quantification</a>
+      <a class="m-sub" href="/probaligence-site-preview/sensitivity-analysis/">Sensitivity Analysis</a>
+      <a class="m-sub" href="/probaligence-site-preview/generative-design/">Generative Design</a>
+      <div class="m-sep"></div>
+      <a class="m-item" href="/probaligence-site-preview/news/">News and Guides</a>
+      <a class="m-item" href="/probaligence-site-preview/about/">About</a>
+      <a class="nav-cta-ghost" href="/probaligence-site-preview/challenge/">Try to beat STOCHOS</a>
+      <a class="nav-cta" href="/probaligence-site-preview/contact/">Request a Demo</a>
+      <a class="m-portal" href="https://downloads.probaligence.com/login" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.8"/><path d="M4.6 20.2c.5-3.3 3.5-5.3 7.4-5.3s6.9 2 7.4 5.3"/></svg><span>Customer Portal</span></a>
+    </nav>
+  </div>
+</header>
+<main id="main" tabindex="-1" style="display: block;">
+  <section data-hero-in class="sfs-hero">
+    <div class="sfs-hero-glow" aria-hidden="true"></div>
+    <div class="sfs-hero-col">
+      <p class="sfs-name">STOCHOS Flow Server</p>
+      <div class="sfs-hero-eb"><span id="sfs-eyebrow" aria-hidden="true">Layer 3 &middot; Scales expert knowledge</span><span class="sr-only">Layer 3 &middot; Scales expert knowledge</span></div>
+      <h1 class="sfs-h1">Built once. <span class="sfs-amber">Used by many.</span></h1>
+      <p class="sfs-hero-p">STOCHOS Flow Server is the company platform where experts publish finished STOCHOS Flow tools as Engineering Agents. Colleagues use them in the browser, inside each tool's validated range. Each company runs its own server.</p>
+      <div class="sfs-hero-cta" data-hero=""><a href="/probaligence-site-preview/contact/" class="scp1" style="background: rgb(255, 176, 6); color: rgb(8, 7, 10); font: 600 15.5px / 1 &quot;IBM Plex Sans&quot;, sans-serif; padding: 16px 28px; border-radius: 2px; text-decoration: none; transition: filter 0.15s, transform 0.15s;">Request a Demo</a></div>
+    </div>
+    <figure data-hero="" class="sfs-hero-fig">
+      <img src="/probaligence-site-preview/assets/news/three-layers-one-stack/stack-layer-3-stochos-flow-server.webp" width="1400" height="788" fetchpriority="high" alt="A third deck labeled STOCHOS Flow Server on top of the other two, showing a server and three agents.">
+      <figcaption>Layer 3 of the stack: STOCHOS Flow Server, the company platform.</figcaption>
+    </figure>
+  </section>
+
+  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="what-it-is">
+    <div class="sfs-wrap">
+      <p class="sfs-eb">01 &middot; The idea</p>
+      <div class="sfs-headrow">
+        <h2 id="what-it-is" class="sfs-h2">An expert's method usually stays with the expert</h2>
+        <p class="sfs-p">A colleague who needs the result waits for that expert. STOCHOS Flow Server makes those methods usable by the whole organization, in a controlled way.</p>
+      </div>
+      <p class="sfs-small">PI Probaligence develops local, probabilistic AI for engineering and R&amp;D, in three products that work as one stack.</p>
+      <ol class="sfs-layers" role="list" data-fx="" data-fx-group="">
+        <li class="sfs-lc">
+          <img src="/probaligence-site-preview/assets/news/three-layers-one-stack/stack-layer-1-stochos.webp" width="1400" height="788" loading="lazy" decoding="async" alt="One deck labeled STOCHOS, showing a prediction curve through measured points with an uncertainty band that widens where data is missing.">
+          <div class="sfs-lc-t"><span class="sfs-lc-lab">Layer 1</span><span class="sfs-lc-name"><a href="/probaligence-site-preview/stochos/">STOCHOS</a></span><span class="sfs-lc-role">The intelligence layer</span></div>
+        </li>
+        <li class="sfs-lc">
+          <img src="/probaligence-site-preview/assets/news/three-layers-one-stack/stack-layer-2-stochos-flow.webp" width="1400" height="788" loading="lazy" decoding="async" alt="A second deck labeled STOCHOS Flow above the STOCHOS deck, showing a workflow of connected nodes: test data, two agent nodes, a solver, STOCHOS, an optimizer, and a report.">
+          <div class="sfs-lc-t"><span class="sfs-lc-lab">Layer 2</span><span class="sfs-lc-name"><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></span><span class="sfs-lc-role">The workflow layer</span></div>
+        </li>
+        <li class="sfs-lc is-here">
+          <img src="/probaligence-site-preview/assets/news/three-layers-one-stack/stack-three-layers.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Three decks stacked in isometric view. At the bottom STOCHOS, with a prediction curve and its uncertainty band. In the middle STOCHOS Flow, with a workflow of connected nodes. On top STOCHOS Flow Server, with a server and three agents.">
+          <div class="sfs-lc-t"><span class="sfs-lc-lab">Layer 3</span><span class="sfs-lc-name">STOCHOS Flow Server</span><span class="sfs-lc-role">The company platform</span></div>
+        </li>
+      </ol>
+      <a class="sfs-link" href="/probaligence-site-preview/news/three-layers-one-stack/">How the three layers fit together <span class="arw" aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec" id="see-it-in-the-film">
+    <div class="sfs-wrap sfs-film">
+      <p class="sfs-eb sfs-film-lab">See it in the film</p>
+      <div class="sfs-film-vid">
+        <div style="position: relative; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; overflow: hidden; background: rgb(0, 0, 0); box-shadow: rgba(0, 0, 0, 0.6) 0px 40px 100px;">
+          <video id="sfs-film-video" playsinline preload="none" controlslist="nodownload noplaybackrate" disablepictureinpicture width="1920" height="1080" poster="/probaligence-site-preview/assets/media/stochos-flow-film-11-poster.webp" aria-label="Film: STOCHOS Flow" style="display: block; width: 100%; height: auto;"><source data-src="/probaligence-site-preview/assets/media/stochos-flow-film-11-hd.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/probaligence-site-preview/assets/media/stochos-flow-film-11.vtt"></video>
+          <button type="button" data-video-start aria-controls="sfs-film-video" aria-label="Play the film" style="position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; border: 0; padding: 0; background: transparent; cursor: pointer; transition: background 0.2s ease;"><span class="film-play" aria-hidden="true"><svg viewBox="0 0 22 24" fill="none" aria-hidden="true"><path d="M2 2.2 20 12 2 21.8Z" fill="#08070A"></path></svg></span></button>
+        </div>
+      </div>
+      <noscript><p style="margin-top: 10px; font-size: 15px; line-height: 1.6;"><a href="/probaligence-site-preview/assets/media/stochos-flow-film-11-hd.mp4" style="color: rgb(255, 176, 6); text-decoration: none; border-bottom: 1px solid rgba(255,176,6,0.4);">Open the video file (MP4, 107 MB)</a></p></noscript>
+      <p class="sfs-film-cap">The three layers are the closing picture of our STOCHOS Flow film.</p>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="from-flow-to-the-server">
+    <div class="sfs-wrap">
+      <p class="sfs-eb">02 &middot; From Flow to the server</p>
+      <h2 id="from-flow-to-the-server" class="sfs-h2">From a workflow to a published tool, in three steps</h2>
+      <ol class="sfs-steps" role="list" data-fx="" data-fx-group="">
+        <li class="sfs-step">
+          <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5.5" cy="6" r="2.5"/><circle cx="18.5" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 6h8M6.8 8.2l3.9 7.6M17.2 8.2l-3.9 7.6"/></svg></span>
+          <h3>01 &middot; Build</h3>
+          <p>The expert builds the method as a visual workflow in STOCHOS Flow.</p>
+          <span class="sfs-step-arw" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 7h19M14 1l6 6-6 6"/></svg></span>
+        </li>
+        <li class="sfs-step">
+          <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3 8.5h18"/></svg></span>
+          <h3>02 &middot; Export as App</h3>
+          <p>Export as App turns the workflow into a browser app for end users, in five guided steps.</p>
+          <span class="sfs-step-arw" aria-hidden="true"><svg width="22" height="14" viewBox="0 0 22 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M1 7h19M14 1l6 6-6 6"/></svg></span>
+        </li>
+        <li class="sfs-step">
+          <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="2.5" width="16" height="7.5" rx="1.5"/><path d="M7.5 6.25h3"/><path d="M12 21.5v-8.5M8.5 16.5 12 13l3.5 3.5"/></svg></span>
+          <h3>03 &middot; Publish</h3>
+          <p>Publish sends the exported app to STOCHOS Flow Server, where it becomes an Engineering Agent.</p>
+        </li>
+      </ol>
+      <a class="sfs-link" href="/probaligence-site-preview/stochos-flow/">Explore STOCHOS Flow <span class="arw" aria-hidden="true">&#8594;</span></a>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec" aria-labelledby="engineering-agent">
+    <div class="sfs-wrap sfs-g03">
+      <div class="sfs-g03-head">
+        <p class="sfs-eb">03 &middot; The Engineering Agent</p>
+        <h2 id="engineering-agent" class="sfs-h2">An Engineering Agent is one published tool</h2>
+        <p class="sfs-p">It is a tool, not the AI assistant.</p>
+      </div>
+      <div class="sfs-g03-hub sfs-dcard">
+        <div class="sfs-hub">
+          <p class="sfs-node sfs-node-amb sfs-hub-core">Engineering Agent</p>
+          <p class="sfs-dlabel sfs-hub-lab">Every agent has</p>
+          <ul class="sfs-hub-ul sfs-hub-in" role="list">
+            <li>An owner</li>
+            <li>A responsibility</li>
+            <li>Validated input ranges</li>
+            <li>Decision rules</li>
+            <li>Knowledge bases</li>
+          </ul>
+          <p class="sfs-dlabel sfs-hub-lab sfs-hub-lab-out">Three ways to reach it</p>
+          <ul class="sfs-hub-ul sfs-hub-out" role="list">
+            <li>A web page for people</li>
+            <li>An interface for scripts</li>
+            <li>A connection for AI agents</li>
+          </ul>
+          <span class="sfs-hub-wire sfs-hub-w1" aria-hidden="true"></span>
+          <span class="sfs-hub-wire sfs-hub-w2" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="sfs-g03-range sfs-dcard">
+        <div class="sfs-range">
+          <span class="sfs-range-lab sfs-range-lab-in">Inside the valid range</span>
+          <div class="sfs-axis" aria-hidden="true"><span class="sfs-band"></span><span class="sfs-pt sfs-pt-in"></span><span class="sfs-pt sfs-pt-out"></span></div>
+          <span class="sfs-range-lab sfs-range-lab-out">Outside: refused</span>
+        </div>
+        <p class="sfs-range-line">The server tracks the range a model's data covers, shows it to users, and refuses inputs outside it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="use-and-ask">
+    <div class="sfs-wrap">
+      <p class="sfs-eb">04 &middot; In the browser</p>
+      <h2 id="use-and-ask" class="sfs-h2">Evaluate a design, or ask a question</h2>
+      <div class="sfs-duo" data-fx="" data-fx-group="">
+        <article class="sfs-uc">
+          <div class="sfs-uc-top">
+            <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7h10M18.5 7h2M3.5 17h4M12.5 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></span>
+            <h3>Evaluate</h3>
+          </div>
+          <p>Each input shows its valid range, and results come in seconds.</p>
+          <details class="sfs-d sfs-more">
+            <summary>More on Evaluate</summary>
+            <div class="sfs-d-body">
+              <ul role="list">
+                <li>Longer steps, such as a Fluent check, have their own buttons. They ask for confirmation and run in the background on a suitable machine, also after you close the browser.</li>
+                <li>Run status shows what a run waits for (a free worker, a license), its stage and progress, and a live log.</li>
+                <li>Projects keep your inputs, notes, and runs on the agent version they were made with, until you migrate them.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+        <article class="sfs-uc">
+          <div class="sfs-uc-top">
+            <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10.5L6 19.5V16h-.5A1.5 1.5 0 0 1 4 14.5v-9A1.5 1.5 0 0 1 5.5 4Z"/><path d="M8.5 9.25h.01M12 9.25h.01M15.5 9.25h.01"/></svg></span>
+            <h3>Ask</h3>
+          </div>
+          <p>Ask in plain language. The agent never invents numbers: code checks every number in an answer against the sources, and an answer with an unsupported number is not shown.</p>
+          <details class="sfs-d sfs-more">
+            <summary>More on Ask</summary>
+            <div class="sfs-d-body">
+              <ul role="list">
+                <li>It says when a question is outside the validated range, and proposes nothing there.</li>
+                <li>It proposes and you start: it can suggest a run with the inputs filled in, and a person starts it.</li>
+                <li>Knowledge has access rules per document. A document a user may not read never reaches the AI for that user's questions.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec" aria-labelledby="missions">
+    <div class="sfs-wrap sfs-g2 sfs-g05">
+      <div class="sfs-g2-head">
+        <p class="sfs-eb">05 &middot; Several agents</p>
+        <h2 id="missions" class="sfs-h2">Several agents, one design</h2>
+        <p class="sfs-p">A mission connects several agents through shared design variables, with requirements on their outputs. Every design revision runs all agents.</p>
+      </div>
+      <div class="sfs-g2-diag">
+        <div class="sfs-dcard">
+          <p class="sfs-dlabel">Example mission</p>
+          <ul class="sfs-m-row sfs-m-agents" role="list">
+            <li><span class="sfs-node">Thermal</span></li>
+            <li><span class="sfs-node">CFD</span></li>
+            <li><span class="sfs-node">Structure</span></li>
+          </ul>
+          <p class="sfs-m-bar">Shared design variables</p>
+          <ul class="sfs-m-row sfs-m-pills" role="list">
+            <li><span class="sfs-pill sfs-pill-met">Met</span></li>
+            <li><span class="sfs-pill sfs-pill-not">Not met</span></li>
+            <li><span class="sfs-pill sfs-pill-unk">Unknown</span></li>
+          </ul>
+        </div>
+        <p class="sfs-g2-line">Each requirement is met, not met, or unknown, computed from the numbers, never by a language model. A failed run proves nothing, so its requirement stays unknown.</p>
+      </div>
+      <div class="sfs-g2-acc sfs-acc">
+        <details class="sfs-d"><summary>Uncertainty counts</summary><div class="sfs-d-body"><p>An output with an <a href="/probaligence-site-preview/uncertainty-quantification/">uncertainty band</a> also gets a pessimistic margin. A thin margin, or a band reaching past a limit, sends the revision to an approver who is not its author.</p></div></details>
+        <details class="sfs-d"><summary>Solver confirmation</summary><div class="sfs-d-body"><p>Checks a model's result with the real solver and reports Confirmed, Contradicts, or Unknown.</p></div></details>
+        <details class="sfs-d"><summary>Plans within a budget</summary><div class="sfs-d-body"><p>A plan carries out a confirmed sequence of steps, also overnight, within a budget of runs, compute hours, license hours, and money. It waits for people at approvals and checkpoints, and never repeats a solver step automatically.</p></div></details>
+        <details class="sfs-d"><summary>Evidence</summary><div class="sfs-d-body"><p>A design-review document, plus CSV or JSON evidence listing every requirement of every revision.</p></div></details>
+        <details class="sfs-d"><summary>For the specialist</summary><div class="sfs-d-body"><p>Design studies use Latin hypercube sampling (4 to 64 points) inside the range all agents accept. Joint optimization runs NSGA-II across all agents' models, with a fixed budget of 8 to 256 design points and a recorded seed.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="governance">
+    <div class="sfs-wrap sfs-g2 sfs-g06">
+      <div class="sfs-g2-head">
+        <p class="sfs-eb">06 &middot; Governance and traceability</p>
+        <h2 id="governance" class="sfs-h2">Who may do what, and how each result was made</h2>
+        <p class="sfs-p">The server records who started a run, every input and who set it, the outputs, the versions, the approvals, and fingerprints of the data.</p>
+      </div>
+      <div class="sfs-g2-diag sfs-dcard">
+        <p class="sfs-dlabel">A release</p>
+        <div class="sfs-rel">
+          <span class="sfs-node">New version</span>
+          <span class="sfs-rel-arw" aria-hidden="true"></span>
+          <span class="sfs-node">Approval</span>
+          <span class="sfs-rel-fork" aria-hidden="true"><svg class="sfs-rel-h" width="30" height="84" viewBox="0 0 30 84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M0 42h7M7 42c6 0 5-24 12-24h9M7 42c6 0 5 24 12 24h9M24.5 14.5 28 18l-3.5 3.5M24.5 62.5 28 66l-3.5 3.5"/></svg><svg class="sfs-rel-v" viewBox="0 0 300 28" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" focusable="false"><path vector-effect="non-scaling-stroke" d="M150 0v8M150 8C150 16 72 10 72 20v8M150 8c0 8 78 2 78 12v8"/></svg></span>
+          <div class="sfs-rel-ends">
+            <span class="sfs-node sfs-node-amb">Pilot group</span>
+            <span class="sfs-node sfs-node-amb">Everyone</span>
+          </div>
+        </div>
+        <p class="sfs-rel-note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg>Earlier versions stay for rollback.</p>
+      </div>
+      <div class="sfs-g2-acc sfs-acc">
+        <details class="sfs-d"><summary>The signed record</summary><div class="sfs-d-body"><p>The record is signed, exports as a PDF, and is kept for ten years by default, even after the run is deleted.</p></div></details>
+        <details class="sfs-d"><summary>Roles</summary><div class="sfs-d-body"><p>Set per agent or per category: Viewer, Runner, Publisher, Approver, Administrator.</p></div></details>
+        <details class="sfs-d"><summary>Releases</summary><div class="sfs-d-body"><p>A new version waits for approval, then goes to a pilot group or to everyone. Earlier versions stay for rollback, and running work stays on the version it started with.</p></div></details>
+        <details class="sfs-d"><summary>Reference designs</summary><div class="sfs-d-body"><p>Run again on every new version, with the result shown to the approver.</p></div></details>
+        <details class="sfs-d"><summary>Lineage</summary><div class="sfs-d-body"><p>Which runs used a model, a data file, or a solver release, and what produced a result.</p></div></details>
+        <details class="sfs-d"><summary>Reproduce</summary><div class="sfs-d-body"><p>Runs a result again and reports identical, within tolerance, or different.</p></div></details>
+        <details class="sfs-d"><summary>Hand-over</summary><div class="sfs-d-body"><p>Results and releases go to SPDM or PLM systems.</p></div></details>
+        <details class="sfs-d"><summary>AI agents and budgets</summary><div class="sfs-d-body"><p>AI agents use Engineering Agents with exactly the rights of the person they act for. Budgets are set per agent and task, with a usage dashboard.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec" aria-labelledby="suppliers-and-customers">
+    <div class="sfs-wrap">
+      <p class="sfs-eb">07 &middot; Outside the company</p>
+      <h2 id="suppliers-and-customers" class="sfs-h2">Controlled sharing with suppliers and customers</h2>
+      <div class="sfs-tiles" data-fx="" data-fx-group="">
+        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg></span><span class="sfs-tile-name">Encrypted models</span></summary><div class="sfs-d-body"><p>A package for an outside party can carry its trained models encrypted, which deters copying.</p></div></details>
+        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="2.5 2.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><span class="sfs-tile-name">Reduced package</span></summary><div class="sfs-d-body"><p>The same inputs and outputs in a narrower range, computed by a simple stand-in model. It holds no real model, no training data, no workflow, and no knowledge base.</p></div></details>
+        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="16" r="4"/><path d="M10.9 13.1 20 4M16.5 7.5l2.5 2.5M14 10l2 2"/></svg></span><span class="sfs-tile-name">Partner access</span></summary><div class="sfs-d-body"><p>Outside users run an agent on your server under controlled output rules (for example verdicts, bands, or rounded values) and a query budget. A copy test estimates how much an opening would give away.</p></div></details>
+        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="sfs-tile-name">View-only downloads</span></summary><div class="sfs-d-body"><p>Users see results without being able to take them away.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="where-the-work-runs">
+    <div class="sfs-wrap sfs-g08">
+      <div class="sfs-g2-head">
+        <p class="sfs-eb">08 &middot; Where the work runs</p>
+        <h2 id="where-the-work-runs" class="sfs-h2">The work runs on your own machines</h2>
+      </div>
+      <div class="sfs-g2-diag sfs-dcard">
+        <p class="sfs-node sfs-node-amb sfs-tree-root">Your STOCHOS Flow Server</p>
+        <ul class="sfs-tree-kids" role="list">
+          <li><span class="sfs-node">Windows or Linux workers</span><span class="sfs-tree-tag">With Ansys or GPUs where needed</span></li>
+          <li><span class="sfs-node">Slurm cluster</span></li>
+          <li><span class="sfs-node">Ansys HPS</span></li>
+        </ul>
+      </div>
+      <div class="sfs-g08-rest">
+        <p class="sfs-g2-line">Each job goes only to a machine that has what it needs.</p>
+        <p class="sfs-callout">Each company runs its own server, and it sends no usage data to PI Probaligence.</p>
+        <div class="sfs-acc">
+          <details class="sfs-d"><summary>Licenses and solver runs</summary><div class="sfs-d-body"><p>When all licenses are in use, evaluations wait and retry automatically. A solver action is never repeated on its own, because it may still be running somewhere.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-reveal="" style="padding: clamp(90px, 12vw, 160px) 24px; background: rgb(10, 9, 8); border-top: 1px solid rgba(255, 255, 255, 0.07); position: relative; overflow: hidden;">
+    <div aria-hidden="true" style="position: absolute; inset: 0px; background: radial-gradient(at 50% 120%, rgba(255, 176, 6, 0.15), transparent 60%); pointer-events: none;"></div>
+    <div style="max-width: 760px; margin: 0px auto; text-align: center; position: relative;">
+      <h2 id="start-with-one-question" style="font: 700 clamp(30px, 4.6vw, 54px) / 1.08 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.025em;">Start with one question that waits for an expert today</h2>
+      <p style="margin: 22px auto 0px; color: rgb(184, 184, 178); font-size: clamp(16px, 1.6vw, 18px); line-height: 1.6; max-width: 48ch;">Request a demo and we will show you STOCHOS Flow Server on a problem close to yours.</p>
+      <div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-top: 34px;">
+        <a href="/probaligence-site-preview/contact/" class="scp1" style="background: rgb(255, 176, 6); color: rgb(8, 7, 10); font: 600 15.5px / 1 &quot;IBM Plex Sans&quot;, sans-serif; padding: 16px 28px; border-radius: 2px; text-decoration: none; transition: filter 0.15s, transform 0.15s;">Request a Demo</a>
+      </div>
+    </div>
+  </section>
+</main>
+<section class="logo-marquee" aria-label="Partners, customers and research collaborators">
+  <div class="label">Partners, customers, and research collaborators</div>
+  <div class="marquee-mask">
+    <div class="marquee-track"><div class="row"><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/ansys.svg" alt="Ansys" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/cadfem.svg" alt="CADFEM" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/simutech-group.png" alt="SimuTech Group" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mesco.png" alt="MESco" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/tsne.png" alt="TSNE" loading="lazy"></span><span class="logo-cell"><img class="logo-badge" src="/probaligence-site-preview/assets/partners/nafems-member.png" alt="NAFEMS Member" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/bosch.svg" alt="Bosch" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/zf.svg" alt="ZF" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/gemu.svg" alt="GEMU" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dlr.svg" alt="DLR" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/adler-lacke.jpg" alt="Adler Lacke" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mankiewicz.svg" alt="Mankiewicz" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dulux.png" alt="Dulux" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/plixxent.svg" alt="Plixxent" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fraunhofer.svg" alt="Fraunhofer" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/hochschule-niederrhein.svg" alt="Hochschule Niederrhein" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fuell.png" alt="FUELL Lab Automation" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/humotion.png" alt="Humotion" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/uni-hamburg.svg" alt="Universitaet Hamburg" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/robert-bosch-stiftung.svg" alt="Robert Bosch Stiftung" loading="lazy"></span><span class="logo-cell"><img class="logo-wide" src="/probaligence-site-preview/assets/partners/itficient.png" alt="ITficient" loading="lazy"></span></div><div class="row" aria-hidden="true"><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/ansys.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/cadfem.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/simutech-group.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mesco.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/tsne.png" alt="" loading="lazy"></span><span class="logo-cell"><img class="logo-badge" src="/probaligence-site-preview/assets/partners/nafems-member.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/bosch.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/zf.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/gemu.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dlr.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/adler-lacke.jpg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/mankiewicz.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/dulux.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/plixxent.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fraunhofer.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/hochschule-niederrhein.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/fuell.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/humotion.png" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/uni-hamburg.svg" alt="" loading="lazy"></span><span class="logo-cell"><img src="/probaligence-site-preview/assets/partners/robert-bosch-stiftung.svg" alt="" loading="lazy"></span><span class="logo-cell"><img class="logo-wide" src="/probaligence-site-preview/assets/partners/itficient.png" alt="" loading="lazy"></span></div></div>
+  </div>
+</section>
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="/probaligence-site-preview/" class="brand"><img width="33" height="32" src="/probaligence-site-preview/assets/logos/pi-mark-dark.svg" alt="" aria-hidden="true"><img width="120" height="14" class="brand-word" src="/probaligence-site-preview/assets/logos/pi-wordmark-dark.svg" alt="Probaligence"></a>
+        <p>Local, probabilistic AI for engineering and R&amp;D. Fast predictions with quantified uncertainty, run on your own infrastructure.</p>
+        <div class="footer-cred">
+          <img width="157" height="40" loading="lazy" class="cred-ansys" src="/probaligence-site-preview/assets/logos/ansys-technology-partner.svg" alt="Official Ansys Technology Partner">
+          <img width="135" height="19" loading="lazy" class="cred-cadfem" src="/probaligence-site-preview/assets/logos/cadfem-part-of.svg" alt="Part of the CADFEM Group">
+        </div>
+        <div class="footer-social">
+          <a class="social-btn" href="https://www.linkedin.com/company/pi-probaligence-gmbh/" target="_blank" rel="noopener" aria-label="PI Probaligence on LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+          </a>
+          <a class="social-btn" href="https://www.youtube.com/channel/UC9zfHL5cgR0WpY5wdn9RQCQ" target="_blank" rel="noopener" aria-label="PI Probaligence on YouTube" title="YouTube">
+            <svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>
+          </a>
+        </div>
+        <a class="footer-newsletter" href="/probaligence-site-preview/newsletter/" style="display: inline-flex; align-items: center; margin-top: 18px; min-height: 40px; padding: 0 16px; border: 1px solid rgba(255, 176, 6, 0.55); border-radius: 6px; color: rgb(255, 176, 6); font: 600 13.5px / 1 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: 0.01em; text-decoration: none;">Subscribe to the newsletter</a>
+      </div>
+      <div>
+        <div class="f-h">Products</div>
+        <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
+      </div>
+      <div>
+        <div class="f-h">Solutions</div>
+        <ul><li><a href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a></li><li><a href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a></li><li><a href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a></li></ul>
+      </div>
+      <div>
+        <div class="f-h">Science</div>
+        <ul><li><a href="/probaligence-site-preview/science/">Science overview</a></li><li><a href="/probaligence-site-preview/how-stochos-works/">How STOCHOS works</a></li><li><a href="/probaligence-site-preview/science/benchmarks/">Benchmarks</a></li><li><a href="/probaligence-site-preview/surrogate-modeling/">Surrogate Modeling</a></li><li><a href="/probaligence-site-preview/bayesian-optimization/">Bayesian Optimization</a></li><li><a href="/probaligence-site-preview/multi-fidelity-modeling/">Multi-Fidelity Modeling</a></li><li><a href="/probaligence-site-preview/uncertainty-quantification/">Uncertainty Quantification</a></li><li><a href="/probaligence-site-preview/sensitivity-analysis/">Sensitivity Analysis</a></li><li><a href="/probaligence-site-preview/generative-design/">Generative Design</a></li></ul>
+      </div>
+      <div>
+        <div class="f-h">Company</div>
+        <ul><li><a href="/probaligence-site-preview/about/">About</a></li><li><a href="/probaligence-site-preview/news/">News and Guides</a></li><li><a href="/probaligence-site-preview/contact/">Contact</a></li><li><a class="amber" href="/probaligence-site-preview/contact/">Request a Demo</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="copy">&copy; <span data-year>2026</span> PI Probaligence GmbH</span>
+      <span class="legal">
+        <a href="/probaligence-site-preview/imprint/">Imprint</a>
+        <a href="/probaligence-site-preview/privacy/">Privacy Policy</a>
+      </span>
+    </div>
+  </div>
+</footer>
+<script>(function(){try{var el=document.getElementById('sfs-eyebrow');if(!el)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches&&!window.__PIFX_FORCE;if(reduce)return;var T=el.textContent,G='π∑σ√∂0147',S=34,D=520,t0=null;function frame(now){if(t0===null)t0=now;var out='',done=true;for(var i=0;i<T.length;i++){if(T.charAt(i)===' '){out+=' ';continue}var p=(now-t0-i*S)/D;if(p>=1){out+=T.charAt(i)}else{done=false;out+=(p>0&&Math.random()<p)?T.charAt(i):G.charAt((Math.random()*G.length)|0)}}el.textContent=out;if(!done)requestAnimationFrame(frame);else el.textContent=T}setTimeout(function(){requestAnimationFrame(frame)},1600)}catch(e){}})();</script>
+<script>(function(){'use strict';try{
+var EASE='cubic-bezier(.16,.84,.32,1)';
+if(!document.documentElement.classList.contains('anim')||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.target.__fxplay){e.target.__fxplay();e.target.__fxplay=null;io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('main [data-fx]').forEach(function(el){
+if(el.__fx)return;el.__fx=1;
+var delay=parseInt(el.getAttribute('data-fx-delay')||'0',10);
+var targets=el.hasAttribute('data-fx-group')?Array.prototype.slice.call(el.children):[el];
+var r=el.getBoundingClientRect();
+if(r.top<innerHeight*0.92&&r.bottom>0)return;
+targets.forEach(function(t){t.style.opacity='0';t.style.transform='translateY(34px)';});
+el.__fxplay=function(){targets.forEach(function(t,i){var d=delay+i*90;t.style.transition='opacity .8s '+EASE+' '+d+'ms, transform .9s '+EASE+' '+d+'ms';t.style.opacity='1';t.style.transform='none';});};
+io.observe(el);
+});
+/* If reduced motion is switched on while the page is open, show everything still waiting, without a transition. */
+var mq=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)');
+function calm(){if(!mq.matches||window.__PIFX_FORCE)return;io.disconnect();document.querySelectorAll('main [data-fx]').forEach(function(el){if(!el.__fxplay)return;el.__fxplay=null;(el.hasAttribute('data-fx-group')?Array.prototype.slice.call(el.children):[el]).forEach(function(t){t.style.transition='none';t.style.opacity='1';t.style.transform='none';});});}
+if(mq){if(mq.addEventListener)mq.addEventListener('change',calm);else if(mq.addListener)mq.addListener(calm);}
+}catch(e){}})();</script>
+<script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
+<script src="/probaligence-site-preview/site.js?v=c67a8e9f" defer></script>
+<script>(function(){var bs=document.querySelectorAll('[data-video-start]');for(var i=0;i<bs.length;i++)(function(b){var v=document.getElementById(b.getAttribute('aria-controls'));if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){var s=v.querySelector('source[data-src]');if(s&&!s.getAttribute('src')){s.setAttribute('src',s.getAttribute('data-src'));v.load();}v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})(bs[i]);})();</script>
+<a href="../feedback/?page=General%20/%20whole%20site" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
+</body>
+</html>
