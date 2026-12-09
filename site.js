@@ -188,32 +188,56 @@
     else if (wide.addListener) wide.addListener(onWidth);
   })();
 
-  /* ---------- desktop dropdowns: the script alone decides whether a menu shows ----------
-     2026-12-09: the button's aria-expanded is the one source of truth. Once a
-     group carries .js-menu, site.css shows its menu from that attribute only, so
-     a screen reader hears "expanded" exactly while the menu is on screen. Before
+  /* ---------- desktop dropdowns: open on the mouse and on Enter or Space ----------
+     2026-12-09 (Z1): the button's aria-expanded is the one source of truth. Once a
+     group carries .js-menu, site.css shows its menu from that attribute only, so a
+     screen reader hears "expanded" exactly while the menu is on screen. Before
      this code runs, or without it, site.css falls back to :hover and
      :focus-within, as it always did.
-     A menu shows while the pointer is over its group, focus is inside it, or a
-     click pinned it (a tap, Enter, and Space are clicks too), unless Escape
-     dismissed it; the same four conditions site.css used before. A touch
-     "hover" stays until the next press elsewhere, the way a browser keeps :hover
-     after a tap, so taps work as they did. The dismissal ends when the button is
-     clicked, when focus leaves the group (a click on bare page counts), or when
-     the pointer leaves a group that does not hold focus. .is-pinned and
-     .is-dismissed only style the button and its caret, as aria-expanded and
-     .is-dismissed did before. */
+     2026-12-09 (Z2, Jason: "built it as google recommends", the navigation bar
+     guide of Modern Web Guidance): keyboard focus alone opens no menu; Enter or
+     Space on the button opens and closes it, and Tab or Shift+Tab to an element
+     outside the menu closes it. A menu shows while the mouse is over its group,
+     a click pinned it (a tap, Enter, and Space are clicks too), focus is on one
+     of its entries, or focus that a pointer press put inside the group is still
+     there (so a mouse sees no change from before), unless Escape dismissed it.
+     TOUCH_AS_TODAY keeps taps as they were (open question Q46): a touch "hover"
+     and focus from a tap keep a menu open the way a browser's :hover and
+     :focus-within did, so a second tap leaves it open. Set to false, a tap only
+     toggles the menu, as the guide has it, and a second tap closes it.
+     .is-pinned and .is-dismissed only style the button and its caret. */
+  var TOUCH_AS_TODAY = true;
+  // how the last press came: "mouse", "pen", "touch", or "keyboard"; focus with no known press opens nothing
+  var lastPress = "keyboard";
+  function pressOpens() {
+    return lastPress === "mouse" || lastPress === "pen" || (TOUCH_AS_TODAY && lastPress === "touch");
+  }
   var menus = [];
-  Array.prototype.slice.call(document.querySelectorAll(".site-header .has-menu")).forEach(function (group) {
+  Array.prototype.slice.call(document.querySelectorAll(".site-header .has-menu")).forEach(function (group, i) {
     var trigger = group.querySelector(".nav-trigger");
     if (!trigger) return;
+    var sub = group.querySelector(".submenu");
+    // the guide's aria-controls, set here so no page file changes
+    if (sub && !trigger.hasAttribute("aria-controls")) {
+      if (!sub.id) {
+        var id = "nav-menu-" + (i + 1), k = 1;
+        while (document.getElementById(id)) id = "nav-menu-" + (i + 1) + "-" + (++k);
+        sub.id = id;
+      }
+      trigger.setAttribute("aria-controls", sub.id);
+    }
+    var active = document.activeElement, inside = group.contains(active), visible = true;
+    try { visible = inside && active.matches(":focus-visible"); } catch (err) { visible = true; }
     // mouse and touch "hover" are kept apart: a tap elsewhere ends a touch hover,
-    // never the hover of a mouse that still rests on the menu
-    var m = { group: group, trigger: trigger, pinned: false, dismissed: false, touch: false,
-              mouse: group.matches(":hover"), focus: group.contains(document.activeElement) };
+    // never the hover of a mouse that still rests on the menu.
+    // pfocus: focus that a pointer press put inside the group; sfocus: focus on an entry of the menu,
+    // which keeps the menu open whatever brought it there (a focused entry is never hidden)
+    var m = { group: group, trigger: trigger, sub: sub, pinned: false, dismissed: false, touch: false,
+              mouse: group.matches(":hover"), pfocus: inside && !visible,
+              sfocus: !!(sub && sub.contains(active)) };
     menus.push(m);
     group.addEventListener("pointerenter", function (e) {
-      if (e.pointerType === "touch") m.touch = true; else m.mouse = true;
+      if (e.pointerType === "touch") { if (TOUCH_AS_TODAY) m.touch = true; } else m.mouse = true;
       syncMenu(m);
     });
     group.addEventListener("pointerleave", function (e) {
@@ -221,13 +245,32 @@
       if (!group.contains(document.activeElement)) m.dismissed = false;
       syncMenu(m);
     });
-    group.addEventListener("focusin", function () { m.focus = true; syncMenu(m); });
+    // a touch that turns into a scroll is no tap, so it leaves no touch "hover"
+    group.addEventListener("pointercancel", function (e) {
+      if (e.pointerType === "touch") { m.touch = false; syncMenu(m); }
+    });
+    group.addEventListener("focusin", function (e) {
+      if (!e.relatedTarget || !group.contains(e.relatedTarget)) m.pfocus = pressOpens();
+      m.sfocus = !!(sub && sub.contains(e.target));
+      syncMenu(m);
+    });
     group.addEventListener("focusout", function (e) {
-      if (!e.relatedTarget || !group.contains(e.relatedTarget)) { m.focus = false; m.dismissed = false; }
+      var to = e.relatedTarget;
+      m.sfocus = !!(to && sub && sub.contains(to));
+      if (!to || !group.contains(to)) {
+        m.pfocus = false;
+        m.dismissed = false;
+        // the guide: Tab or Shift+Tab to an element outside the menu closes it. A pointer press
+        // outside is left to the click handler below, as before, so a mouse sees no change.
+        if (to && lastPress === "keyboard") m.pinned = false;
+      }
       syncMenu(m);
     });
     trigger.addEventListener("click", function (e) {
       e.preventDefault();
+      // Enter or Space (a click with no pointer): from now on the keyboard owns this focus,
+      // so the key alone opens and closes the menu
+      if (e.detail === 0) m.pfocus = false;
       var pin = !m.pinned;
       closeAll();
       m.pinned = pin;
@@ -238,7 +281,7 @@
     syncMenu(m);
   });
   function syncMenu(m) {
-    var shown = !m.dismissed && (m.mouse || m.touch || m.focus || m.pinned);
+    var shown = !m.dismissed && (m.mouse || m.touch || m.pfocus || m.sfocus || m.pinned);
     m.trigger.setAttribute("aria-expanded", shown ? "true" : "false");
     m.group.classList.toggle("is-pinned", m.pinned);
     m.group.classList.toggle("is-dismissed", m.dismissed);
@@ -246,12 +289,19 @@
   function closeAll() {
     menus.forEach(function (m) { m.pinned = false; syncMenu(m); });
   }
-  // a press anywhere else ends a touch "hover"
   document.addEventListener("pointerdown", function (e) {
+    lastPress = e.pointerType || "mouse";
     menus.forEach(function (m) {
-      if (m.touch && !m.group.contains(e.target)) { m.touch = false; syncMenu(m); }
+      var inside = m.group.contains(e.target);
+      // a press inside a group that already holds focus: that focus now counts as this press's
+      // (no focus event follows when the button is focused already)
+      if (inside && m.group.contains(document.activeElement)) { m.pfocus = pressOpens(); syncMenu(m); }
+      // a press anywhere else ends a touch "hover"
+      if (!inside && m.touch) { m.touch = false; syncMenu(m); }
     });
   }, true);
+  // a capture listener of its own, so the Escape handler below keeps its place among the page's others
+  document.addEventListener("keydown", function () { lastPress = "keyboard"; }, true);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       menus.forEach(function (m) {
