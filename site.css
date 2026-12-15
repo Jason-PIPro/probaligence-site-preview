@@ -487,6 +487,15 @@ html.anim [data-hero-in].in .pi-hero-item{animation:pi-hero-in .85s var(--ease-o
     will-change:transform,opacity;
   }
 }
+/* Jump links clear the header (Q42, 2026-12-09). A link with a fragment scrolls its target to
+   scroll-padding-top plus the target's scroll-margin-top, measured where the target's box sits when
+   the scroll starts. A block still rising (54px on the view() path above, 40px on the JS fallback)
+   then moves up by the rest of its rise, and the target ended under the fixed header. The block
+   that is the current :target, or holds it, keeps its fade and drops only the rise, so the box
+   stands where it will stay before the scroll is measured; every other block reveals as before.
+   .pi-rv-io marks the fallback's blocks (site.js, hide()); transition-property stops their inline
+   transform transition, which would otherwise start at 40px and land the jump short again. */
+html.anim :is(.pi-rv,.pi-rv-io):is(:target,:has(:target)){transform:none!important;transition-property:opacity!important}
 
 /* shared focus visibility */
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,
@@ -898,6 +907,31 @@ form [aria-invalid="true"]:focus-visible{outline-color:#FF6E5C}
 /* Scroll a flagged field clear of the sticky header when site.js reveals it.
    30px plus the root's 80px scroll-padding (V6) is the 110px it had before. */
 .cf-form input,.cf-form select,.cf-form textarea{scroll-margin-top:30px;scroll-margin-bottom:40px}
+
+/* ---------- .gdate: the date line under a guide's title ----------
+   Only guide pages carry it. tools/guide-dates.py writes the line from the page's data block,
+   and tools/verify-site.py holds it to that block (rule 29). */
+.gdate{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:400 13px/1.45 'IBM Plex Mono',monospace;color:#9C9C96}
+.gdate time{color:#B8B8B2}
+
+/* ---------- .gtoc: the contents list of a long guide ----------
+   Only long guides carry it, right after the hero. Plain links, no script. The width of the
+   list's column is an inline value per page, equal to the page's own title column. */
+.gtoc{position:relative;margin-top:-1px;padding:30px 24px 34px;border-top:1px solid rgba(255,255,255,.07)}
+.gtoc-in{margin:0 auto}
+.gtoc-k{margin:0 0 14px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#FFB006}
+.gtoc-list{list-style:none;margin:0;padding:0;counter-reset:gtoc;columns:2 300px;column-gap:44px;border-top:1px solid rgba(255,255,255,.09)}
+.gtoc-list li{counter-increment:gtoc;break-inside:avoid;border-bottom:1px solid rgba(255,255,255,.09)}
+.gtoc-list a{display:flex;gap:14px;align-items:baseline;min-height:44px;padding:12px 4px;color:#B8B8B2;font:400 15px/1.4 'IBM Plex Sans',sans-serif;text-decoration:none;overflow-wrap:anywhere;transition:color .15s}
+/* The number is decoration: the second content line gives it an empty spoken text where a browser knows
+   that form, so a screen reader says the list position once. Other browsers keep the first line. */
+.gtoc-list a::before{content:counter(gtoc,decimal-leading-zero);content:counter(gtoc,decimal-leading-zero) / "";flex:none;font:500 12px/1 'IBM Plex Mono',monospace;color:#FFB006}
+.gtoc-list a:hover{color:#F4F3EF;text-decoration:underline;text-underline-offset:3px}
+@media (prefers-reduced-motion:reduce){.gtoc-list a{transition:none}}
+/* On a guide with a contents list, a jump stops 72px above its heading (16px elsewhere), so the small
+   label line over the heading shows in full under the fixed header. This rule (0,2,2) outranks
+   :target,main h2[id] (0,1,2) above. */
+.gtoc~section h2[id]{scroll-margin-top:72px}
 
 /* ---------- .no-phone: content a phone must not be offered ----------
    Added 2026-07-29 for the Flow builder. The builder at /challenge-app/#/studio is

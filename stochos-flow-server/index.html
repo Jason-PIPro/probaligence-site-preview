@@ -32,7 +32,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
 <style id="sfs-css">
-/* STOCHOS Flow Server v2, staged draft, compact and visual. Page rules only, prefix sfs-. Site tokens: bg #060607, alt rgb(10,9,8), amber #FFB006, text #F4F3EF. */
+/* STOCHOS Flow Server, compact and visual. Page rules only, prefix sfs-. Site tokens: bg #060607, alt rgb(10,9,8), amber #FFB006, text #F4F3EF. */
 .sfs-sec{padding:clamp(48px,5.5vw,76px) 24px;border-top:1px solid rgba(255,255,255,.07);background:#060607;position:relative}
 .sfs-alt{background:rgb(10,9,8)}
 .sfs-wrap{max-width:1200px;margin:0 auto}
@@ -104,60 +104,6 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .sfs-step-arw svg{display:block}
 @media (min-width:860px){.sfs-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px}.sfs-step{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 22px 24px;align-content:start}.sfs-step .sfs-ico{grid-row:auto}.sfs-step h3{padding-top:0}.sfs-step-arw{display:block;top:50%;right:-33px;margin-top:-7px}}
 
-/* 03: head and range axis left, hub right */
-.sfs-g03{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:start}
-@media (min-width:1060px){.sfs-g03{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);grid-template-areas:"head hub" "range hub"}.sfs-g03-head{grid-area:head}.sfs-g03-hub{grid-area:hub}.sfs-g03-range{grid-area:range}}
-.sfs-hub{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
-.sfs-hub-core{order:0;max-width:150px;padding:14px 18px;font:700 16px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.01em}
-.sfs-hub-lab{order:1;margin:6px 0 0;text-align:center}
-.sfs-hub-in{order:2}
-.sfs-hub-lab-out{order:3}
-.sfs-hub-out{order:4}
-.sfs-hub-ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-.sfs-hub-ul li{border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:7px 11px;font:400 14px/1.3 'IBM Plex Sans',sans-serif;color:#E9E8E3;background:#060607}
-.sfs-hub-out li{border-color:rgba(255,176,6,.35);background:rgba(255,176,6,.04)}
-.sfs-hub-wire{display:none}
-@container (min-width:560px){
-.sfs-hub{grid-template-columns:max-content minmax(18px,1fr) max-content minmax(18px,1fr) max-content;grid-template-areas:"ll . . . rl" "lu w1 core w2 ru";gap:0;align-items:center;justify-items:stretch}
-.sfs-hub-core{grid-area:core;max-width:132px}
-.sfs-hub-lab{grid-area:ll;margin:0 0 10px;text-align:left}
-.sfs-hub-lab-out{grid-area:rl}
-.sfs-hub-in{grid-area:lu}
-.sfs-hub-out{grid-area:ru}
-.sfs-hub-wire{display:block;height:1px;background:rgba(255,176,6,.55)}
-.sfs-hub-w1{grid-area:w1}.sfs-hub-w2{grid-area:w2}
-.sfs-hub-ul{display:grid;gap:8px;position:relative}
-.sfs-hub-ul li{height:36px;display:flex;align-items:center;white-space:nowrap;position:relative;font-size:13.5px}
-.sfs-hub-in{padding-right:20px}
-.sfs-hub-out{padding-left:20px}
-.sfs-hub-ul::before{content:"";position:absolute;top:18px;bottom:18px;width:1px;background:rgba(255,176,6,.55)}
-.sfs-hub-in::before{right:0}
-.sfs-hub-out::before{left:0}
-.sfs-hub-ul li::after{content:"";position:absolute;top:50%;width:20px;height:1px;background:rgba(255,255,255,.22)}
-.sfs-hub-in li::after{left:100%}
-.sfs-hub-out li::after{right:100%}
-}
-.sfs-range-wrap{margin-top:8px}
-.sfs-range{position:relative;padding:0 2px}
-.sfs-range-lab{display:block;font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase}
-.sfs-range-lab-in{color:#FFB006;padding-left:10%}
-.sfs-range-lab-out{color:#9C9C96;text-align:right}
-.sfs-axis{position:relative;height:34px;margin:8px 0}
-.sfs-axis::before{content:"";position:absolute;left:0;right:6px;top:50%;height:1px;background:rgba(255,255,255,.35)}
-.sfs-axis::after{content:"";position:absolute;right:1px;top:50%;width:7px;height:7px;border-top:1px solid rgba(255,255,255,.35);border-right:1px solid rgba(255,255,255,.35);transform:translateY(-50%) rotate(45deg)}
-.sfs-band{position:absolute;left:10%;width:52%;top:50%;height:16px;margin-top:-8px;background:rgba(255,176,6,.16);border:1px solid rgba(255,176,6,.7);border-radius:3px}
-.sfs-pt{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;border-radius:50%}
-.sfs-pt-in{left:36%;background:#FFB006;box-shadow:0 0 0 3px rgba(255,176,6,.2)}
-.sfs-pt-out{left:84%;border:1.5px solid #9C9C96;background:#060607}
-.sfs-range-line{color:rgb(184,184,178);font-size:15px;line-height:1.6;margin-top:16px;max-width:52ch}
-
-/* 04: two cards with icon, line, and a details row */
-.sfs-duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px;margin-top:clamp(28px,3.4vw,40px);align-items:start}
-.sfs-uc{border:1px solid rgba(255,255,255,.09);border-radius:6px;background:#060607;padding:clamp(20px,2.6vw,28px)}
-.sfs-uc-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.sfs-uc h3{font:700 20px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#F4F3EF}
-.sfs-uc>p{color:rgb(198,198,192);font-size:15.5px;line-height:1.6}
-
 /* opens in place: native details, styled after the toolbox accordion-cards (frame, amber top line on open, turning plus, #FFCA4D focus ring) */
 .sfs-acc{border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden;background:#060607}
 .sfs-d{border-top:1px solid rgba(255,255,255,.08)}
@@ -174,87 +120,174 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 .sfs-d-body a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.45)}
 .sfs-d-body a:hover{border-bottom-color:#FFB006}
 .sfs-d-body a:focus-visible{outline:2px solid #FFB006;outline-offset:2px}
-.sfs-more{margin-top:16px;border:1px solid rgba(255,255,255,.1);border-radius:4px}
-.sfs-more>summary{font-size:15px;padding:11px 14px}
-.sfs-more .sfs-d-body{padding:0 14px 12px 40px}
-.sfs-more ul{list-style:none;padding:0;margin:0}
-.sfs-more li{padding:10px 0;border-top:1px solid rgba(255,255,255,.07)}
-.sfs-more li:first-child{border-top:0;padding-top:2px}
 .sfs-d::details-content{overflow:clip;contain:layout;interpolate-size:allow-keywords}
 .sfs-d:not([open])::details-content{block-size:0}
 @media (prefers-reduced-motion:no-preference){.sfs-d::details-content{transition:block-size .3s ease-in-out,content-visibility .3s ease-in-out allow-discrete}}
 
-/* 05 and 06: head, diagram, rows */
-.sfs-g2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 56px;align-items:start}
-.sfs-g2-head .sfs-p{max-width:52ch}
-@media (min-width:980px){
-.sfs-g05{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head diag" "acc diag"}
-.sfs-g06{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head acc" "diag acc"}
-.sfs-g2-head{grid-area:head}.sfs-g2-diag{grid-area:diag}.sfs-g2-acc{grid-area:acc}
-}
-.sfs-g2-line{color:rgb(184,184,178);font-size:15px;line-height:1.6;margin-top:16px;max-width:56ch}
-/* mission diagram */
-.sfs-m-row{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.sfs-m-row li{display:flex;justify-content:center;position:relative}
-.sfs-m-agents li::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:20px;background:rgba(255,176,6,.55)}
-.sfs-m-agents .sfs-node{font:500 11.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;width:100%;padding:10px 6px}
-.sfs-m-bar{margin:20px 0;border:1px solid rgba(255,176,6,.6);background:rgba(255,176,6,.08);border-radius:4px;padding:10px 12px;text-align:center;font:500 14px/1.3 'IBM Plex Sans',sans-serif;color:#F4F3EF}
-.sfs-m-pills li::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:20px;background:rgba(255,255,255,.25)}
+/* note line and verdict pills */
+.sfs-note{margin-top:14px;padding-left:14px;border-left:2px solid rgba(255,176,6,.7);color:rgb(198,198,192);font-size:14.5px;line-height:1.55;max-width:56ch}
 .sfs-pill{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:999px;font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .sfs-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .sfs-pill-met{color:#FFB006;border:1px solid rgba(255,176,6,.6);background:rgba(255,176,6,.1)}
 .sfs-pill-not{color:#E9E8E3;border:1px dashed rgba(255,255,255,.45)}
 .sfs-pill-not::before{background:transparent;border:1px solid currentColor}
 .sfs-pill-unk{color:#9C9C96;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
-/* release diagram */
-.sfs-rel{display:flex;align-items:center;gap:0}
-.sfs-rel-arw{flex:1 1 22px;min-width:20px;max-width:48px;height:12px;color:rgba(255,176,6,.8);position:relative}
-.sfs-rel-arw::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.5px;margin-top:-.75px;background:currentColor}
-.sfs-rel-arw::after{content:"";position:absolute;right:3px;top:50%;width:6px;height:6px;margin-top:-3.75px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);transform-origin:center}
-.sfs-rel-fork{flex:0 0 30px;color:rgba(255,176,6,.8)}
-.sfs-rel-fork svg{display:block}
-.sfs-rel-fork .sfs-rel-v{display:none}
-.sfs-rel-ends{display:grid;gap:12px}
-.sfs-rel .sfs-node{white-space:nowrap;height:36px}
-.sfs-rel-note{display:flex;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px dashed rgba(255,255,255,.14);font:500 11.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#9C9C96}
-.sfs-rel-note svg{flex:0 0 auto;color:#9C9C96}
-@container (max-width:470px){
-.sfs-rel{flex-direction:column;align-items:center}
-.sfs-rel-arw{flex:0 0 auto;width:12px;height:24px;min-width:0}
-.sfs-rel-arw::before{left:50%;right:auto;top:3px;bottom:3px;width:1.5px;height:auto;margin:0 0 0 -.75px}
-.sfs-rel-arw::after{right:auto;left:50%;top:auto;bottom:3px;margin:0 0 0 -3.75px;transform:rotate(135deg)}
-.sfs-rel-fork{flex:0 0 auto;width:100%;max-width:300px}
-.sfs-rel-fork svg{width:100%;height:28px}
-.sfs-rel-h{display:none!important}.sfs-rel-fork .sfs-rel-v{display:block}
-.sfs-rel-ends{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-width:300px}
+
+/* 03: several agents, one design (head, mission diagram in 4 stages, rows) */
+.sfs-mi-card{margin-top:clamp(28px,3.4vw,40px);--mi-wire:rgb(157,109,7)}
+/* every wire of the diagram: 1.5px in --mi-wire, the amber at 60 percent on the card ground, opaque so no join brightens */
+.sfs-mi{min-width:0}
+.sfs-mi-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.sfs-mi-st{display:grid;justify-items:center;text-align:center;gap:10px;min-width:0}
+.sfs-mi-lab{font:500 11px/1.35 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFB006}
+.sfs-mi-box{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}
+.sfs-mi-box .sfs-node-amb{min-width:min(100%,220px)}
+.sfs-mi-tag{position:relative;display:inline-block;padding:5px 9px;border:1px solid rgba(255,176,6,.45);border-radius:3px;background:rgba(255,176,6,.06);font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFB006}
+.sfs-mi-tag::before{content:"";position:absolute;left:50%;bottom:100%;width:1.5px;height:10px;margin-left:-.75px;background:var(--mi-wire)}
+.sfs-mi-cap{color:rgb(184,184,178);font-size:13.5px;line-height:1.5;max-width:44ch}
+.sfs-mi-row{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sfs-mi-row li{display:flex;justify-content:center;align-items:center;position:relative;min-width:0}
+.sfs-mi-agents .sfs-node{width:100%;padding:10px 6px;font:500 11.5px/1.2 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.sfs-mi-pills .sfs-pill{padding:6px 8px;gap:6px}
+.sfs-mi-next{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.sfs-mi-next .sfs-node{white-space:nowrap}
+.sfs-mi-w{display:none;position:absolute;left:-40px;top:0;width:40px;height:140px;color:var(--mi-wire);overflow:visible}
+.sfs-mi-tk{display:grid;grid-template-columns:minmax(0,1fr);width:100%;height:30px;margin-top:6px;color:var(--mi-wire)}
+.sfs-mi-tk3{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:8px}
+.sfs-mi-tk i{position:relative;display:block}
+.sfs-mi-tk i::before{content:"";position:absolute;left:50%;top:2px;bottom:3px;width:1.5px;margin-left:-.75px;background:currentColor}
+.sfs-mi-tk i::after{content:"";position:absolute;left:50%;bottom:3px;width:6px;height:6px;margin-left:-3.75px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.sfs-mi-back{display:flex;justify-content:center;margin-top:16px;font:500 11.5px/1.3 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB006}
+.sfs-mi-back span{display:inline-flex;align-items:center;gap:8px}
+.sfs-mi-back svg{flex:0 0 auto}
+/* a narrow card: the 3 verdict pills keep their text and fit their columns */
+@container (max-width:290px){
+.sfs-mi-row,.sfs-mi-tk3{column-gap:4px}
+.sfs-mi-pills .sfs-pill{padding:5px 6px;gap:4px;font-size:11px;letter-spacing:.02em}
 }
+@container (min-width:860px){
+.sfs-mi-flow{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto 140px auto;column-gap:40px;row-gap:12px}
+.sfs-mi-st{grid-row:1 / span 3;grid-template-rows:subgrid;gap:inherit;justify-items:stretch;text-align:left}
+.sfs-mi-tk{display:none}
+.sfs-mi-w{display:block}
+.sfs-mi-box{height:140px;display:block}
+.sfs-mi-s1 .sfs-mi-box{display:grid;grid-template-rows:repeat(3,40px);row-gap:10px}
+.sfs-mi-s1 .sfs-node-amb{grid-row:2;width:100%;height:40px;min-width:0}
+.sfs-mi-s1 .sfs-mi-tag{grid-row:3;justify-self:center;align-self:start}
+.sfs-mi-row{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,40px);row-gap:10px;column-gap:0}
+.sfs-mi-agents .sfs-node{height:40px}
+.sfs-mi-pills li{justify-content:flex-start}
+.sfs-mi-pills li::after{content:"";flex:1 1 auto;height:1.5px;margin:0 -20.75px 0 8px;background:var(--mi-wire)}
+.sfs-mi-next{display:grid;grid-template-rows:repeat(2,40px);padding-top:25px;row-gap:10px}
+.sfs-mi-next .sfs-node{width:100%;height:40px}
+.sfs-mi-cap{max-width:none}
+/* the return wire ends under stage 1's caption: arrowhead 11px under the text, dashed leg down to the U below */
+.sfs-mi-s1 .sfs-mi-cap{display:flex;flex-direction:column}
+.sfs-mi-s1 .sfs-mi-cap::before{content:"";order:1;flex:0 0 auto;align-self:flex-start;width:6px;height:6px;margin:11px 0 0 calc(50% - 3px);border-left:1.5px solid var(--mi-wire);border-top:1.5px solid var(--mi-wire);transform:rotate(45deg)}
+.sfs-mi-s1 .sfs-mi-cap::after{content:"";order:2;flex:1 0 6px;margin:-8px 0 0 50%;border-left:1.5px dashed var(--mi-wire)}
+.sfs-mi-back{position:relative;margin:0 calc((100% - 120px) / 8);padding:0;height:46px;align-items:flex-end}
+.sfs-mi-back::before{content:"";position:absolute;left:0;right:0;top:0;bottom:11px;border:1.5px dashed var(--mi-wire);border-top:0;border-radius:0 0 4px 4px}
+.sfs-mi-back span{position:relative;height:22px;padding:0 12px;background:rgb(10,9,8)}
+}
+.sfs-mi-notes{list-style:none;margin:22px 0 0;padding:16px 0 0;border-top:1px dashed rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:10px 32px}
+.sfs-mi-notes li{display:flex;align-items:flex-start;gap:10px;font:500 11.5px/1.45 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#9C9C96}
+.sfs-mi-notes svg{flex:0 0 auto;color:#9C9C96}
+.sfs-mi-acc{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:clamp(20px,2.4vw,28px);align-items:start}
+@media (min-width:860px){.sfs-mi-acc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* 07: four tiles, each opens in place */
-.sfs-tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:clamp(28px,3.4vw,40px);align-items:start}
-@media (min-width:620px){.sfs-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1040px){.sfs-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.sfs-tile{border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgb(10,9,8)}
-.sfs-tile>summary{flex-wrap:wrap;padding:18px 18px 18px;gap:12px 12px;border-radius:6px}
-.sfs-tile>summary .sfs-ico{order:0;flex-basis:100%}
-.sfs-tile>summary::before{order:1}
-.sfs-tile>summary .sfs-tile-name{order:2;flex:1 1 0;min-width:0}
-.sfs-tile .sfs-d-body{padding:0 18px 18px 44px;font-size:14.5px}
-.sfs-tile[open]{border-color:rgba(255,176,6,.4)}
-@media (max-width:619px){.sfs-tile>summary .sfs-ico{flex-basis:auto;order:2}.sfs-tile>summary .sfs-tile-name{order:3}}
-
-/* 08: machine tree, line, callout, one row */
-.sfs-g08{display:grid;grid-template-columns:minmax(0,1fr);gap:24px 56px;align-items:start}
-@media (min-width:980px){.sfs-g08{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head diag" "rest diag"}.sfs-g08 .sfs-g2-head{grid-area:head}.sfs-g08 .sfs-g2-diag{grid-area:diag}.sfs-g08-rest{grid-area:rest}}
-.sfs-g08-rest .sfs-g2-line{margin-top:0}
-.sfs-tree-root{font:700 15px/1.25 'Space Grotesk',sans-serif;padding:12px 16px}
-.sfs-tree-kids{list-style:none;margin:0 0 0 22px;padding:16px 0 0 26px;display:grid;gap:12px;position:relative}
-.sfs-tree-kids::before{content:"";position:absolute;left:0;top:0;bottom:var(--sfs-last,19px);width:1px;background:rgba(255,176,6,.55)}
-.sfs-tree-kids li{position:relative;display:grid;justify-items:start;gap:6px}
-.sfs-tree-kids li::before{content:"";position:absolute;left:-26px;top:19px;width:26px;height:1px;background:rgba(255,176,6,.55)}
-.sfs-tree-kids .sfs-node{min-height:38px;justify-content:flex-start;text-align:left}
-.sfs-tree-tag{font:500 11px/1.35 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#FFB006;padding-left:2px}
-.sfs-callout{margin-top:18px;padding:16px 20px;border:1px solid rgba(255,176,6,.4);background:rgba(255,176,6,.07);border-radius:4px;font:500 clamp(16px,1.5vw,18px)/1.45 'Space Grotesk',sans-serif;letter-spacing:-.005em;color:#F4F3EF;max-width:56ch}
-.sfs-g08 .sfs-acc{margin-top:18px}
+/* 04: governance and traceability (two groups of cards, everything visible) */
+.sfs-gv-h2{max-width:none}
+.sfs-gv{display:grid;grid-template-columns:minmax(0,1fr);gap:32px 40px;margin-top:clamp(24px,3vw,34px);align-items:start}
+@media (min-width:1100px){.sfs-gv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sfs-gv-grp{container:gv / inline-size;min-width:0}
+.sfs-gv-lab{font:500 11px/1.3 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#FFB006;margin-bottom:12px}
+.sfs-gv-items{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@container (min-width:520px){.sfs-gv-items{grid-template-columns:repeat(2,minmax(0,1fr))}.sfs-gv-wide{grid-column:1 / -1}}
+.sfs-gv-card{border:1px solid rgba(255,255,255,.09);border-radius:6px;background:#060607;padding:14px 16px 15px;container-type:inline-size;min-width:0}
+.sfs-gv-big{border-color:rgba(255,255,255,.13);padding:16px 18px 17px}
+.sfs-gv-t{font:600 16.5px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.005em;color:#F4F3EF}
+.sfs-gv-hd{display:flex;align-items:center;gap:10px}
+.sfs-gv-hd svg{flex:0 0 auto;color:#FFB006}
+.sfs-gv-txt{color:rgb(184,184,178);font-size:14px;line-height:1.5;margin-top:6px}
+.sfs-gv .sfs-node{padding:6px 10px;font-size:13px;line-height:1.25}
+.sfs-gv-chips{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+@container gv (min-width:540px){.sfs-gv-roles{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}.sfs-gv-roles .sfs-gv-chips{margin-top:0}.sfs-gv-roles .sfs-gv-txt{grid-column:1 / -1}}
+/* the release path: top to bottom by default, left to right on a wide card; one set of markup, no second drawing */
+.sfs-gv-rel{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;align-items:center;color:rgba(255,176,6,.8)}
+.sfs-gv-rel>li{position:relative;display:flex;justify-content:center}
+.sfs-gv-rel>li+li{padding-top:26px}
+.sfs-gv-rel>li+li::before{content:"";position:absolute;left:50%;top:3px;height:20px;width:1.5px;margin-left:-.75px;background:currentColor}
+.sfs-gv-rel>li+li::after{content:"";position:absolute;left:50%;top:16px;width:6px;height:6px;margin-left:-3.75px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.sfs-gv-rel .sfs-gv-ref{max-width:none}
+.sfs-gv-rel>li.sfs-gv-ends{width:100%;max-width:300px;padding-top:34px}
+.sfs-gv-rel>li.sfs-gv-ends::before{height:11px}
+.sfs-gv-rel>li.sfs-gv-ends::after{display:none}
+.sfs-gv-ends ul{list-style:none;margin:0;padding:0;width:100%;position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sfs-gv-ends ul::before{content:"";position:absolute;top:-20px;left:calc((100% - 12px) / 4);right:calc((100% - 12px) / 4);height:1.5px;background:currentColor}
+.sfs-gv-ends li{position:relative;display:flex;justify-content:center}
+.sfs-gv-ends li::before{content:"";position:absolute;left:50%;top:-20px;height:17px;width:1.5px;margin-left:-.75px;background:currentColor}
+.sfs-gv-ends li::after{content:"";position:absolute;left:50%;top:-10px;width:6px;height:6px;margin-left:-3.75px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
+.sfs-gv-ends .sfs-node{width:100%;white-space:nowrap}
+@container (min-width:480px){
+/* --gv-a: the room of one arrow; it grows with the card from 26px to 72px, the nodes keep their width, the path centres */
+.sfs-gv-rel{--gv-a:clamp(26px,calc((100cqi - 400px) / 3),72px);flex-direction:row;align-items:center;justify-content:center}
+.sfs-gv-rel>li+li{padding-top:0;padding-left:var(--gv-a)}
+.sfs-gv-rel>li+li::before{left:3px;top:50%;width:calc(var(--gv-a) - 6px);height:1.5px;margin:-.75px 0 0}
+.sfs-gv-rel>li+li::after{left:calc(var(--gv-a) - 10px);top:50%;margin:-3.75px 0 0;transform:rotate(-45deg)}
+.sfs-gv-rel .sfs-gv-ref{max-width:128px}
+.sfs-gv-rel>li.sfs-gv-ends{width:auto;max-width:none;padding-top:0;padding-left:calc(var(--gv-a) + 8px)}
+.sfs-gv-rel>li.sfs-gv-ends::before{width:calc(var(--gv-a) - 15px);height:1.5px}
+.sfs-gv-ends ul{grid-template-columns:minmax(0,1fr);gap:8px}
+.sfs-gv-ends ul::before{top:16px;bottom:16px;left:-20px;right:auto;width:1.5px;height:auto}
+.sfs-gv-ends li::before{left:-20px;top:50%;width:17px;height:1.5px;margin:-.75px 0 0}
+.sfs-gv-ends li::after{left:-10px;top:50%;margin:-3.75px 0 0;transform:rotate(-45deg)}
+.sfs-gv-ends .sfs-node{height:32px}
+}
+.sfs-gv-lines{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px dashed rgba(255,255,255,.12);display:grid;gap:6px}
+.sfs-gv-lines li{display:flex;align-items:flex-start;gap:9px;color:rgb(184,184,178);font-size:13.5px;line-height:1.45}
+.sfs-gv-lines svg{flex:0 0 auto;margin-top:2px;color:#FFB006}
+/* the record sheet */
+.sfs-gv-rec{border-top:2px solid rgba(255,176,6,.6)}
+.sfs-gv-rec .sfs-gv-hd{justify-content:space-between}
+.sfs-gv-fields{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);column-gap:24px;border-top:1px solid rgba(255,255,255,.1)}
+.sfs-gv-fields li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.07);color:#E9E8E3;font-size:14px;line-height:1.35}
+.sfs-gv-fields svg{flex:0 0 auto;color:#FFB006}
+@container (min-width:440px){.sfs-gv-fields{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column}}
+@container (min-width:520px){.sfs-gv-fields{grid-template-columns:repeat(3,auto);grid-template-rows:repeat(2,auto)}}
+.sfs-gv-foot{margin-top:10px;color:rgb(184,184,178);font-size:13.5px;line-height:1.5}
+/* lineage: three sources join into a run, the run leads to the result */
+.sfs-gv-lin{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:10px;align-items:center}
+@container (min-width:500px){.sfs-gv-lin{grid-template-columns:auto minmax(0,1fr);gap:24px}.sfs-gv-lin .sfs-gv-txt{margin-top:0}}
+.sfs-gv-graph{display:flex;align-items:center;color:rgba(255,176,6,.8)}
+.sfs-gv-src{list-style:none;margin:0 16px 0 0;padding:0;display:grid;gap:6px;position:relative}
+.sfs-gv-src::before{content:"";position:absolute;right:-16px;top:15px;bottom:15px;width:1.5px;background:currentColor}
+.sfs-gv-src li{position:relative;display:flex}
+.sfs-gv-src li::after{content:"";position:absolute;left:100%;top:50%;width:16px;height:1.5px;margin-top:-.75px;background:currentColor}
+.sfs-gv-src .sfs-node{width:100%;justify-content:flex-start;white-space:nowrap;height:30px}
+@container gv (min-width:540px){
+.sfs-gv-lcard{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:24px}
+.sfs-gv-lcard .sfs-gv-lin{display:contents}
+.sfs-gv-lcard .sfs-gv-graph{grid-column:1;grid-row:1 / span 2}
+.sfs-gv-lcard .sfs-gv-t{grid-column:2;grid-row:1}
+.sfs-gv-lcard .sfs-gv-lin .sfs-gv-txt{grid-column:2;grid-row:2;margin-top:6px}
+}
+.sfs-gv-step{position:relative;margin-left:24px;height:30px;white-space:nowrap}
+.sfs-gv-step::before{content:"";position:absolute;right:100%;top:50%;width:21px;margin:-.75px 2px 0 0;height:1.5px;background:rgba(255,176,6,.8)}
+.sfs-gv-step::after{content:"";position:absolute;right:100%;top:50%;width:6px;height:6px;margin:-3.75px 3px 0 0;border-right:1.5px solid rgba(255,176,6,.8);border-top:1.5px solid rgba(255,176,6,.8);transform:rotate(45deg)}
+/* a narrow card (phones from 320px): smaller nodes and shorter wires, so Result stays inside the card */
+@container (max-width:299px){
+.sfs-gv-lcard .sfs-node{padding:6px 7px;font-size:12px}
+.sfs-gv-src{margin-right:10px}
+.sfs-gv-src::before{right:-10px}
+.sfs-gv-src li::after{width:10px}
+.sfs-gv-step{margin-left:16px}
+.sfs-gv-step::before{width:13px}
+}
+/* reproduce: three outcomes */
+.sfs-gv-pills{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sfs-gv-pills .sfs-pill{padding:6px 8px;gap:5px;font-size:11px;letter-spacing:.05em}
+.sfs-gv-tol{color:#FFB006;border:1px solid rgba(255,176,6,.6)}
+.sfs-gv-tol::before{background:rgba(255,176,6,.35);box-shadow:inset 0 0 0 1px #FFB006}
 
 @media (prefers-reduced-motion:reduce){.sfs-link,.sfs-link .arw,.sfs-lc-name a,.sfs-d>summary::before,.sfs-d>summary::after{transition:none}.sfs-link:hover .arw{transform:none}}
 </style>
@@ -272,7 +305,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 [data-video-start]:focus-visible{outline:2px solid #FFB006;outline-offset:-4px}
 </style>
 <noscript><style>[data-video-start]{display:none!important}</style></noscript>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=5256d1b9">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=a7026849">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -302,7 +335,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         </div>
       </div>
       <div class="has-menu">
-        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Industries <span class="caret" aria-hidden="true">&#9662;</span></button>
         <div class="submenu">
           <a href="/probaligence-site-preview/ai-for-engineering/"><b>AI for Engineering</b><span>Accelerate CFD, FEM, and CAE</span></a>
           <a href="/probaligence-site-preview/paint-coating/"><b>AI for Paint and Coatings</b><span>Target formulation, fewer trials</span></a>
@@ -335,7 +368,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
-      <div class="m-label">Solutions</div>
+      <div class="m-label">Industries</div>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
       <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a>
@@ -441,188 +474,181 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </section>
 
-  <section data-reveal="" class="sfs-sec" aria-labelledby="engineering-agent">
-    <div class="sfs-wrap sfs-g03">
-      <div class="sfs-g03-head">
-        <p class="sfs-eb">03 &middot; The Engineering Agent</p>
-        <h2 id="engineering-agent" class="sfs-h2">An Engineering Agent is one published tool</h2>
-        <p class="sfs-p">It is a tool, not the AI assistant.</p>
-      </div>
-      <div class="sfs-g03-hub sfs-dcard">
-        <div class="sfs-hub">
-          <p class="sfs-node sfs-node-amb sfs-hub-core">Engineering Agent</p>
-          <p class="sfs-dlabel sfs-hub-lab">Every agent has</p>
-          <ul class="sfs-hub-ul sfs-hub-in" role="list">
-            <li>An owner</li>
-            <li>A responsibility</li>
-            <li>Validated input ranges</li>
-            <li>Decision rules</li>
-            <li>Knowledge bases</li>
-          </ul>
-          <p class="sfs-dlabel sfs-hub-lab sfs-hub-lab-out">Three ways to reach it</p>
-          <ul class="sfs-hub-ul sfs-hub-out" role="list">
-            <li>A web page for people</li>
-            <li>An interface for scripts</li>
-            <li>A connection for AI agents</li>
-          </ul>
-          <span class="sfs-hub-wire sfs-hub-w1" aria-hidden="true"></span>
-          <span class="sfs-hub-wire sfs-hub-w2" aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="sfs-g03-range sfs-dcard">
-        <div class="sfs-range">
-          <span class="sfs-range-lab sfs-range-lab-in">Inside the valid range</span>
-          <div class="sfs-axis" aria-hidden="true"><span class="sfs-band"></span><span class="sfs-pt sfs-pt-in"></span><span class="sfs-pt sfs-pt-out"></span></div>
-          <span class="sfs-range-lab sfs-range-lab-out">Outside: refused</span>
-        </div>
-        <p class="sfs-range-line">The server tracks the range a model's data covers, shows it to users, and refuses inputs outside it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="use-and-ask">
-    <div class="sfs-wrap">
-      <p class="sfs-eb">04 &middot; In the browser</p>
-      <h2 id="use-and-ask" class="sfs-h2">Evaluate a design, or ask a question</h2>
-      <div class="sfs-duo" data-fx="" data-fx-group="">
-        <article class="sfs-uc">
-          <div class="sfs-uc-top">
-            <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 7h10M18.5 7h2M3.5 17h4M12.5 17h8"/><circle cx="16" cy="7" r="2.5"/><circle cx="10" cy="17" r="2.5"/></svg></span>
-            <h3>Evaluate</h3>
-          </div>
-          <p>Each input shows its valid range, and results come in seconds.</p>
-          <details class="sfs-d sfs-more">
-            <summary>More on Evaluate</summary>
-            <div class="sfs-d-body">
-              <ul role="list">
-                <li>Longer steps, such as a Fluent check, have their own buttons. They ask for confirmation and run in the background on a suitable machine, also after you close the browser.</li>
-                <li>Run status shows what a run waits for (a free worker, a license), its stage and progress, and a live log.</li>
-                <li>Projects keep your inputs, notes, and runs on the agent version they were made with, until you migrate them.</li>
-              </ul>
-            </div>
-          </details>
-        </article>
-        <article class="sfs-uc">
-          <div class="sfs-uc-top">
-            <span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10.5L6 19.5V16h-.5A1.5 1.5 0 0 1 4 14.5v-9A1.5 1.5 0 0 1 5.5 4Z"/><path d="M8.5 9.25h.01M12 9.25h.01M15.5 9.25h.01"/></svg></span>
-            <h3>Ask</h3>
-          </div>
-          <p>Ask in plain language. The agent never invents numbers: code checks every number in an answer against the sources, and an answer with an unsupported number is not shown.</p>
-          <details class="sfs-d sfs-more">
-            <summary>More on Ask</summary>
-            <div class="sfs-d-body">
-              <ul role="list">
-                <li>It says when a question is outside the validated range, and proposes nothing there.</li>
-                <li>It proposes and you start: it can suggest a run with the inputs filled in, and a person starts it.</li>
-                <li>Knowledge has access rules per document. A document a user may not read never reaches the AI for that user's questions.</li>
-              </ul>
-            </div>
-          </details>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section data-reveal="" class="sfs-sec" aria-labelledby="missions">
-    <div class="sfs-wrap sfs-g2 sfs-g05">
-      <div class="sfs-g2-head">
-        <p class="sfs-eb">05 &middot; Several agents</p>
+    <div class="sfs-wrap">
+      <p class="sfs-eb">03 &middot; Several agents</p>
+      <div class="sfs-headrow">
         <h2 id="missions" class="sfs-h2">Several agents, one design</h2>
-        <p class="sfs-p">A mission connects several agents through shared design variables, with requirements on their outputs. Every design revision runs all agents.</p>
-      </div>
-      <div class="sfs-g2-diag">
-        <div class="sfs-dcard">
-          <p class="sfs-dlabel">Example mission</p>
-          <ul class="sfs-m-row sfs-m-agents" role="list">
-            <li><span class="sfs-node">Thermal</span></li>
-            <li><span class="sfs-node">CFD</span></li>
-            <li><span class="sfs-node">Structure</span></li>
-          </ul>
-          <p class="sfs-m-bar">Shared design variables</p>
-          <ul class="sfs-m-row sfs-m-pills" role="list">
-            <li><span class="sfs-pill sfs-pill-met">Met</span></li>
-            <li><span class="sfs-pill sfs-pill-not">Not met</span></li>
-            <li><span class="sfs-pill sfs-pill-unk">Unknown</span></li>
-          </ul>
+        <div>
+          <p class="sfs-p">A mission connects several agents through shared design variables, with requirements on their outputs.</p>
+          <p class="sfs-note">An Engineering Agent is one published tool. It is a tool, not the AI assistant.</p>
         </div>
-        <p class="sfs-g2-line">Each requirement is met, not met, or unknown, computed from the numbers, never by a language model. A failed run proves nothing, so its requirement stays unknown.</p>
       </div>
-      <div class="sfs-g2-acc sfs-acc">
-        <details class="sfs-d"><summary>Uncertainty counts</summary><div class="sfs-d-body"><p>An output with an <a href="/probaligence-site-preview/uncertainty-quantification/">uncertainty band</a> also gets a pessimistic margin. A thin margin, or a band reaching past a limit, sends the revision to an approver who is not its author.</p></div></details>
-        <details class="sfs-d"><summary>Solver confirmation</summary><div class="sfs-d-body"><p>Checks a model's result with the real solver and reports Confirmed, Contradicts, or Unknown.</p></div></details>
-        <details class="sfs-d"><summary>Plans within a budget</summary><div class="sfs-d-body"><p>A plan carries out a confirmed sequence of steps, also overnight, within a budget of runs, compute hours, license hours, and money. It waits for people at approvals and checkpoints, and never repeats a solver step automatically.</p></div></details>
-        <details class="sfs-d"><summary>Evidence</summary><div class="sfs-d-body"><p>A design-review document, plus CSV or JSON evidence listing every requirement of every revision.</p></div></details>
-        <details class="sfs-d"><summary>For the specialist</summary><div class="sfs-d-body"><p>Design studies use Latin hypercube sampling (4 to 64 points) inside the range all agents accept. Joint optimization runs NSGA-II across all agents' models, with a fixed budget of 8 to 256 design points and a recorded seed.</p></div></details>
+      <div class="sfs-dcard sfs-mi-card">
+        <p class="sfs-dlabel">Example mission</p>
+        <div class="sfs-mi">
+          <ol class="sfs-mi-flow" role="list" data-fx="" data-fx-group="">
+            <li class="sfs-mi-st sfs-mi-s1">
+              <p class="sfs-mi-lab">01 &middot; One revision</p>
+              <div class="sfs-mi-box">
+                <span class="sfs-node sfs-node-amb">Design revision</span>
+                <span class="sfs-mi-tag">Shared design variables</span>
+              </div>
+              <p class="sfs-mi-cap">The agents share its design variables.</p>
+            </li>
+            <li class="sfs-mi-st">
+              <span class="sfs-mi-tk" aria-hidden="true"><i></i></span>
+              <p class="sfs-mi-lab">02 &middot; All agents run</p>
+              <div class="sfs-mi-box">
+                <svg class="sfs-mi-w" viewBox="0 0 40 140" width="40" height="140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M0 70H20M20 20V120M20 20H38M20 70H38M20 120H38M34.5 16.5 38 20l-3.5 3.5M34.5 66.5 38 70l-3.5 3.5M34.5 116.5 38 120l-3.5 3.5"/></svg>
+                <ul class="sfs-mi-row sfs-mi-agents" role="list">
+                  <li><span class="sfs-node">Thermal</span></li>
+                  <li><span class="sfs-node">CFD</span></li>
+                  <li><span class="sfs-node">Structure</span></li>
+                </ul>
+              </div>
+              <p class="sfs-mi-cap">Every design revision runs all agents.</p>
+            </li>
+            <li class="sfs-mi-st">
+              <span class="sfs-mi-tk sfs-mi-tk3" aria-hidden="true"><i></i><i></i><i></i></span>
+              <p class="sfs-mi-lab">03 &middot; A verdict per requirement</p>
+              <div class="sfs-mi-box">
+                <svg class="sfs-mi-w" viewBox="0 0 40 140" width="40" height="140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M0 20H38M0 70H38M0 120H38M34.5 16.5 38 20l-3.5 3.5M34.5 66.5 38 70l-3.5 3.5M34.5 116.5 38 120l-3.5 3.5"/></svg>
+                <ul class="sfs-mi-row sfs-mi-pills" role="list">
+                  <li><span class="sfs-pill sfs-pill-met">Met</span></li>
+                  <li><span class="sfs-pill sfs-pill-not">Not met</span></li>
+                  <li><span class="sfs-pill sfs-pill-unk">Unknown</span></li>
+                </ul>
+              </div>
+              <p class="sfs-mi-cap">Computed from the numbers, never by a language model.</p>
+            </li>
+            <li class="sfs-mi-st">
+              <span class="sfs-mi-tk" aria-hidden="true"><i></i></span>
+              <p class="sfs-mi-lab">04 &middot; The next design</p>
+              <div class="sfs-mi-box">
+                <svg class="sfs-mi-w" viewBox="0 0 40 140" width="40" height="140" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20V120M20 45H38M20 95H38M34.5 41.5 38 45l-3.5 3.5M34.5 91.5 38 95l-3.5 3.5"/></svg>
+                <ul class="sfs-mi-row sfs-mi-next" role="list">
+                  <li><span class="sfs-node">Design study</span></li>
+                  <li><span class="sfs-node">Joint optimization</span></li>
+                </ul>
+              </div>
+              <p class="sfs-mi-cap">A design study samples inside the range all agents accept. Joint optimization searches across all agents' models.</p>
+            </li>
+          </ol>
+          <p class="sfs-mi-back"><span><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 14 4 9l5-5M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Next revision</span></p>
+        </div>
+        <ul class="sfs-mi-notes" role="list">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.7.3-1 .8-1 1.5v.4M12 16.6v.2"/></svg>A failed run proves nothing, so its requirement stays unknown.</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10" cy="8" r="3.2"/><path d="M4 19c.6-3.2 3-5 6-5s5.4 1.8 6 5M15.5 11.5l2 2 3.5-3.5"/></svg>A thin margin sends the revision to an approver who is not its author.</li>
+        </ul>
+      </div>
+      <div class="sfs-mi-acc">
+        <div class="sfs-acc">
+          <details class="sfs-d"><summary>Uncertainty counts</summary><div class="sfs-d-body"><p>An output with an <a href="/probaligence-site-preview/uncertainty-quantification/">uncertainty band</a> also gets a pessimistic margin. A thin margin, or a band reaching past a limit, sends the revision to an approver who is not its author.</p></div></details>
+          <details class="sfs-d"><summary>Solver confirmation</summary><div class="sfs-d-body"><p>Checks a model's result with the real solver and reports Confirmed, Contradicts, or Unknown.</p></div></details>
+          <details class="sfs-d"><summary>Plans within a budget</summary><div class="sfs-d-body"><p>A plan carries out a confirmed sequence of steps, also overnight, within a budget of runs, compute hours, license hours, and money. It waits for people at approvals and checkpoints, and never repeats a solver step automatically.</p></div></details>
+        </div>
+        <div class="sfs-acc">
+          <details class="sfs-d"><summary>Evidence</summary><div class="sfs-d-body"><p>A design-review document, plus CSV or JSON evidence listing every requirement of every revision.</p></div></details>
+          <details class="sfs-d"><summary>For the specialist</summary><div class="sfs-d-body"><p>Design studies use Latin hypercube sampling (4 to 64 points) inside the range all agents accept. Joint optimization runs NSGA-II across all agents' models, with a fixed budget of 8 to 256 design points and a recorded seed.</p></div></details>
+          <details class="sfs-d"><summary>Campaigns</summary><div class="sfs-d-body"><p>A server campaign combines several missions toward one product goal, with system requirements across missions, such as total mass, and budget tracking.</p></div></details>
+        </div>
       </div>
     </div>
   </section>
 
   <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="governance">
-    <div class="sfs-wrap sfs-g2 sfs-g06">
-      <div class="sfs-g2-head">
-        <p class="sfs-eb">06 &middot; Governance and traceability</p>
-        <h2 id="governance" class="sfs-h2">Who may do what, and how each result was made</h2>
-        <p class="sfs-p">The server records who started a run, every input and who set it, the outputs, the versions, the approvals, and fingerprints of the data.</p>
-      </div>
-      <div class="sfs-g2-diag sfs-dcard">
-        <p class="sfs-dlabel">A release</p>
-        <div class="sfs-rel">
-          <span class="sfs-node">New version</span>
-          <span class="sfs-rel-arw" aria-hidden="true"></span>
-          <span class="sfs-node">Approval</span>
-          <span class="sfs-rel-fork" aria-hidden="true"><svg class="sfs-rel-h" width="30" height="84" viewBox="0 0 30 84" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M0 42h7M7 42c6 0 5-24 12-24h9M7 42c6 0 5 24 12 24h9M24.5 14.5 28 18l-3.5 3.5M24.5 62.5 28 66l-3.5 3.5"/></svg><svg class="sfs-rel-v" viewBox="0 0 300 28" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" focusable="false"><path vector-effect="non-scaling-stroke" d="M150 0v8M150 8C150 16 72 10 72 20v8M150 8c0 8 78 2 78 12v8"/></svg></span>
-          <div class="sfs-rel-ends">
-            <span class="sfs-node sfs-node-amb">Pilot group</span>
-            <span class="sfs-node sfs-node-amb">Everyone</span>
+    <div class="sfs-wrap">
+      <p class="sfs-eb">04 &middot; Governance and traceability</p>
+      <h2 id="governance" class="sfs-h2 sfs-gv-h2">Who may do what, and how each result was made</h2>
+      <div class="sfs-gv">
+        <div class="sfs-gv-grp">
+          <h3 class="sfs-gv-lab">Governance</h3>
+          <div class="sfs-gv-items" data-fx="" data-fx-group="">
+            <div class="sfs-gv-card sfs-gv-wide sfs-gv-roles">
+              <h4 class="sfs-gv-t">Roles</h4>
+              <ul class="sfs-gv-chips" role="list">
+                <li><span class="sfs-node">Viewer</span></li>
+                <li><span class="sfs-node">Runner</span></li>
+                <li><span class="sfs-node">Publisher</span></li>
+                <li><span class="sfs-node">Approver</span></li>
+                <li><span class="sfs-node">Administrator</span></li>
+              </ul>
+              <p class="sfs-gv-txt">Set per agent or per category.</p>
+            </div>
+            <div class="sfs-gv-card sfs-gv-wide sfs-gv-big">
+              <h4 class="sfs-gv-t">A release</h4>
+              <ol class="sfs-gv-rel" role="list">
+                <li><span class="sfs-node">New version</span></li>
+                <li><span class="sfs-node sfs-gv-ref">Reference designs run again</span></li>
+                <li><span class="sfs-node">Approval</span></li>
+                <li class="sfs-gv-ends">
+                  <ul role="list">
+                    <li><span class="sfs-node sfs-node-amb">Pilot group</span></li>
+                    <li><span class="sfs-node sfs-node-amb">Everyone</span></li>
+                  </ul>
+                </li>
+              </ol>
+              <ul class="sfs-gv-lines" role="list">
+                <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.6"/></svg>The approver sees the result of the reference designs.</li>
+                <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg>Earlier versions stay for rollback.</li>
+                <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.8v6.4l5-3.2z"/></svg>Running work stays on the version it started with.</li>
+              </ul>
+            </div>
+            <div class="sfs-gv-card">
+              <div class="sfs-gv-hd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="7.5" width="14" height="11" rx="2"/><path d="M12 7.5V4.5M9.5 12.5v.5M14.5 12.5v.5M9.5 15.5h5"/></svg><h4 class="sfs-gv-t">AI agents</h4></div>
+              <p class="sfs-gv-txt">AI agents use Engineering Agents with exactly the rights of the person they act for.</p>
+            </div>
+            <div class="sfs-gv-card">
+              <div class="sfs-gv-hd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 17a8 8 0 1 1 16 0M12 17l3.5-4.5"/></svg><h4 class="sfs-gv-t">Budgets</h4></div>
+              <p class="sfs-gv-txt">Set per agent and task, with a usage dashboard.</p>
+            </div>
           </div>
         </div>
-        <p class="sfs-rel-note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4v4h4"/></svg>Earlier versions stay for rollback.</p>
-      </div>
-      <div class="sfs-g2-acc sfs-acc">
-        <details class="sfs-d"><summary>The signed record</summary><div class="sfs-d-body"><p>The record is signed, exports as a PDF, and is kept for ten years by default, even after the run is deleted.</p></div></details>
-        <details class="sfs-d"><summary>Roles</summary><div class="sfs-d-body"><p>Set per agent or per category: Viewer, Runner, Publisher, Approver, Administrator.</p></div></details>
-        <details class="sfs-d"><summary>Releases</summary><div class="sfs-d-body"><p>A new version waits for approval, then goes to a pilot group or to everyone. Earlier versions stay for rollback, and running work stays on the version it started with.</p></div></details>
-        <details class="sfs-d"><summary>Reference designs</summary><div class="sfs-d-body"><p>Run again on every new version, with the result shown to the approver.</p></div></details>
-        <details class="sfs-d"><summary>Lineage</summary><div class="sfs-d-body"><p>Which runs used a model, a data file, or a solver release, and what produced a result.</p></div></details>
-        <details class="sfs-d"><summary>Reproduce</summary><div class="sfs-d-body"><p>Runs a result again and reports identical, within tolerance, or different.</p></div></details>
-        <details class="sfs-d"><summary>Hand-over</summary><div class="sfs-d-body"><p>Results and releases go to SPDM or PLM systems.</p></div></details>
-        <details class="sfs-d"><summary>AI agents and budgets</summary><div class="sfs-d-body"><p>AI agents use Engineering Agents with exactly the rights of the person they act for. Budgets are set per agent and task, with a usage dashboard.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section data-reveal="" class="sfs-sec" aria-labelledby="suppliers-and-customers">
-    <div class="sfs-wrap">
-      <p class="sfs-eb">07 &middot; Outside the company</p>
-      <h2 id="suppliers-and-customers" class="sfs-h2">Controlled sharing with suppliers and customers</h2>
-      <div class="sfs-tiles" data-fx="" data-fx-group="">
-        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2"/></svg></span><span class="sfs-tile-name">Encrypted models</span></summary><div class="sfs-d-body"><p>A package for an outside party can carry its trained models encrypted, which deters copying.</p></div></details>
-        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2" stroke-dasharray="2.5 2.5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1"/></svg></span><span class="sfs-tile-name">Reduced package</span></summary><div class="sfs-d-body"><p>The same inputs and outputs in a narrower range, computed by a simple stand-in model. It holds no real model, no training data, no workflow, and no knowledge base.</p></div></details>
-        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="16" r="4"/><path d="M10.9 13.1 20 4M16.5 7.5l2.5 2.5M14 10l2 2"/></svg></span><span class="sfs-tile-name">Partner access</span></summary><div class="sfs-d-body"><p>Outside users run an agent on your server under controlled output rules (for example verdicts, bands, or rounded values) and a query budget. A copy test estimates how much an opening would give away.</p></div></details>
-        <details class="sfs-d sfs-tile"><summary><span class="sfs-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="sfs-tile-name">View-only downloads</span></summary><div class="sfs-d-body"><p>Users see results without being able to take them away.</p></div></details>
-      </div>
-    </div>
-  </section>
-
-  <section data-reveal="" class="sfs-sec sfs-alt" aria-labelledby="where-the-work-runs">
-    <div class="sfs-wrap sfs-g08">
-      <div class="sfs-g2-head">
-        <p class="sfs-eb">08 &middot; Where the work runs</p>
-        <h2 id="where-the-work-runs" class="sfs-h2">The work runs on your own machines</h2>
-      </div>
-      <div class="sfs-g2-diag sfs-dcard">
-        <p class="sfs-node sfs-node-amb sfs-tree-root">Your STOCHOS Flow Server</p>
-        <ul class="sfs-tree-kids" role="list">
-          <li><span class="sfs-node">Windows or Linux workers</span><span class="sfs-tree-tag">With Ansys or GPUs where needed</span></li>
-          <li><span class="sfs-node">Slurm cluster</span></li>
-          <li><span class="sfs-node">Ansys HPS</span></li>
-        </ul>
-      </div>
-      <div class="sfs-g08-rest">
-        <p class="sfs-g2-line">Each job goes only to a machine that has what it needs.</p>
-        <p class="sfs-callout">Each company runs its own server, and it sends no usage data to PI Probaligence.</p>
-        <div class="sfs-acc">
-          <details class="sfs-d"><summary>Licenses and solver runs</summary><div class="sfs-d-body"><p>When all licenses are in use, evaluations wait and retry automatically. A solver action is never repeated on its own, because it may still be running somewhere.</p></div></details>
+        <div class="sfs-gv-grp">
+          <h3 class="sfs-gv-lab">Traceability</h3>
+          <div class="sfs-gv-items" data-fx="" data-fx-group="">
+            <div class="sfs-gv-card sfs-gv-wide sfs-gv-big sfs-gv-rec">
+              <div class="sfs-gv-hd"><h4 class="sfs-gv-t">Signed decision record</h4><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9.5" r="6"/><path d="m9.5 9.5 1.8 1.8 3.2-3.4M9 14.7 7.5 21l4.5-2.2 4.5 2.2-1.5-6.3"/></svg></div>
+              <ul class="sfs-gv-fields" role="list">
+                <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4 4 10-10"/></svg>Who started the run</li>
+                <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4 4 10-10"/></svg>Every input, and who set it</li>
+                <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4 4 10-10"/></svg>The outputs</li>
+                <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4 4 10-10"/></svg>Versions</li>
+                <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4 4 10-10"/></svg>Approvals</li>
+                <li><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12.5 4 4 10-10"/></svg>Data fingerprints</li>
+              </ul>
+              <p class="sfs-gv-foot">Signed, also as a PDF. Kept for ten years by default, even after the run is deleted.</p>
+            </div>
+            <div class="sfs-gv-card sfs-gv-wide sfs-gv-lcard">
+              <h4 class="sfs-gv-t">Lineage</h4>
+              <div class="sfs-gv-lin">
+                <div class="sfs-gv-graph">
+                  <ul class="sfs-gv-src" role="list">
+                    <li><span class="sfs-node">Model</span></li>
+                    <li><span class="sfs-node">Data file</span></li>
+                    <li><span class="sfs-node">Solver release</span></li>
+                  </ul>
+                  <span class="sfs-node sfs-gv-step">Run</span>
+                  <span class="sfs-node sfs-node-amb sfs-gv-step">Result</span>
+                </div>
+                <p class="sfs-gv-txt">Which runs used a model, a data file, or a solver release, and what produced a result.</p>
+              </div>
+            </div>
+            <div class="sfs-gv-card">
+              <h4 class="sfs-gv-t">Reproduce</h4>
+              <p class="sfs-gv-txt">Runs a result again and reports:</p>
+              <ul class="sfs-gv-pills" role="list">
+                <li><span class="sfs-pill sfs-pill-met">Identical</span></li>
+                <li><span class="sfs-pill sfs-gv-tol">Within tolerance</span></li>
+                <li><span class="sfs-pill sfs-pill-not">Different</span></li>
+              </ul>
+            </div>
+            <div class="sfs-gv-card">
+              <div class="sfs-gv-hd"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 12h11M11 8l4 4-4 4M15 4.5h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-4"/></svg><h4 class="sfs-gv-t">Hand-over</h4></div>
+              <p class="sfs-gv-txt">Results and releases go to SPDM or PLM systems.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -670,7 +696,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
       </div>
       <div>
-        <div class="f-h">Solutions</div>
+        <div class="f-h">Industries</div>
         <ul><li><a href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a></li><li><a href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a></li><li><a href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a></li></ul>
       </div>
       <div>
@@ -712,7 +738,7 @@ function calm(){if(!mq.matches||window.__PIFX_FORCE)return;io.disconnect();docum
 if(mq){if(mq.addEventListener)mq.addEventListener('change',calm);else if(mq.addListener)mq.addListener(calm);}
 }catch(e){}})();</script>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=1e6bdba9" defer></script>
+<script src="/probaligence-site-preview/site.js?v=d0406806" defer></script>
 <script>(function(){var bs=document.querySelectorAll('[data-video-start]');for(var i=0;i<bs.length;i++)(function(b){var v=document.getElementById(b.getAttribute('aria-controls'));if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){var s=v.querySelector('source[data-src]');if(s&&!s.getAttribute('src')){s.setAttribute('src',s.getAttribute('data-src'));v.load();}v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})(bs[i]);})();</script>
 <a href="../feedback/?page=General%20/%20whole%20site" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>

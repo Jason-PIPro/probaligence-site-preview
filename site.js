@@ -926,6 +926,7 @@
     // JS fallback: hide blocks below the fold, reveal on intersect. Used where view() is
     // unsupported, and for blocks the view() path cannot serve (see clipped() below).
     function hide(el) {
+      el.classList.add("pi-rv-io");   // lets site.css find the block a jump lands on (Q42)
       el.style.opacity = "0"; el.style.transform = "translateY(40px)";
       el.style.transition = "opacity .7s " + EASE + ", transform .8s " + EASE;
       el.style.willChange = "transform, opacity";
@@ -1038,7 +1039,7 @@
        method page on that term, which is keyword-stuffing logic, not relevance.
        Still below a title match (30), so a news article named for the query
        keeps winning its own name. */
-    var RANK = { Home: 18, Product: 22, Solutions: 20, Science: 20, Company: 10, Guides: 8, News: 5, Site: 0 };
+    var RANK = { Home: 18, Product: 22, Industries: 20, Science: 20, Company: 10, Guides: 8, News: 5, Site: 0 };
     var FEATURED = ["stochos/", "stochos-flow/", "ai-for-engineering/", "news/", "contact/"];
     // shown when a query finds nothing; each one returns pages, checked on build
     var SUGGEST = ["uncertainty", "paint formulation", "on-premise", "surrogate model"];

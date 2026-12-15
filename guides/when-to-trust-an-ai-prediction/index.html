@@ -9,7 +9,7 @@
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 
 <title>When Can You Trust an AI Prediction? | PI Probaligence</title><meta name="description" content="A prediction without a confidence range cannot be signed off. Uncertainty-aware models report how far to trust each result, and when to return to the solver."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/guides/when-to-trust-an-ai-prediction/"><meta property="og:type" content="article"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="When Can You Trust an AI Prediction? | PI Probaligence"><meta property="og:description" content="A prediction without a confidence range is not a decision you can sign off. See how uncertainty-aware models report how far to trust each result, and when to go back to the solver."><meta property="og:url" content="https://probaligence.com/guides/when-to-trust-an-ai-prediction/"><meta property="og:image" content="https://probaligence.com/assets/guides/when-to-trust-an-ai-prediction-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"When can you trust an AI prediction?","description":"A prediction without a confidence range is not a decision you can sign off. See how uncertainty-aware models report how far to trust each result, and when to go back to the solver.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-07-21","dateModified":"2026-12-09","mainEntityOfPage":"https://probaligence.com/guides/when-to-trust-an-ai-prediction/","inLanguage":"en","image":["https://probaligence.com/assets/guides/when-to-trust-an-ai-prediction.webp"]}</script><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"When can you trust an AI prediction?","description":"A prediction without a confidence range is not a decision you can sign off. See how uncertainty-aware models report how far to trust each result, and when to go back to the solver.","author":{"@type":"Organization","name":"PI Probaligence GmbH"},"publisher":{"@type":"Organization","name":"PI Probaligence GmbH","logo":{"@type":"ImageObject","url":"https://probaligence.com/assets/logo.png"}},"datePublished":"2026-07-21","dateModified":"2026-12-15","mainEntityOfPage":"https://probaligence.com/guides/when-to-trust-an-ai-prediction/","inLanguage":"en","image":["https://probaligence.com/assets/guides/when-to-trust-an-ai-prediction.webp"]}</script><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"News and Guides","item":"https://probaligence.com/news/"},{"@type":"ListItem","position":3,"name":"When can you trust an AI prediction?","item":"https://probaligence.com/guides/when-to-trust-an-ai-prediction/"}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -29,7 +29,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=5256d1b9">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=a7026849">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -81,7 +81,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         </div>
       </div>
       <div class="has-menu">
-        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Solutions <span class="caret" aria-hidden="true">&#9662;</span></button>
+        <button type="button" class="nav-link nav-trigger" aria-expanded="false">Industries <span class="caret" aria-hidden="true">&#9662;</span></button>
         <div class="submenu">
           <a href="/probaligence-site-preview/ai-for-engineering/"><b>AI for Engineering</b><span>Accelerate CFD, FEM, and CAE</span></a>
           <a href="/probaligence-site-preview/paint-coating/"><b>AI for Paint and Coatings</b><span>Target formulation, fewer trials</span></a>
@@ -114,7 +114,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <a class="m-item" href="/probaligence-site-preview/stochos/">STOCHOS</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a>
       <a class="m-item" href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a>
-      <div class="m-label">Solutions</div>
+      <div class="m-label">Industries</div>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a>
       <a class="m-sub" href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a>
       <a class="m-sub" href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a>
@@ -146,6 +146,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <nav aria-label="Breadcrumb" style="font: 400 13px / 1 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124); margin-bottom: 40px;"><a href="/probaligence-site-preview/" class="scp0" style="color: rgb(130, 130, 124); text-decoration: none;">Home</a> <span style="color: rgb(58, 58, 56);">/</span> <a href="/probaligence-site-preview/news/" class="scp0" style="color: rgb(130, 130, 124); text-decoration: none;">News and Guides</a> <span style="color: rgb(58, 58, 56);">/</span> <span style="color: rgb(156, 156, 150);">When can you trust an AI prediction?</span></nav>
       <div data-hero="" style="font: 500 12px / 1 &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 22px; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">Guide</div>
       <h1 style="font: 700 clamp(34px, 5vw, 58px) / 1.06 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.025em; max-width: 18ch;">When can you <span style="color: rgb(255, 176, 6);">trust an AI prediction?</span></h1>
+      <p class="gdate"><span>Published <time datetime="2026-07-21">21 July 2026</time></span><span>Updated <time datetime="2026-12-15">15 December 2026</time></span></p>
       <p data-hero="" style="margin: 24px 0px 0px; color: rgb(184, 184, 178); font-size: clamp(16px, 1.5vw, 18px); line-height: 1.65; max-width: 60ch; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.07s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">A single predicted number tells you nothing about whether to act on it. An uncertainty-aware model returns a range alongside every prediction, so you can see where it is confident and <a href="/probaligence-site-preview/guides/know-when-your-model-is-guessing/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline;">where it is guessing</a>. That turns a black box into a decision: trust the confident region, and send the rest to the full solver.</p>
       <p data-hero="" style="margin: 18px 0px 0px; color: rgb(156, 156, 150); font-size: 15px; line-height: 1.7; max-width: 58ch; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">What the range reports, how to read it on a real case, and where its meaning stops.</p>
       <div data-hero="" style="display: flex; gap: 14px; flex-wrap: wrap; margin-top: 32px; opacity: 1; transform: none; transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.14s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);">
@@ -161,6 +162,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <figcaption style="font: 400 12.5px / 1.5 &quot;IBM Plex Mono&quot;, monospace; color: rgb(130, 130, 124); margin-top: 14px; text-align: center;">Tight where the data is. Wide where it is not. That widening is the whole answer to the question.</figcaption>
     </figure>
   </section>
+
+  <nav class="gtoc" aria-labelledby="gtoc-k">
+    <div class="gtoc-in" style="max-width: 900px;">
+      <p class="gtoc-k" id="gtoc-k">On this page</p>
+      <ol class="gtoc-list" role="list">
+        <li><a href="#the-problem-with-a-point-prediction">The problem with a point prediction</a></li>
+        <li><a href="#what-quantified-uncertainty-actually-reports">What does quantified uncertainty actually report?</a></li>
+        <li><a href="#reading-the-range-in-practice">Reading the range in practice</a></li>
+        <li><a href="#where-the-boundary-sits">Where the boundary sits</a></li>
+        <li><a href="#common-questions">Common questions</a></li>
+      </ol>
+    </div>
+  </nav>
 
   <section data-reveal="" style="padding: clamp(70px, 8vw, 120px) 24px; background: rgb(10, 9, 8); border-top: 1px solid rgba(255, 255, 255, 0.07); opacity: 1; transform: none; filter: none; transition: opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);">
     <div style="max-width: 1100px; margin: 0px auto;">
@@ -185,7 +199,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(28px, 4vw, 52px); align-items: center;">
         <div>
           <div style="font: 500 12px / 1 &quot;IBM Plex Mono&quot;, monospace; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255, 176, 6); margin-bottom: 20px;">What you get instead</div>
-          <h2 id="what-quantified-uncertainty-actually-reports" style="font: 700 clamp(26px, 3.6vw, 40px) / 1.12 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em; max-width: 20ch;">What quantified uncertainty actually reports</h2>
+          <h2 id="what-quantified-uncertainty-actually-reports" style="font: 700 clamp(26px, 3.6vw, 40px) / 1.12 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em; max-width: 20ch;">What does quantified uncertainty actually report?</h2>
           <p style="margin-top: 20px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.7; max-width: 54ch;">Alongside the predicted value you get a confidence range that widens where the model has seen little relevant data, which is the signal you use to decide.</p>
           <p style="margin-top: 18px; color: rgb(184, 184, 178); font-size: 17px; line-height: 1.7; max-width: 54ch;">Where your data is dense the range stays tight, and the model is telling you it has handled this kind of case before. Where the range opens out it is telling you the opposite, without anyone having to guess which region a candidate fell into.</p>
           <p style="margin-top: 18px; color: rgb(156, 156, 150); font-size: 15px; line-height: 1.7; max-width: 54ch;">That makes the output a two-part answer: the estimate, and how much weight it will carry in a review. <a href="/probaligence-site-preview/uncertainty-quantification/" class="scp0" style="color: rgb(255, 176, 6); text-decoration: underline;">Uncertainty Quantification</a> covers the two kinds of uncertainty behind that range.</p>
@@ -327,7 +341,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         <ul><li><a href="/probaligence-site-preview/stochos/">STOCHOS</a></li><li><a href="/probaligence-site-preview/stochos-flow/">STOCHOS Flow</a></li><li><a href="/probaligence-site-preview/stochos-flow-server/">STOCHOS Flow Server</a></li></ul>
       </div>
       <div>
-        <div class="f-h">Solutions</div>
+        <div class="f-h">Industries</div>
         <ul><li><a href="/probaligence-site-preview/ai-for-engineering/">AI for Engineering</a></li><li><a href="/probaligence-site-preview/paint-coating/">AI for Paint and Coatings</a></li><li><a href="/probaligence-site-preview/ai-for-chemical-process-optimization/">AI for Chemical R&amp;D</a></li></ul>
       </div>
       <div>
@@ -349,7 +363,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   </div>
 </footer>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=1e6bdba9" defer></script>
+<script src="/probaligence-site-preview/site.js?v=d0406806" defer></script>
 <a href="../../feedback/?page=Guide%3A%20When%20can%20you%20trust%20an%20AI%20prediction%3F" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>
