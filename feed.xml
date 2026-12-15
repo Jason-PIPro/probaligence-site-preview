@@ -7,7 +7,14 @@
 <description>Company news and evergreen guides on surrogate modeling, coating development, and chemical process scale-up, written to explain the methods plainly.</description>
 <language>en</language>
 <atom:link href="https://probaligence.com/feed.xml" rel="self" type="application/rss+xml"/>
-<lastBuildDate>Wed, 02 Dec 2026 12:00:00 +0000</lastBuildDate>
+<lastBuildDate>Thu, 10 Dec 2026 12:00:00 +0000</lastBuildDate>
+<item>
+<title>We put our local AI to the test on a public CFD benchmark</title>
+<link>https://probaligence.com/news/fluidsbench-leaderboard-results/</link>
+<guid isPermaLink="true">https://probaligence.com/news/fluidsbench-leaderboard-results/</guid>
+<pubDate>Thu, 10 Dec 2026 12:00:00 +0000</pubDate>
+<description>FluidsBench release fluidsbench-dec2026-v1: the better of our two models is first or within 3.2 points of first on 9 of our 15 splits, one RTX 4090 per result.</description>
+</item>
 <item>
 <title>Three layers, one stack: how our technology fits together</title>
 <link>https://probaligence.com/news/three-layers-one-stack/</link>
