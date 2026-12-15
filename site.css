@@ -320,6 +320,19 @@ main:focus{outline:none}
   .nav-portal{margin-left:4px}
 }
 
+/* 2026-12-15 (Jason, on the gap between the logo and Products): the menu items stand in the
+   middle of the row's free space. The nav fills the row and 2 auto margins share that space:
+   one before the first item, one before the search button, which stays with the 2 buttons at
+   the right edge (without the script there is no search button, and Request a Demo takes the
+   margin). The row gap equals the nav's own gap, so both sides come out the same. */
+@media (min-width:961px){
+  .nav-inner{gap:4px}
+  .nav{flex:1}
+  .nav > :first-child,
+  .nav > .nav-link + :not(.nav-link):not(.has-menu){margin-left:auto}
+}
+@media (min-width:961px) and (max-width:1160px){.nav-inner{gap:1px}}
+
 @media (max-width:960px){
   .nav{display:none}
   .nav-toggle{display:flex}
