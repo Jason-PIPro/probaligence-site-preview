@@ -41,7 +41,7 @@ h1,h2,h3,h4,p{margin:0}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=ca7aacc2">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=3e054204">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -186,7 +186,10 @@ h1,h2,h3,h4,p{margin:0}
     }</style>
     <div class="hero-shell" style="position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; background: rgb(6, 6, 7);">
       <video data-hero-video aria-hidden="true" autoplay muted loop playsinline preload="metadata" poster="/probaligence-site-preview/assets/media/hero-poster-2026-08-06.webp" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;">
-        <source src="/probaligence-site-preview/assets/media/hero-video-2026-08-06-v2.mp4" type="video/mp4">
+        <!-- The order is load-bearing. A browser that ignores media on a video source takes the first one, so the
+             full film stays first and a screen up to 640px wide falls through to the small cut. -->
+        <source src="/probaligence-site-preview/assets/media/hero-video-2026-08-06-v2.mp4" type="video/mp4" media="not all and (max-width: 640px)">
+        <source src="/probaligence-site-preview/assets/media/hero-video-2026-08-06-v2-960w.mp4" type="video/mp4">
       </video>
       <div class="hero-scrim" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(6,6,7,0.5), rgba(6,6,7,0) 24%, rgba(6,6,7,0) 60%, rgba(6,6,7,0.55) 84%, rgba(6,6,7,0.95));"></div>
       <div class="hero-copy" style="position: absolute; inset: 0; display: flex; align-items: flex-end; pointer-events: none;">
@@ -465,7 +468,7 @@ h1,h2,h3,h4,p{margin:0}
           </div>
           <div data-panel="flow" id="layer-panel-flow" role="tabpanel" aria-labelledby="layer-tab-flow" inert style="grid-column:1;grid-row:1;background:#0A0908;padding:clamp(24px,3.4vw,38px);z-index:2;transform:translateX(101%);transition:transform .85s cubic-bezier(.2,.7,.2,1);will-change:transform;box-shadow:-24px 0 40px rgba(0,0,0,.4)">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
-              <div style="display:flex;align-items:center;gap:11px"><video data-logo-video muted playsinline preload="metadata" width="480" height="318" poster="/probaligence-site-preview/assets/media/stochos-flow-logo-mark-poster.webp" aria-hidden="true" style="height:34px;width:auto;display:block;mix-blend-mode:screen"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-mark.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-mark.mp4" type="video/mp4"></video><h3 id="stochos-flow" style="font:600 22px/1 'Space Grotesk',sans-serif;color:#F4F3EF">STOCHOS Flow</h3></div>
+              <div style="display:flex;align-items:center;gap:11px"><video data-logo-video muted playsinline preload="metadata" width="480" height="318" poster="/probaligence-site-preview/assets/media/stochos-flow-logo-mark-poster.webp" aria-hidden="true" style="height:34px;width:auto;display:block;mix-blend-mode:screen"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-mark-240w.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-mark.mp4" type="video/mp4"></video><h3 id="stochos-flow" style="font:600 22px/1 'Space Grotesk',sans-serif;color:#F4F3EF">STOCHOS Flow</h3></div>
               <span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#FFB006">Layer 2 &middot; Workflow layer</span>
             </div>
             <p style="margin:16px 0 0;color:#B8B8B2;font:400 16px/1.55 'IBM Plex Sans',sans-serif;max-width:54ch">From a sentence to a running workflow, in three steps.</p>
@@ -727,7 +730,7 @@ h1,h2,h3,h4,p{margin:0}
 </footer>
 <script>(function(){var vids=document.querySelectorAll('[data-logo-video]');if(!vids.length)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(!(window.__PIFX_FORCE||!reduce))return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.ended){io.unobserve(v);return;}if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});vids.forEach(function(v){v.addEventListener('ended',function(){io.unobserve(v);});io.observe(v);});}else{vids.forEach(function(v){v.play().catch(function(){});});}})();</script>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=d0406806" defer></script>
+<script src="/probaligence-site-preview/site.js?v=7e1f81b2" defer></script>
 <a href="feedback/?page=Home" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>

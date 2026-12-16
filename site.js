@@ -860,18 +860,7 @@
       requestAnimationFrame(step);
     }
 
-    /* ---- HERO ENTRANCE: stagger the hero content in on load (FOUC-free; CSS hides it pre-paint) ---- */
-    var hero = document.querySelector("[data-hero-in]");
-    if (hero && document.documentElement.classList.contains("anim")) {
-      var ec = function (n) { return Array.prototype.filter.call(n.children, function (c) { return c.nodeType === 1; }); };
-      var h1 = hero.querySelector("h1");
-      var col = h1 ? h1.parentElement : hero;
-      var hk = ec(col);
-      if (hk.length < 2 && hk[0]) hk = ec(hk[0]);   // descend if content is wrapped in one child
-      // smooth CSS-keyframe entrance (transform/opacity, defined in site.css), staggered by delay.
-      hk.forEach(function (k, i) { k.classList.add("pi-hero-item"); k.style.animationDelay = (i * 90) + "ms"; });
-      requestAnimationFrame(function () { requestAnimationFrame(function () { hero.classList.add("in"); }); });
-    }
+    /* ---- HERO ENTRANCE: in site.css alone since 2026-12-16 (row B1), so it starts with the first paint ---- */
 
     var hasIO = "IntersectionObserver" in window;
 

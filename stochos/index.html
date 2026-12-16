@@ -7,6 +7,7 @@
 <meta name="color-scheme" content="dark">
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/probaligence-site-preview/assets/fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" fetchpriority="high" href="/probaligence-site-preview/assets/media/dimgp-uncertainty-chart-crop.webp">
 
 <title>STOCHOS: Uncertainty-Aware Surrogate Modeling Software | PI Probaligence</title><meta name="description" content="Predict new variants in seconds, uncertainty included. Surrogate models trained on your simulation and test data, run locally."><meta name="robots" content="noindex, nofollow"><link rel="canonical" href="https://probaligence.com/stochos/"><meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="STOCHOS: Uncertainty-Aware Surrogate Modeling Software | PI Probaligence"><meta property="og:description" content="Predict new variants in seconds, uncertainty included. Surrogate models trained on your simulation and test data, run locally."><meta property="og:url" content="https://probaligence.com/stochos/"><meta property="og:image" content="https://probaligence.com/assets/media/dimgp-diagram-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"STOCHOS","applicationCategory":"EngineeringApplication","operatingSystem":"Windows, Linux","description":"Probabilistic AI that builds fast, uncertainty-aware surrogate models from simulation and experimental data.","publisher":{"@type":"Organization","name":"PI Probaligence GmbH"},"url":"https://probaligence.com/stochos/"}
@@ -33,7 +34,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=ca7aacc2">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=3e054204">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -484,7 +485,7 @@ Y_pred, Y_lower, Y_upper = model.<span style="color: rgb(255, 202, 77);">predict
 
   <section data-reveal="" style="padding: clamp(80px, 10vw, 140px) 24px; border-top: 1px solid rgba(255, 255, 255, 0.07); opacity: 1; transform: none; filter: none; transition: opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);">
     <div style="max-width: 760px; margin: 0px auto; text-align: center;">
-      <video id="flow-logo-video" muted playsinline preload="metadata" width="900" height="506" poster="/probaligence-site-preview/assets/media/stochos-flow-logo-dark-poster.webp" aria-label="STOCHOS Flow animated logo" style="display: block; width: min(420px, 86%); height: auto; margin: 0px auto 10px; mix-blend-mode: screen;"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-dark.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-dark.mp4" type="video/mp4"></video>
+      <video id="flow-logo-video" muted playsinline preload="metadata" width="900" height="506" poster="/probaligence-site-preview/assets/media/stochos-flow-logo-dark-poster.webp" aria-label="STOCHOS Flow animated logo" style="display: block; width: min(420px, 86%); height: auto; margin: 0px auto 10px; mix-blend-mode: screen;"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-dark-v2.webm" type="video/webm"><source src="/probaligence-site-preview/assets/media/stochos-flow-logo-dark.mp4" type="video/mp4"></video>
       <h2 id="your-ai-workflow-is-just-one-prompt-away" style="font: 700 clamp(26px, 3.4vw, 38px) / 1.12 &quot;Space Grotesk&quot;, sans-serif; letter-spacing: -0.02em;">Your AI workflow is just one prompt away</h2>
       <p style="margin: 20px auto 0px; color: rgb(184, 184, 178); font-size: 16px; line-height: 1.65; max-width: 54ch;">Tell the Workflow Agent what you need and it builds the workflow for you. Plug in the tools you already use, adjust any step, rerun on new data. STOCHOS is the uncertainty-aware AI that does the predicting underneath.</p>
       <a href="/probaligence-site-preview/stochos-flow/" class="scp0" style="display: inline-block; margin-top: 20px; color: rgb(255, 176, 6); text-decoration: none; font: 500 15px / 1 &quot;IBM Plex Sans&quot;, sans-serif;">Explore STOCHOS Flow →</a>
@@ -593,7 +594,7 @@ Y_pred, Y_lower, Y_upper = model.<span style="color: rgb(255, 202, 77);">predict
 </footer>
 <script>(function(){var vids=document.querySelectorAll('[data-logo-video]');if(!vids.length)return;var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(!(window.__PIFX_FORCE||!reduce))return;if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(v.ended){io.unobserve(v);return;}if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:.25});vids.forEach(function(v){v.addEventListener('ended',function(){io.unobserve(v);});io.observe(v);});}else{vids.forEach(function(v){v.play().catch(function(){});});}})();</script>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=d0406806" defer></script>
+<script src="/probaligence-site-preview/site.js?v=7e1f81b2" defer></script>
 <a href="../feedback/?page=STOCHOS" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>

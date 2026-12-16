@@ -29,7 +29,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=ca7aacc2">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=3e054204">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -254,8 +254,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
             <h3 id="get-new-valid-variants-in-seconds" style="font: 700 clamp(20px, 2.6vw, 26px) / 1.2 'Space Grotesk', sans-serif; letter-spacing: -0.015em;">Get new, plausible variants in seconds</h3>
             <p style="margin-top: 12px; color: rgb(184,184,178); font-size: 16px; line-height: 1.6; max-width: 60ch;">The model proposes new shapes inside that space, in seconds. Each is a complete geometry, not a rough sketch, and each keeps the holes it needs.</p>
             <figure style="margin: 22px 0 0; border: 1px solid rgba(255,255,255,0.09); border-radius: 6px; padding: 12px; background: #000; max-width: 620px;">
-              <video data-method-video autoplay muted loop playsinline preload="metadata" poster="/probaligence-site-preview/assets/media/generative-variants-poster.webp" width="1600" height="900" style="display: block; width: 100%; height: auto; border-radius: 2px;" aria-label="Six generated bracket geometry variants rotating, each a complete plausible shape derived from the three input designs.">
-                <source src="/probaligence-site-preview/assets/media/generative-variants.mp4" type="video/mp4">
+              <video data-method-video data-lazy-video muted loop playsinline preload="none" loading="lazy" poster="/probaligence-site-preview/assets/media/generative-variants-poster.webp" width="1600" height="900" style="display: block; width: 100%; height: auto; border-radius: 2px;" aria-label="Six generated bracket geometry variants rotating, each a complete plausible shape derived from the three input designs.">
+                <source data-src="/probaligence-site-preview/assets/media/generative-variants.mp4" type="video/mp4">
               </video>
               <figcaption style="font: 400 12px / 1.5 'IBM Plex Mono', monospace; color: rgb(130,130,124); margin-top: 10px;">Six generated variants from the three inputs, each a complete rotating geometry. Demonstration example.</figcaption>
             </figure>
@@ -272,8 +272,8 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
             <p style="margin-top: 12px; color: rgb(184,184,178); font-size: 16px; line-height: 1.6; max-width: 62ch;">A new shape only helps if you know how it behaves. On each generated design, STOCHOS can predict full fields, stress, temperature, or flow, in seconds, with the algorithm <a href="/probaligence-site-preview/science/benchmarks/" class="scp0" style="color: rgb(255,176,6); text-decoration: underline; text-underline-offset: 3px;">evaluated on 14 tasks and studies</a>, instead of re-running the full solver each time. Rank the variants by predicted performance, then let <a href="/probaligence-site-preview/bayesian-optimization/" class="scp0" style="color: rgb(255,176,6); text-decoration: underline; text-underline-offset: 3px;">GEN-BO</a> search for a better shape. Keep the solver for final checks.</p>
             <a href="/probaligence-site-preview/surrogate-modeling/" class="scp0" style="display: inline-block; margin-top: 14px; color: rgb(255,176,6); text-decoration: none; font: 500 15px / 1 'IBM Plex Sans', sans-serif;">How field prediction works &rarr;</a>
             <figure style="margin: 24px 0 0; border: 1px solid rgba(255,255,255,0.09); border-radius: 6px; padding: 12px; background: #000; max-width: 620px;">
-              <video data-method-video autoplay muted loop playsinline preload="metadata" poster="/probaligence-site-preview/assets/media/gen-ai-loop-poster.webp" width="640" height="480" style="display: block; width: 100%; height: auto; border-radius: 2px;" aria-label="Generated bracket variants shown with their predicted stress fields, each new shape evaluated by the model.">
-                <source src="/probaligence-site-preview/assets/media/gen-ai-loop.mp4" type="video/mp4">
+              <video data-method-video data-lazy-video muted loop playsinline preload="none" loading="lazy" poster="/probaligence-site-preview/assets/media/gen-ai-loop-poster.webp" width="640" height="480" style="display: block; width: 100%; height: auto; border-radius: 2px;" aria-label="Generated bracket variants shown with their predicted stress fields, each new shape evaluated by the model.">
+                <source data-src="/probaligence-site-preview/assets/media/gen-ai-loop.mp4" type="video/mp4">
               </video>
               <figcaption style="font: 400 12px / 1.5 'IBM Plex Mono', monospace; color: rgb(130,130,124); margin-top: 10px;">Generated variants shown with their predicted fields.</figcaption>
             </figure>
@@ -305,7 +305,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     </div>
   </section>
   <script>
-  /* Scoped to [data-lazy-video], plus the three autoplay clips while motion is allowed, so it cannot collide
+  /* Scoped to [data-lazy-video], plus the autoplay clips while motion is allowed, so it cannot collide
      with the page's own [data-method-video] reduced-motion guard above. Sits outside the section element on purpose:
      site.js markBlocks() counts every element child, and a script tag inside the section would
      change which blocks get the scroll reveal. Nothing loads until the clip is in view. */
@@ -313,7 +313,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     var vs = Array.prototype.slice.call(document.querySelectorAll('[data-lazy-video]'));
     if (!vs.length) return;
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    /* E5, 2026-11-17: the three autoplay clips pause off screen and play again in view. They join only
+    /* E5, 2026-11-17: the autoplay clips pause off screen and play again in view. They join only
        while motion is allowed, so for reduced-motion visitors the guard above stays the only code that
        touches them, and they skip load(), which is for the lazy clips. */
     var ap = reduce ? [] : Array.prototype.slice.call(document.querySelectorAll('[data-method-video][autoplay]:not([data-lazy-video])'));
@@ -447,7 +447,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   </div>
 </footer>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=d0406806" defer></script>
+<script src="/probaligence-site-preview/site.js?v=7e1f81b2" defer></script>
 <a href="../feedback/?page=Generative%20Design" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>

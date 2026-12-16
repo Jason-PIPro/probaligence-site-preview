@@ -470,17 +470,25 @@ main:focus{outline:none}
   background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lightbox-close:hover{background:rgba(255,255,255,.2)}
 
-/* ---------- hero entrance (FOUC-free) ----------
-   The head script adds .anim before first paint, so the hero starts hidden and
-   its content staggers in via site.js. Without JS / under reduced-motion the
-   .anim class is never added, so the hero stays visible. The .anim-done safety
-   reveals it even if site.js fails to run. !important beats the baked inline opacity. */
-html.anim [data-hero-in]{opacity:0!important}
-html.anim [data-hero-in].in,
-html.anim.anim-done [data-hero-in]{opacity:1!important;transition:opacity .5s cubic-bezier(.2,.7,.2,1)}
-/* hero content entrance: smooth CSS keyframe (transform/opacity only), staggered by JS via animation-delay */
+/* ---------- hero entrance ----------
+   2026-12-16 (sign-off row B1): everything down to the headline stands from the first paint, the
+   lead picture or video too. Only the parts after the headline rise in, 90ms apart, started here
+   and not by site.js, so nothing is painted first and hidden later. A page without .anim shows
+   the whole hero at once. */
 @keyframes pi-hero-in{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
-html.anim [data-hero-in].in .pi-hero-item{animation:pi-hero-in .85s var(--ease-out) both;will-change:transform,opacity}
+html.anim [data-hero-in] h1 ~ :not(img,picture,video,figure){animation:pi-hero-in .85s var(--ease-out) both;will-change:transform,opacity}
+html.anim [data-hero-in] h1 ~ :nth-child(2){animation-delay:90ms}
+html.anim [data-hero-in] h1 ~ :nth-child(3){animation-delay:.18s}
+html.anim [data-hero-in] h1 ~ :nth-child(4){animation-delay:.27s}
+html.anim [data-hero-in] h1 ~ :nth-child(5){animation-delay:.36s}
+html.anim [data-hero-in] h1 ~ :nth-child(6){animation-delay:.45s}
+html.anim [data-hero-in] h1 ~ :nth-child(n+7){animation-delay:.54s}
+/* /stochos-flow/: the logo film plays first, the text follows it */
+html.anim [data-hero-in] #flow-logo ~ h1 ~ p{animation-delay:1.17s}
+/* a jump link into a rising part: it drops the rise and keeps the fade, as Q42 does below */
+html.anim [data-hero-in] h1 ~ :is(:target,:has(:target)){transform:none!important}
+/* the homepage shows its small line over the headline, so it stands there as well */
+html.anim [data-hero-in] .hero-shell h1 ~ *{animation:none;will-change:auto}
 
 /* ---------- scroll reveals: CSS scroll-driven animation ----------
    Where supported (Chromium 115+), sections reveal by scrubbing this animation to their
