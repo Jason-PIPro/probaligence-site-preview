@@ -138,7 +138,7 @@
   }
 
   /* ---------- landing burger: opens the nav without scrolling ----------
-     Only on a data-nav-reveal page, from 961px up (Jason's call, 2026-10-06).
+     Only on a data-nav-reveal page, from 961px up (since 2026-10-06).
      .nav-open stands in for .scrolled in the reveal CSS. The burger hides once
      the bar shows, so a keyboard opening moves focus on to the first link rather
      than losing it. A mouse opening leaves focus alone: a link holding focus
@@ -194,7 +194,7 @@
      screen reader hears "expanded" exactly while the menu is on screen. Before
      this code runs, or without it, site.css falls back to :hover and
      :focus-within, as it always did.
-     2026-12-09 (Z2, Jason: "built it as google recommends", the navigation bar
+     2026-12-09 (Z2, built after Google's recommendation, the navigation bar
      guide of Modern Web Guidance): keyboard focus alone opens no menu; Enter or
      Space on the button opens and closes it, and Tab or Shift+Tab to an element
      outside the menu closes it. A menu shows while the mouse is over its group,
@@ -377,7 +377,7 @@
   }
   // No else branch: while ANALYTICS_ENABLED is false the footer carries no
   // "Cookie settings" control at all (removed from the markup and from
-  // build_static.py's FOOTER_ONLY on 2026-07-29, Jason's call). Setting
+  // build_static.py's FOOTER_ONLY on 2026-07-29). Setting
   // ANALYTICS_ENABLED = true therefore also means putting
   // <a href="#" data-consent-reset>Cookie settings</a> back into the footer
   // template, or the banner can be answered once and never reopened.

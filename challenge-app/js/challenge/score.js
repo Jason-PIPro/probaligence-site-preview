@@ -174,7 +174,7 @@ export function constraintCfg(surrogate) {
 //   paint:     mean ~82.6, p10 ~77, p90 ~91   (skilled proxy mean 67.5, p90 75)
 //   chemistry: mean ~82.1, p10 ~71, p90 ~93   (skilled proxy mean 60.8, p90 69)
 //   bottle:    mean ~95.8, p10 ~93, p90 ~98   (V4.1 grid+penalty engine; ship
-//              seed at 98 per Jason 2026-07-14, skilled-proxy beats ~4%)
+//              seed at 98 since 2026-07-14, skilled-proxy beats ~4%)
 // Paint/chemistry skilled-beats vs the proxy drop to a few percent: honestly
 // reflecting that multi-objective trade-offs are where budgeted human search
 // loses to the optimizer. Shipping seeds (DOMAIN_SEED) are additionally required
@@ -375,7 +375,7 @@ function hashDomainSeed(s) {
 // visitor sees keeps the promises in the copy); story-conformant secondaries;
 // and a climbing picks curve (the converge viz ends on the run's best). As
 // before, this picks WHICH honest fixed seed ships; no score is clamped or
-// fabricated. Bottle ships at the hard end on Jason's call (2026-07-14):
+// fabricated. Bottle ships at the hard end, as decided on 2026-07-14:
 // the skilled-proxy beat rate at 98 is ~4%.
 const DOMAIN_SEED = {
   paint: 0x6526afd1,        // 86: viscosity 1848 (band 900-2100), gloss 33.3 (band 24-42), cost 2.02

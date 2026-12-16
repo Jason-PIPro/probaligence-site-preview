@@ -28,7 +28,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
 </style>
-<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=3e054204">
+<link rel="stylesheet" href="/probaligence-site-preview/site.css?v=e265732f">
 <link rel="icon" href="/probaligence-site-preview/assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/probaligence-site-preview/assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/probaligence-site-preview/assets/favicon-96.png">
@@ -186,9 +186,9 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .pcl .scroller{border-left:0;border-right:0;border-radius:0;padding:12px}
   .pcl figcaption{padding-left:24px;padding-right:24px}
 }
-/* Since 2026-11-02 the loop figure holds the DoE film instead of the diagram (Jason): the player of
+/* Since 2026-11-02 the loop figure holds the DoE film instead of the diagram: the player of
    /stochos/ai-enhanced-doe-film/, copied as it is, 1080p only, with the film's YouTube thumbnail as
-   its poster (Jason, the same day). The frame keeps the .scroller border and radius from the .pcl
+   its poster. The frame keeps the .scroller border and radius from the .pcl
    rules; its inline padding 0 lets the video fill it. */
 [data-video-start]:hover{background:rgba(255,176,6,.05)!important}
 /* the play button sits in the thumbnail's empty band above the logo (no bright pixel in the top 33.8
@@ -338,7 +338,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   /* ============ CORE START: use-case stack (lean) ============
      Still on the left, one lean headline, one paragraph of one or two
      sentences, one method or guide reference. No figure numbers: the example
-     figures were removed on 2026-07-23 (Jason), so nothing in this section
+     figures were removed on 2026-07-23, so nothing in this section
      asserts a result and there is no proof surface to keep in step with
      brand-facts.md.
 
@@ -808,7 +808,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   </div>
 </footer>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
-<script src="/probaligence-site-preview/site.js?v=7e1f81b2" defer></script>
+<script src="/probaligence-site-preview/site.js?v=e56ca44d" defer></script>
 <script>(function(){var bs=document.querySelectorAll('[data-video-start]');for(var i=0;i<bs.length;i++)(function(b){var v=document.getElementById(b.getAttribute('aria-controls'));if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){var s=v.querySelector('source[data-src]');if(s&&!s.getAttribute('src')){s.setAttribute('src',s.getAttribute('data-src'));v.load();}v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})(bs[i]);})();</script>
 <script>
 /* pareto-front-explorer (ported CORE) */

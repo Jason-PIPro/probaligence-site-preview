@@ -1,6 +1,6 @@
 // Stochos Flow Web: the guided, BUILD-IT-YOURSELF demonstrator.
-// v4 (2026-07-13, "ungate + agent chat" rework -- Jason's direct feedback on the
-// v3 faithful-graph pass, which he liked). Five changes on top of v3, all in this
+// v4 (2026-07-13, "ungate + agent chat" rework of the v3 faithful-graph
+// pass, whose graph it keeps). Five changes on top of v3, all in this
 // file + studio-stories.js + the studio CSS (see STUDIO-CONTRACT.md's v4 section
 // for the full spec this implements):
 //   1. Port clip bug fixed at the root: ports are positioned with left:0%/100% +
@@ -17,7 +17,7 @@
 //      available node (its upstream is placed) can be dragged/wired at the
 //      visitor's own pace. The old per-phase "why" text lives in small
 //      anchored, non-blocking popovers on the node/ghost itself.
-//   v4.2 (2026-07-13, direct feedback): the train/test ratio chips and the BO
+//   v4.2 (2026-07-13): the train/test ratio chips and the BO
 //      explore/exploit kappa slider are REMOVED -- no knobs, no clickable
 //      choices anywhere on the canvas. Both defaults (70% train; kappa 1.4,
 //      STOCHOS's balanced default) apply silently on wiring, exactly as they
@@ -136,7 +136,7 @@ const NW = 78, NH = 72; // .snode wrapper footprint (matches ghost slot sizing +
 // this edge-routing math must use the CARD's real size, not NW/NH, or the SVG
 // wire endpoint drifts off the visible dot -- that mismatch (ports positioned
 // against the wrong, wider box) was the root cause of the "detached out-port
-// dot" / "half-clipped in-port" bug Jason flagged.
+// dot" / "half-clipped in-port" bug.
 // Flow 1.3.0 swap: the tile is 58x58 (the 1.3.0 tile is smaller than 1.2's); the
 // skin block in the injected CSS below sets .snode-card to the same size.
 const CARD_W = 58, CARD_H = 58;
@@ -770,7 +770,7 @@ const PICK_MARK = {
   engineering: `<svg viewBox="0 0 28 28" fill="none" stroke="rgba(255,176,6,.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="4" x2="6" y2="16"/><line x1="11" y1="4" x2="11" y2="16"/><line x1="16" y1="4" x2="16" y2="16"/><line x1="21" y1="4" x2="21" y2="16"/><rect x="4" y="16" width="19" height="5" rx="1"/></svg>`,
 };
 
-// Full-bleed still headers (Jason's brand stills, 2026-07-14), the same three
+// Full-bleed still headers (the brand stills of 2026-07-14), the same three
 // the challenge picker uses so the two pickers stay siblings. A case without a
 // still falls back to its PICK_MARK corner line art.
 const PICK_IMG = {
@@ -820,8 +820,8 @@ export async function mountStudio(root) {
     pickBackBtn.onclick = () => { location.hash = '#/challenge'; };
   }
 
-  // the SAME three cases the challenge plays (Jason 2026-07-14: "those examples
-  // should fit the ones from the challenge"). The old standalone heat-sink case
+  // the SAME three cases the challenge plays (since 2026-07-14), so a visitor
+  // meets the same examples in both. The old standalone heat-sink case
   // (STORIES.engineering + data/engineering.json) stays in the codebase but is
   // no longer offered.
   const order = ['paint', 'chemistry', 'bottle'];
@@ -1223,8 +1223,8 @@ export async function mountStudio(root) {
     }
 
     // ---------------------------------------- typing indicator + word stream --
-    // v4.1 (2026-07-13, "give the chat writing animations", Jason's direct
-    // feedback on the v4 chat panel): every agent reply -- a plain chat line OR
+    // v4.1 (2026-07-13, a writing animation for the v4 chat panel, so a
+    // reply reads as being written): every agent reply -- a plain chat line OR
     // a result card -- first shows a brief pulsing-dot "typing" beat, then
     // either streams the text in word by word (chatAgent) or fades in as ONE
     // unit (chatResult -- a metrics row / chart cannot sensibly stream word by
@@ -1455,7 +1455,7 @@ export async function mountStudio(root) {
     }
 
     // ------------------------------------------------ availability (v4) ----
-    // "A node becomes available when its upstream exists" (Jason): a node can
+    // A node becomes available when its upstream exists: a node can
     // be placed once every node feeding it (per edgeDefs) is itself placed.
     // Source nodes (no in-edges) are always available. This replaces v3's
     // single-"current phase" gate -- MULTIPLE nodes can be available/hinted at
@@ -1626,8 +1626,8 @@ export async function mountStudio(root) {
     }
 
     // the short reaction posted to chat once a whole phase-group is wired,
-    // reusing the story's own beat/why copy (the "reactions... reusing the
-    // story beats" Jason asked for). v4.3: the automatic-BO domains merge the
+    // reusing the story's own beat/why copy, so these words live in
+    // one place (studio-stories.js). v4.3: the automatic-BO domains merge the
     // old separate `analyze` phase into `optimize`, so that completion posts
     // TWO short lines instead of one -- the mechanic (meta.beat: BO Init +
     // Python Solver + BO Optimize) then the Pareto narrative (branch.story) --

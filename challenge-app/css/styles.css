@@ -853,7 +853,7 @@ canvas.field { position: absolute; inset: 0; width: 100%; height: 100%; }
   pointer-events: none;
 }
 .pick-card .mark svg { width: 100%; height: 100%; display: block; }
-/* full-bleed still header (Jason's brand stills, 2026-07-14), matching the
+/* full-bleed still header (the brand stills of 2026-07-14), matching the
    challenge picker's .ch-card-img; the card's overflow:hidden rounds the top. */
 .pick-card .pick-card-img {
   display: block; margin: -26px -26px 18px; width: calc(100% + 52px);
@@ -1826,8 +1826,8 @@ svg.sf-edges {
 
 /* ------------------------------------------------ deploy result card ------- */
 /* v4 (2026-07-13, "ungate + chat" rework): the docked Surface/Web-app viewer is
-   REMOVED (Jason: "the surface window does not really add value... it can be
-   removed"). There is no live Confidence Field canvas anymore; the branch
+   REMOVED, because it added little there (its content moved into
+   the chat). There is no live Confidence Field canvas anymore; the branch
    analysis chart and the deployed-predictor preview both render as RESULT
    CARDS inside the agent chat stream instead (studio.js's chatResult()), using
    the same real Surrogate math as before. The deploy-* rules below still style
@@ -1965,7 +1965,7 @@ svg.sf-edges {
 .sf-app .sf-dock-tabs .sf-toggle-console:hover { color: var(--sf-ink); }
 
 /* ------------------------------------------------------- right guide ------- */
-/* v4 (2026-07-13, "ungate + chat" rework, Jason's direct feedback): the right
+/* v4 (2026-07-13, "ungate + chat" rework): the right
    panel is now the AGENT CHAT, not a step-card inspector. It carries a welcome
    message, short reactions as nodes are placed/wired (reusing the story
    beats), preset chips the visitor clicks (no free-text input -- scripted
@@ -2031,8 +2031,8 @@ svg.sf-edges {
 .result-content > .result-callout:only-child { border-left: none; padding-left: 0; color: var(--muted); }
 
 /* -------------------------------------------------- chat typing (v4.1) ----- */
-/* Product-standard "agent is composing" idiom (Jason: "give the chat writing
-   animations"): three small pulsing dots inside the bubble shell, shown
+/* Product-standard "agent is composing" idiom, so a reply reads as being
+   written: three small pulsing dots inside the bubble shell, shown
    briefly before every agent reply, then either the text streams in word by
    word (a plain chat line) or the card fades in as ONE unit (a result card --
    a chart/metrics row streaming in piecewise would read as broken, not
@@ -2080,12 +2080,12 @@ svg.sf-edges {
 .chat-chip:active { transform: scale(0.97); }
 
 /* ------------------------------------------------ node popovers (v4) ------- */
-/* Small, anchored, NON-BLOCKING info popups (Jason: "the info messages and next
-   button hold up a natural building process; they should rather be little
-   popup highlight boxes"). One at a time (a new one replaces the last).
+/* Small, anchored, NON-BLOCKING info popups: a message that waits for a Next
+   button would hold up the building, so each message is a small highlight box
+   beside its node. One at a time (a new one replaces the last).
    pointer-events are scoped to the popover box itself -- everything else on the
    canvas (dragging nodes, wiring, palette) stays fully interactive underneath.
-   v4.2 (2026-07-13, direct feedback): the ratio chips and the kappa slider that
+   v4.2 (2026-07-13): the ratio chips and the kappa slider that
    used to live inside this box are REMOVED -- no knobs, no clickable choices
    anywhere on the canvas. Every popover, including the two that used to carry
    those controls, is now plain explainer copy (what the node did, defaults
@@ -2190,7 +2190,7 @@ svg.sf-edges {
   .hub-builder-body { grid-template-columns: 1fr; gap: 32px; }
   .hub-builder-visual { order: 2; }
 }
-/* Phones never see an entry point into the Flow builder (2026-07-29, Jason): it
+/* Phones never see an entry point into the Flow builder (2026-07-29): it
    is a drag-and-wire node editor, so the hub does not advertise it and the nav
    does not offer it. `.is-phone` is set on <html> by js/phone.js, which holds the
    single definition of "phone" (portrait width or a sideways phone) and also

@@ -882,7 +882,7 @@ function injectStyles() {
     display: flex; flex-direction: column; transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s; font: inherit; }
   .ch-card:hover { transform: translateY(-2px); border-color: rgba(255,176,6,0.5); box-shadow: var(--shadow); }
   .ch-card .ch-mark { position: absolute; top: 22px; right: 22px; width: 26px; height: 26px; pointer-events: none; }
-  /* full-bleed still header (Jason's brand stills, 2026-07-14); the card's
+  /* full-bleed still header (the brand stills of 2026-07-14); the card's
      overflow:hidden rounds the top corners. Static image, no motion. */
   .ch-card .ch-card-img { display: block; margin: -26px -26px 18px; width: calc(100% + 52px);
     height: clamp(140px, 12vw, 180px); object-fit: cover; border-bottom: 1px solid var(--line); }

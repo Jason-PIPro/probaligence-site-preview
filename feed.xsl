@@ -8,7 +8,7 @@
   instruction entirely and keep parsing the RSS, so nothing about the feed's
   behaviour changes.
 
-  Written 2026-09-01, Jason's call, after /feed.xml went live and read as code.
+  Written 2026-09-01, after /feed.xml went live and read as code.
 
   Constraints this file has to keep:
   - No JavaScript, no external resources. The site CSP is

@@ -1,20 +1,11 @@
-/* PI Probaligence, shared site chrome (header, footer, marquee, consent, lightbox).
-   Static, progressive enhancement. Tokens match the design system: warm-black
-   canvas, single amber accent, Space Grotesk display, IBM Plex Sans body,
-   IBM Plex Mono labels. No external resources. */
-
+/* Built by tools/build-shared.py. Edit tools/shared-source/site.css, never this file. 565799ed9291 */
 :root{
   --bg:#060607; --bg-warm:#0A0908; --surface:#101012;
   --hairline:rgba(255,255,255,.09); --text:#F4F3EF; --muted:#9C9C96;
   --faint:#82827C; --amber:#FFB006; --amber-lt:#FFCA4D;
   --ease-out:cubic-bezier(.16,.84,.32,1);
 }
-/* dark browser parts (V2, 2026-11-16): the page scrollbar and any part of a form control
-   the CSS leaves unstyled are drawn for a dark page; each page head carries the matching
-   <meta name="color-scheme" content="dark"> so the first paint agrees */
 :root{color-scheme:dark}
-
-/* ---------- header ---------- */
 .site-header{position:fixed;top:0;left:0;right:0;z-index:40;
   background:transparent;border-bottom:1px solid transparent;
   transition:background .3s, border-color .3s, backdrop-filter .3s}
@@ -25,20 +16,6 @@
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .site-header.scrolled,.site-header.nav-open{background:rgba(6,6,7,.97)}
 }
-/* Bare landing header (Jason's call, 2026-08-04). On a page that opens with a
-   full-bleed hero the nav competes with the footage, so at the top only the brand
-   shows. The links fade in on the first scroll, reusing the .scrolled class the
-   sticky header already toggles: no new scroll listener, and the chrome and the
-   backdrop arrive together instead of in two beats.
-   Opt in per page with data-nav-reveal on the header, so pages without a hero keep
-   their nav from the first paint.
-   The links are transparent, not hidden, so they still take focus: tabbing into the
-   nav fires :focus-within and the bar is visible before the focus ring lands. Scoped
-   to .nav rather than the header so the skip link does not drag the nav in with it.
-   The hamburger is exempt (Jason's call, 2026-09-22): a phone visitor has no other
-   way into the site, so it shows from the first paint. On wider screens a burger
-   opens the bar without scrolling (Jason's call, 2026-10-06): site.js sets .nav-open,
-   which every reveal rule here treats exactly like .scrolled. See .nav-reveal below. */
 .site-header[data-nav-reveal] .nav{
   opacity:0;pointer-events:none;transform:translateY(-4px);
   transition:opacity .2s ease,transform .2s ease}
@@ -47,9 +24,6 @@
 .site-header[data-nav-reveal] .nav:focus-within{
   opacity:1;pointer-events:auto;transform:none;
   transition:opacity .34s ease,transform .34s ease}
-/* With a partner badge in the row the nav waits .2s, until the badge has faded and
-   given its width back (see .brand-partner): the row is 2px from full at 1440px, so
-   the two cannot share it, and a crossfade would show the nav sliding in sideways. */
 .site-header[data-nav-reveal]:has(.brand-partner).scrolled .nav,
 .site-header[data-nav-reveal]:has(.brand-partner).nav-open .nav,
 .site-header[data-nav-reveal]:has(.brand-partner) .nav:focus-within{transition-delay:.2s}
@@ -58,14 +32,6 @@
   .site-header[data-nav-reveal].scrolled .nav,
   .site-header[data-nav-reveal].nav-open .nav{transition:none;transform:none}
 }
-/* Partner badge beside the brand (Jason's call, 2026-09-22): the Ansys Technology
-   Partner mark sits next to the PI logo at the top of the page and leaves on the
-   first scroll, the mirror image of the nav reveal. Sequence on scroll: the badge
-   fades over .2s, then collapses to zero width (max-width plus a negative margin
-   that eats the row gap) at the moment the still invisible nav starts its fade, so
-   nothing visible moves sideways and the scrolled header is laid out exactly as it
-   was before the badge existed. Scrolling back reverses the order. visibility drops
-   the badge from the accessibility tree once hidden; the footer repeats it. */
 .brand-partner{display:flex;align-items:center;gap:14px;flex:none;margin-right:auto;
   max-width:200px;overflow:hidden;
   transition:opacity .2s ease .2s,transform .2s ease .2s,max-width 0s linear .2s,margin-left 0s linear .2s,visibility 0s linear .2s}
@@ -76,9 +42,6 @@
   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);
   max-width:0;margin-left:-24px;
   transition:opacity .2s ease,transform .2s ease,max-width 0s linear .2s,margin-left 0s linear .2s,visibility 0s linear .2s}
-/* A keyboard reveal of the nav at scroll 0 gets the same treatment, so the nav and
-   the badge never share the row. Its own rule: a browser without :has() drops the
-   whole rule, and this way it drops only this one. */
 .site-header[data-nav-reveal]:has(.nav:focus-within) .brand-partner{
   opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);
   max-width:0;margin-left:-24px;
@@ -86,10 +49,6 @@
 @media (prefers-reduced-motion:reduce){
   .brand-partner,.site-header.scrolled .brand-partner,.site-header.nav-open .brand-partner{transition:none;transform:none}
 }
-/* Below 640px the brand (173px), the hamburger (44px), the row padding and two row
-   gaps leave the badge what is left of the width: 30px tall from 412px up, shrinking
-   with the viewport under that (3.934 is the badge's own aspect ratio), and gone
-   under 400px, where it would be under 28px tall and the Ansys wordmark stops reading. */
 @media (max-width:640px){
   .site-header:has(.brand-partner) .nav-inner{gap:12px}
   .brand-partner-sep{display:none}
@@ -97,33 +56,15 @@
   .site-header.scrolled .brand-partner{margin-left:-12px}
 }
 @media (max-width:399px){.brand-partner{display:none}}
-/* A keyboard reveal at scroll 0 puts the links straight onto the footage with no
-   backdrop behind them, which on a bright frame leaves About and the ghost CTA
-   unreadable. Borrow the scrolled treatment for that case. */
 .site-header[data-nav-reveal]:focus-within{background:rgba(6,6,7,.78);
   border-bottom:1px solid rgba(255,255,255,.08);
   -webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .site-header[data-nav-reveal]:focus-within{background:rgba(6,6,7,.97)}
 }
-/* Burger for the bare landing header (Jason's call, 2026-10-06): at the top a desktop
-   visitor had no visible menu until the first scroll. A click sets .nav-open, which
-   opens the same bar the scroll does. The burger sits where the nav ends and leaves as
-   the nav arrives: the open row has 2px of slack at 1440px, so there is no room for a
-   close control, and Escape, a click outside the header or a scroll close it instead.
-   It comes back .2s after the nav goes, like the badge, but its visibility flips at
-   once so Escape can hand it focus. Under 961px the .nav-toggle hamburger already does
-   this job. The page ships it with the hidden attribute and site.js lifts that, so
-   without JS, or with an older site.css still cached (CSS caches for a month, HTML for
-   an hour), the header stays as it was instead of showing a dead or unstyled button. */
 .nav-reveal{display:none}
 @media (min-width:961px){
   .site-header[data-nav-reveal] .nav-inner{position:relative}
-  /* A plate, not bare lines: the header has no backdrop at the top, and bare white
-     lines measured 2.63:1 against the hero's brightest frame at 1440px (2.41:1 at
-     1024px), under the 3:1 a control needs; a dark halo on the lines only reached
-     2.70:1. The plate is the hero pause control's treatment (8.91:1 at 1024px, the
-     worst width), sized close to the Request a Demo button that takes its place. */
   .nav-reveal{position:absolute;top:15px;right:24px;z-index:1;display:flex;
     width:38px;height:38px;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     padding:0;background:rgba(6,6,7,.6);border:1px solid rgba(255,255,255,.2);border-radius:2px;cursor:pointer;
@@ -137,24 +78,12 @@
     opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);
     transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
 }
-/* A keyboard reveal (focus inside the nav) hides it too. Its own rule, so a browser
-   without :has() drops only this one. */
 @media (min-width:961px){
   .site-header:has(.nav:focus-within) .nav-reveal{
     opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-4px);
     transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}
 }
 @media (prefers-reduced-motion:reduce){.nav-reveal{transition:none!important;transform:none!important}}
-/* The landing bar shows from the first paint (Jason, 2026-12-02: "update the landing page
-   so the top banner always shows not just on scroll"). From 961px up this one block
-   switches the reveal off: the header has the scrolled header's backdrop at the top of
-   the page too, because the links are unreadable on a bright frame of the footage (see
-   the :focus-within rule further up), the nav is shown, and the burger, which has nothing
-   left to open, is gone. The partner badge is gone from this row as well: the nav and the
-   badge cannot share it (31px to spare from 1280px up, the badge needs about 170px). The
-   phone header, under 961px, is as it was and keeps the badge; the footer repeats it.
-   Everything the reveal needs stays in place, here, in index.html and in site.js, so
-   taking this block out brings the bare landing header back as it was. */
 @media (min-width:961px){
   .site-header[data-nav-reveal]{background:rgba(6,6,7,.78);border-bottom:1px solid rgba(255,255,255,.08);
     -webkit-backdrop-filter:saturate(140%) blur(16px);backdrop-filter:saturate(140%) blur(16px)}
@@ -175,12 +104,10 @@ main:focus{outline:none}
 .brand img{height:34px;width:auto;display:block}
 .brand .brand-word{height:15px}
 .brand span{font:600 17px/1 'Space Grotesk',sans-serif;color:var(--text);letter-spacing:-.01em}
-
 .nav{display:flex;align-items:center;gap:4px}
 .nav-link{font:500 14.5px/1 'IBM Plex Sans',sans-serif;color:var(--muted);
   text-decoration:none;padding:9px 13px;border-radius:2px;white-space:nowrap;transition:color .15s;background:none;border:0;cursor:pointer}
 .nav-link:hover{color:var(--text)}
-/* V13, 2026-11-17: the current page's link is underlined as well, so it is not marked by colour alone */
 .nav-link.active{color:var(--amber);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .has-menu{position:relative}
 .nav-trigger{display:flex;align-items:center;gap:5px;color:var(--muted)}
@@ -193,15 +120,8 @@ main:focus{outline:none}
   display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(0,0,0,.6);
   opacity:0;visibility:hidden;transform:translateY(-6px);
   transition:opacity .18s, transform .18s, visibility .18s;z-index:50}
-/* 2026-12-09: one source of truth. site.js marks each header group .js-menu and from then on
-   sets the button's aria-expanded exactly while the menu is to show, so the menu shows from
-   that attribute alone and a screen reader hears what the screen shows. Without the script
-   (no .js-menu) a menu shows on :hover and :focus-within, as before. */
 .has-menu:not(.js-menu):hover .submenu,.has-menu:not(.js-menu):focus-within .submenu,
 .nav-trigger[aria-expanded="true"] + .submenu{opacity:1;visibility:visible;transform:translateY(0)}
-/* .is-pinned (a click opened the menu) and .is-dismissed (Escape closed it) are set by site.js
-   for the look of the button and the caret only: the menu itself follows aria-expanded.
-   Same specificity as the caret's hover rule, so being later is what wins. */
 .has-menu.is-dismissed .nav-trigger .caret{transform:none}
 .submenu a{display:block;padding:10px 13px;border-radius:2px;text-decoration:none;
   font:400 14px/1.3 'IBM Plex Sans',sans-serif;color:var(--muted);transition:background .15s}
@@ -209,13 +129,7 @@ main:focus{outline:none}
 .submenu a b{display:block;color:var(--text);font-weight:600}
 .submenu a span{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
 .submenu .sep{height:1px;background:rgba(255,255,255,.07);margin:6px 12px}
-/* 2026-11-17 (Jason, "sure if you recommend"): the pages inside the two dropdown menus are marked like the four
-   top-level pages. The menu that holds the current page marks its trigger (a button, so the look only; the link
-   keeps aria-current from site.js), the current entry inside the open menu marks its title, and the phone menu
-   marks the current page. Separate rules on purpose: a browser without :has() drops only the rules that use it. */
 .has-menu:has(.submenu a.active) > .nav-trigger{color:var(--amber);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
-/* the underline reaches the caret too (a flex item), drawn below its box and, once the caret turns, above it as a
-   stray dash; clipping the caret to its own box hides that piece and leaves the glyph whole */
 .has-menu:has(.submenu a.active) > .nav-trigger .caret{overflow:clip}
 .submenu a.active b{color:var(--amber);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .submenu a.active:not(:has(b)){color:var(--amber);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -228,26 +142,7 @@ main:focus{outline:none}
   font:600 14.5px/1 'IBM Plex Sans',sans-serif;padding:10px 16px;border-radius:2px;
   text-decoration:none;white-space:nowrap;transition:border-color .15s, background .15s}
 .nav-cta-ghost:hover{border-color:var(--amber);background:rgba(255,176,6,.08)}
-/* was 1220px: between 1221 and 1280 the nav already overflowed its 1280px
-   container by 18px with both CTAs and the full menu shown. Dropping the ghost
-   CTA 60px earlier fixes that and leaves room for the search button.
-   Since 2026-12-02 no page carries the ghost CTA in the desktop row (see .nav-portal).
-   The rule stays for a page that still does: one from a visitor's cache, or a draft in
-   .preview/ written before that day. */
 @media (max-width:1280px){.nav .nav-cta-ghost{display:none}}
-/* Customer portal link (2026-12-02). Kevin asked for the portal to be linked "right next
-   to Demo", and Jason gave it the place of the Try to beat STOCHOS button, which left
-   the desktop row that day: with both buttons the row was full (1232.5px used of
-   1232px), so a labelled portal button and the challenge button could not share it.
-   The challenge keeps its button in the phone menu.
-   From 1280px up the link is a labelled button with a neutral outline, so amber stays
-   with the two calls to a prospect. Under 1280px the row has no room for the label and
-   the link is its icon alone, the size of the search button; the span is display:none
-   there, so the name comes from aria-label, and the title gives the icon a tooltip
-   (the browser's own, which WCAG 1.4.13 leaves alone; a styled one over the page would
-   need its own Escape handling). The svg carries its size and stroke as attributes
-   too, so it stays an icon if this file does not load. Widths are worked out for a
-   17px scrollbar, which a media query counts and the row does not get. */
 .nav-portal{flex:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;
   margin-left:12px;width:37px;height:34px;border:1px solid var(--hairline);border-radius:2px;color:var(--muted);
   font:600 14.5px/1 'IBM Plex Sans',sans-serif;text-decoration:none;white-space:nowrap;
@@ -261,7 +156,6 @@ main:focus{outline:none}
   .nav-portal svg{display:none}
   .nav-portal span{display:inline}
 }
-
 .nav-toggle{display:none;flex:none;width:44px;height:44px;flex-direction:column;
   align-items:center;justify-content:center;gap:5px;background:none;border:0;cursor:pointer}
 .nav-toggle span{width:22px;height:1.6px;background:var(--text);display:block;
@@ -269,7 +163,6 @@ main:focus{outline:none}
 .nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6.6px) rotate(45deg)}
 .nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.6px) rotate(-45deg)}
-
 .mobile-panel{overflow:hidden;max-height:0;opacity:0;visibility:hidden;background:rgba(6,6,7,.98);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:0;
   transition:max-height .34s ease, opacity .26s, visibility .26s}
@@ -283,19 +176,10 @@ main:focus{outline:none}
 .mobile-panel .m-sep{height:1px;background:rgba(255,255,255,.07);margin:14px 0}
 .mobile-panel .nav-cta{margin:18px 0 0;text-align:center;padding:15px 18px;font-size:15px;display:block}
 .mobile-panel .nav-cta-ghost{margin:12px 0 0;text-align:center;padding:14px 18px;font-size:15px;display:block}
-/* The customer portal in the phone menu: a quiet labelled link under the two buttons,
-   46px tall. Its place mirrors the desktop row, where the link follows Request a Demo. */
 .mobile-panel .m-portal{display:flex;align-items:center;justify-content:center;gap:9px;margin:10px 0 0;
   padding:15px 18px;font:500 15px/1 'IBM Plex Sans',sans-serif;color:var(--muted);transition:color .15s}
 .mobile-panel .m-portal:hover{color:var(--text)}
 .mobile-panel .m-portal svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
-
-/* Between the mobile breakpoint and 1100px the nav row runs out of width: it
-   already overflowed its container here before search was added, and the
-   search button made it worse. Tighten the spacing rather than drop an item.
-   The upper bound was 1100px until 2026-12-02. The portal icon takes 53px of the
-   untightened row, which has them only from 1160px up when a 17px scrollbar is
-   counted, so the tightened spacing reaches up to there. */
 @media (min-width:961px) and (max-width:1160px){
   .nav{gap:1px}
   .nav-link{padding:9px 8px;font-size:14px}
@@ -303,28 +187,12 @@ main:focus{outline:none}
   .nav-search{margin-left:2px;padding:0 8px}
   .nav-portal{margin-left:6px;width:33px}
 }
-/* Under 1020px the tightened row has no 40px left for the portal icon (it already ran
-   16.7px over at 961px without it), so the icon waits for 1020px, where the row has
-   2.3px to spare without a scrollbar, as on a tablet held sideways (1024px). Under
-   961px the phone menu carries the link. */
 @media (min-width:961px) and (max-width:1019px){.nav .nav-portal{display:none}}
-/* From 1020px to 1036px a 17px scrollbar takes the room the icon was given: the row
-   is up to 14.7px short there (Codex's review, 2026-12-02). Over these 17px of width
-   the links, the search button and the icon give up 18px between them, which leaves
-   3.3px at 1020px with such a scrollbar. From 1037px the tightened row fits as it is.
-   The search button needs .nav in front here: its own rule stands later in this file
-   and wins over a bare .nav-search, as it does over the one in the block before this. */
 @media (min-width:1020px) and (max-width:1036px){
   .nav-link{padding:9px 7px}
   .nav .nav-search{margin-left:0}
   .nav-portal{margin-left:4px}
 }
-
-/* 2026-12-15 (Jason, on the gap between the logo and Products): the menu items stand in the
-   middle of the row's free space. The nav fills the row and 2 auto margins share that space:
-   one before the first item, one before the search button, which stays with the 2 buttons at
-   the right edge (without the script there is no search button, and Request a Demo takes the
-   margin). The row gap equals the nav's own gap, so both sides come out the same. */
 @media (min-width:961px){
   .nav-inner{gap:4px}
   .nav{flex:1}
@@ -332,26 +200,10 @@ main:focus{outline:none}
   .nav > .nav-link + :not(.nav-link):not(.has-menu){margin-left:auto}
 }
 @media (min-width:961px) and (max-width:1160px){.nav-inner{gap:1px}}
-
 @media (max-width:960px){
   .nav{display:none}
   .nav-toggle{display:flex}
 }
-/* Request a Demo in the phone header (approved 2026-11-12). Where the nav collapses
-   to the burger, the bar keeps one item of it: the Request a Demo link, as a compact
-   button left of the burger. Every other nav item, Try to beat STOCHOS included, stays
-   in the burger menu, which keeps its own Request a Demo. CSS only: it is the same link
-   on every page, so the generated pages (news articles, benchmarks) need no change.
-   This overrides .nav{display:none} just above. The burger comes before the nav in the
-   markup, so order:1 moves it to the end of the row; the tab order stays brand, burger,
-   button. 12px on 8px padding is the widest one-line label that fits beside the full
-   logo at 390px (4.6px to spare). Under 390px the label stacks on two lines, and under
-   345px the wordmark goes, because logo, button and burger no longer share the row.
-   On the landing page the button shows from the first paint, like the burger, and the
-   partner badge makes room for it: it shows only from 520px, where all four fit at the
-   badge's 28px reading floor (402px is the rest of the row, see the badge rules above).
-   The row gap drops to 8px; the badge's own margin keeps it 24px (12px under 641px)
-   from the brand, and the burger's negative margin sets it 4px from the button. */
 @media (max-width:960px){
   .nav{display:flex;margin-left:auto}
   .nav > :not(.nav-cta){display:none}
@@ -372,13 +224,9 @@ main:focus{outline:none}
 @media (max-width:389px){.nav .nav-cta{width:min-content}}
 @media (max-width:344px){
   .site-header .brand .brand-word{display:none}
-  /* A header without the button (the partner pages in live-only/license/) keeps its
-     wordmark. A browser without :has() drops this line and hides it there too. */
   .site-header:not(:has(.nav-cta)) .brand .brand-word{display:block}
   .nav .nav-cta{width:auto}
 }
-
-/* ---------- logo marquee ---------- */
 .logo-marquee{background:var(--bg-warm);border-top:1px solid rgba(255,255,255,.07);
   border-bottom:1px solid rgba(255,255,255,.07);padding:46px 0;overflow:hidden}
 .logo-marquee .label{text-align:center;margin-bottom:30px;padding:0 24px;
@@ -391,19 +239,10 @@ main:focus{outline:none}
 .marquee-track .logo-cell{flex:none;display:flex;align-items:center;justify-content:center;
   width:172px;height:74px;background:#F6F5F2;border:1px solid rgba(0,0,0,.06);border-radius:4px;box-sizing:border-box}
 .marquee-track .logo-cell img{height:36px;width:auto;max-width:124px;object-fit:contain;display:block}
-/* The NAFEMS member mark is a shield, not a wordmark, so it needs the plate's height
-   to stay legible: 60px here against the 74px cell, 70px on the inline-styled plates
-   of the homepage variant. The reduced-motion block below carries its own override. */
 .marquee-track .logo-cell img.logo-badge{height:60px;max-width:70px}
-/* Wordmarks wider than about 3.5:1 (ITficient is 3.95:1) hit the width cap long before
-   the shared height, so they render short and read smaller than the marks beside them.
-   This cap lets them reach ~91% of the row height while keeping air at the cell edge:
-   130px against the 36px row here, 158px on the 44px inline plates of the homepage. */
 .marquee-track .logo-cell img.logo-wide{max-width:130px}
 @keyframes marqueeScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marquee-track{animation:none}}
-
-/* ---------- footer ---------- */
 .site-footer{background:var(--bg);border-top:1px solid rgba(255,255,255,.08);
   padding:80px 24px 40px;font-family:'IBM Plex Sans',sans-serif}
 .footer-inner{max-width:1280px;margin:0 auto}
@@ -441,8 +280,6 @@ main:focus{outline:none}
 .social-btn--pending:hover{color:var(--muted);border-color:var(--hairline);background:rgba(255,255,255,.02);transform:none}
 @media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
-
-/* ---------- consent banner ---------- */
 .consent-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:760px;
   margin:0 auto;background:rgba(16,16,18,.98);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:18px 20px;
@@ -458,8 +295,6 @@ main:focus{outline:none}
 .consent-btn.primary:hover{filter:brightness(1.08)}
 .consent-btn.secondary{background:transparent;color:var(--text);border-color:rgba(255,255,255,.2)}
 .consent-btn.secondary:hover{border-color:rgba(255,255,255,.4)}
-
-/* ---------- figure lightbox ---------- */
 .zoomable{cursor:zoom-in}
 .lightbox{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;
   background:rgba(6,6,7,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:32px}
@@ -469,12 +304,6 @@ main:focus{outline:none}
 .lightbox-close{position:absolute;top:20px;right:24px;width:44px;height:44px;border:0;border-radius:50%;
   background:rgba(255,255,255,.1);color:#fff;font-size:26px;line-height:1;cursor:pointer}
 .lightbox-close:hover{background:rgba(255,255,255,.2)}
-
-/* ---------- hero entrance ----------
-   2026-12-16 (sign-off row B1): everything down to the headline stands from the first paint, the
-   lead picture or video too. Only the parts after the headline rise in, 90ms apart, started here
-   and not by site.js, so nothing is painted first and hidden later. A page without .anim shows
-   the whole hero at once. */
 @keyframes pi-hero-in{from{opacity:0;transform:translateY(38px)}to{opacity:1;transform:none}}
 html.anim [data-hero-in] h1 ~ :not(img,picture,video,figure){animation:pi-hero-in .85s var(--ease-out) both;will-change:transform,opacity}
 html.anim [data-hero-in] h1 ~ :nth-child(2){animation-delay:90ms}
@@ -483,24 +312,11 @@ html.anim [data-hero-in] h1 ~ :nth-child(4){animation-delay:.27s}
 html.anim [data-hero-in] h1 ~ :nth-child(5){animation-delay:.36s}
 html.anim [data-hero-in] h1 ~ :nth-child(6){animation-delay:.45s}
 html.anim [data-hero-in] h1 ~ :nth-child(n+7){animation-delay:.54s}
-/* /stochos-flow/: the logo film plays first, the text follows it */
 html.anim [data-hero-in] #flow-logo ~ h1 ~ p{animation-delay:1.17s}
-/* a jump link into a rising part: it drops the rise and keeps the fade, as Q42 does below */
 html.anim [data-hero-in] h1 ~ :is(:target,:has(:target)){transform:none!important}
-/* the homepage shows its small line over the headline, so it stands there as well */
 html.anim [data-hero-in] .hero-shell h1 ~ *{animation:none;will-change:auto}
-
-/* ---------- scroll reveals: CSS scroll-driven animation ----------
-   Where supported (Chromium 115+), sections reveal by scrubbing this animation to their
-   scroll position on the compositor thread, which is what makes it buttery. Only transform
-   and opacity animate (no blur, no layout). The JS in site.js covers other browsers. Gated
-   by html.anim, so reduced-motion (no .anim class) leaves content static and visible.
-   The test names both properties, as site.js does: a browser that knows animation-timeline
-   but not animation-range would scrub the reveal over the wrong range, so it gets the JS one. */
 @keyframes pi-reveal{from{opacity:0;transform:translateY(54px)}to{opacity:1;transform:none}}
 @supports (animation-timeline:view()) and (animation-range:entry){
-  /* applied by site.js to content BLOCKS inside sections (small elements reveal as each
-     scrolls in; a whole tall section would finish revealing before it is in view). */
   html.anim .pi-rv{
     animation:pi-reveal both linear;
     animation-timeline:view();
@@ -508,117 +324,39 @@ html.anim [data-hero-in] .hero-shell h1 ~ *{animation:none;will-change:auto}
     will-change:transform,opacity;
   }
 }
-/* Jump links clear the header (Q42, 2026-12-09). A link with a fragment scrolls its target to
-   scroll-padding-top plus the target's scroll-margin-top, measured where the target's box sits when
-   the scroll starts. A block still rising (54px on the view() path above, 40px on the JS fallback)
-   then moves up by the rest of its rise, and the target ended under the fixed header. The block
-   that is the current :target, or holds it, keeps its fade and drops only the rise, so the box
-   stands where it will stay before the scroll is measured; every other block reveals as before.
-   .pi-rv-io marks the fallback's blocks (site.js, hide()); transition-property stops their inline
-   transform transition, which would otherwise start at 40px and land the jump short again. */
 html.anim :is(.pi-rv,.pi-rv-io):is(:target,:has(:target)){transform:none!important;transition-property:opacity!important}
-
-/* shared focus visibility */
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,
 [tabindex]:focus-visible{outline:2px solid var(--amber-lt);outline-offset:2px;border-radius:2px}
-
-/* reduced motion: smooth scrolling off too (animations are handled per page) */
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-
-/* belt and braces against sub-pixel horizontal pan on very narrow viewports (WCAG 1.4.10);
-   clip does not create a scroll container, so sticky and scroll-driven timelines are unaffected */
 html{overflow-x:clip}
-/* reveals that finish (V0, 2026-11-16): every page's first inline <style> sets
-   body{overflow-x:hidden}, which makes body a scroll container that never scrolls, so the
-   view() reveals above bind to it and freeze part way. clip hides the same overflow without
-   creating a scroll container. That inline block sits before the link to this file and no
-   page marks its body rule !important, so this equal-specificity rule wins. site.js gives
-   blocks inside an overflow:hidden section the IntersectionObserver reveal instead. */
 body{overflow-x:clip}
-
-/* balanced headings (E3, 2026-11-16): fewer one-word last lines in h1 to h3 */
 h1,h2,h3{text-wrap:balance}
-
-/* page cross-fade (E2, 2026-11-16): same-site page changes cross-fade where the browser
-   supports it; nothing changes for a visitor who asks for reduced motion */
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
-
-/* visually hidden but read by screen readers (V11, 2026-11-16: the final text of the
-   typing effects on the home page and /stochos-flow/) */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
   clip-path:inset(50%);white-space:nowrap;border:0}
-
-/* reduced motion: the frozen marquee strip would show only its first logos, so wrap
-   the first row into a centered grid instead and hide the aria-hidden duplicate row.
-   !important beats the inline styles of the homepage [data-marquee] variant. */
 @media (prefers-reduced-motion:reduce){
   .marquee-track,[data-marquee]{width:auto!important}
   .marquee-track .row,[data-marquee]>div{flex:1 1 100%!important;flex-wrap:wrap!important;justify-content:center;row-gap:12px}
   .marquee-track .row[aria-hidden="true"],[data-marquee]>div[aria-hidden="true"]{display:none!important}
   .marquee-mask,[data-marquee-mask]{-webkit-mask-image:none!important;mask-image:none!important}
-  /* compact cells so the wrapped grid stays a short band, not a wall */
   .marquee-track .logo-cell,[data-marquee]>div>span{width:128px!important;height:56px!important}
   .marquee-track .logo-cell img,[data-marquee]>div>span img{height:26px!important;max-width:100px!important}
   .marquee-track .logo-cell img.logo-badge,[data-marquee]>div>span img.logo-badge{height:42px!important;max-width:60px!important}
 }
-
-/* Insight-page episode figures: the source slides are fixed 720px social-carousel crops, so a
-   full-width figure renders them near 1:1 and they look soft. Cap the display width and centre the
-   frame so the 720px source downsamples (~1.5x) and reads sharper. Scoped to the insights images,
-   so nothing else on the site is touched; grid figures are already narrower than the cap so they
-   are unaffected. margin !important beats the inline left/right:0 while keeping the inline top gap. */
 figure:has(> img[src*="/probaligence-site-preview/assets/media/insights/"]){max-width:500px;margin-left:auto!important;margin-right:auto!important}
-
-/* marquee pause control (WCAG 2.2.2: moving content must be pausable, hover alone is not enough) */
 .marquee-pause{position:absolute;right:14px;bottom:10px;z-index:2;width:34px;height:34px;border:1px solid var(--hairline);
   border-radius:50%;background:rgba(16,16,18,.8);color:var(--muted);font-size:11px;line-height:1;cursor:pointer}
 .marquee-pause:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
 @media (prefers-reduced-motion:reduce){.marquee-pause{display:none}}
-
-/* ---------- mobile figures fit the screen ----------
-   The technical figures are desktop-authored rasters with their labels baked in. The first answer
-   to that was a sideways pan: --fig-min held the image at the width its labels stayed legible and
-   the wrapper scrolled. Reviewed on a real phone (2026-07-29) it reads as a broken layout, not as
-   an invitation: the reader sees two of four boxes and a wire running off the edge, and nothing
-   says the rest is one swipe away. A cropped figure is worse than a small one, because the reader
-   cannot tell there is more.
-
-   So the figure now fits the column. Detail is not lost: the viewport meta allows pinch-zoom, so a
-   reader who wants the axis labels can zoom the page. Where a figure genuinely cannot survive the
-   scale (dense charts, the four-box loop), the fix is a phone-authored version of the artwork, not
-   a scrollport. Those are listed in the mobile pass report.
-
-   class="fig-bleed" on the <figure> still reclaims the 24px gutters, and --fig-min is now inert,
-   kept only so the per-figure inline styles do not need touching. */
 .fig-pan>img,.fig-pan>video{display:block;width:100%;height:auto;max-width:100%}
-/* the hint said "swipe to see the full figure". Nothing pans now, so it would be a lie. */
 .fig-hint{display:none}
 @media (max-width:560px){
-  /* !important throughout: these pages are generated output and every <figure> carries an inline
-     margin / padding / border / border-radius shorthand, which outranks any author stylesheet.
-     Without it the class is inert, the figure keeps its 24px gutters and nothing bleeds. */
   figure.fig-bleed{margin-left:-24px!important;margin-right:-24px!important;border-radius:0!important;
     border-left:0!important;border-right:0!important;padding-left:0!important;padding-right:0!important}
   figure.fig-bleed>figcaption{padding-left:24px!important;padding-right:24px!important}
-  /* min-width:0 undoes any per-figure --fig-min still sitting in a page's inline style */
   .fig-pan>img,.fig-pan>video{width:100%!important;min-width:0!important;max-width:100%!important}
 }
-
-/* ---------- hero figures sit above the hero backdrop ----------
-   The hero sections layer a background image and its scrims as absolutely positioned children,
-   then give the text column position:relative;z-index:1 to clear them. A <figure data-hero> added
-   later as a sibling kept the default static position, and CSS paints non-positioned content
-   before positioned siblings, so on 8 guide pages the figure and its caption render underneath
-   the scrims: the caption drops to about 1.2:1 contrast and is effectively invisible. This is not
-   width-dependent, it was simply easiest to see on a phone. */
 section[data-hero-in]>figure[data-hero]{position:relative;z-index:1}
-
-/* ---------- touch ergonomics ----------
-   Measured in a mobile Chromium at 390px and 360px. These controls came out 13 to 34 CSS px tall.
-   Most clear the 24px WCAG 2.5.8 minimum only through the spacing exception, and all of them are
-   fiddly under a thumb. The breadcrumb and legal links grow their hit area with padding cancelled
-   by an equal negative margin, so the target grows and the layout does not move at all. Gated on
-   (pointer:coarse) so the mouse layout, built on a tight 11px rhythm, is untouched. */
 @media (pointer:coarse){
   nav[aria-label="Breadcrumb"] a{display:inline-block;padding:15px 6px;margin:-15px -6px}
   .footer-bottom .legal a{display:inline-block;padding:13px 4px;margin:-13px -4px}
@@ -626,43 +364,22 @@ section[data-hero-in]>figure[data-hero]{position:relative;z-index:1}
 }
 @media (max-width:560px){
   .marquee-pause{width:44px;height:44px;font-size:13px;right:10px;bottom:6px}
-  /* the current crumb is a full article title and wrapped to three lines on a phone */
   nav[aria-label="Breadcrumb"]>span:last-child{display:inline-block;max-width:100%;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:bottom}
 }
-
-/* ---------- hero CTA pairs stack instead of wrapping ragged ----------
-   The hero button rows are flex-wrap, so on a phone the second button wrapped to its own line at
-   its own intrinsic width and the pair read as a mistake. Scoped to div[data-hero] because
-   /guides/predict-a-full-field/ also carries data-hero on a <figure>, and :has(> a) keeps it to
-   button rows: /sensitivity-analysis/ uses the same div[data-hero] wrapper for a row of <span>
-   method chips (Sobol indices, SHAP, DGSM) that are meant to wrap as chips, not stack. */
 @media (max-width:560px){
   section[data-hero-in] div[data-hero]:has(> a){flex-direction:column;align-items:stretch}
   section[data-hero-in] div[data-hero]:has(> a)>a{display:flex;justify-content:center;text-align:center}
 }
-
-/* The mobile menu is capped at 92vh, which on a phone means the large viewport, so its last item
-   sits under the browser chrome while the URL bar is showing. dvh tracks the viewport actually
-   visible; the vh line stays first as the fallback for engines without dvh. */
 @media (max-width:960px){
   .mobile-panel.open{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px)}
 }
-
-/* ---------- article body patterns ----------
-   News and guide bodies were pure paragraph stacks, which read as a wall of text. These give an
-   article three ways to break a run of prose without changing the page template: a point list, a
-   key-figure strip, and a pull quote. Static CSS only, no motion, no JS. */
-
-/* point list: replaces a paragraph that enumerates three or four things */
 .na-points{list-style:none;margin:26px 0 0;padding:0;max-width:68ch}
 .na-points > li{position:relative;padding:14px 0 14px 26px;border-top:1px solid var(--hairline);
   color:#B8B8B2;font-size:16px;line-height:1.65}
 .na-points > li:last-child{border-bottom:1px solid var(--hairline)}
 .na-points > li::before{content:"";position:absolute;left:2px;top:23px;width:7px;height:1px;background:var(--amber)}
 .na-points > li b{color:var(--text);font-weight:600}
-
-/* key figures: 2 to 4 real numbers lifted out of the prose, each with its unit and what it counts */
 .na-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px, 100%), 1fr));gap:1px;margin:38px 0 0;
   background:var(--hairline);border:1px solid var(--hairline);border-radius:4px;overflow:hidden}
 .na-figs > div{background:#0A0908;padding:24px 22px}
@@ -670,44 +387,21 @@ section[data-hero-in]>figure[data-hero]{position:relative;z-index:1}
 .na-figs .na-u{font:500 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
   color:var(--faint);margin-top:12px}
 .na-figs .na-c{color:#9C9C96;font-size:14px;line-height:1.6;margin-top:10px}
-
-/* pull quote: one attributable quote per article, lifted out of the paragraph flow */
 .na-quote{margin:40px 0 0;padding:4px 0 4px 26px;border-left:2px solid var(--amber);max-width:64ch}
 .na-quote p{font:400 clamp(18px,2.1vw,22px)/1.5 'Space Grotesk',sans-serif;color:var(--text);letter-spacing:-.01em;margin:0}
 .na-quote cite{display:block;font:500 12px/1.5 'IBM Plex Mono',monospace;letter-spacing:.12em;text-transform:uppercase;
   color:var(--faint);font-style:normal;margin-top:16px}
-
-/* aside: a short bordered note for context that would otherwise pad a paragraph */
 .na-note{border:1px solid rgba(255,176,6,.28);border-radius:4px;padding:22px 26px;margin:38px 0 0;
   background:#000;max-width:68ch}
 .na-note .na-k{font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
   color:var(--amber);margin-bottom:12px}
 .na-note p{color:#C8C8C2;font-size:15px;line-height:1.65;margin:0}
-
-/* News hub lean previews: collapse insights/news to a few items with a Show all toggle (JS-injected). */
 .xpd-collapsed > .xpd-extra{display:none!important}
 .xpd-more-wrap{margin-top:28px;text-align:center}
 .xpd-more{font:500 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.04em;color:#FFB006;background:transparent;border:1px solid rgba(255,176,6,.4);border-radius:2px;padding:12px 20px;cursor:pointer;transition:border-color .15s,background .15s}
 .xpd-more:hover{background:rgba(255,176,6,.1);border-color:#FFB006}
-
-/* Demonstration ticker: a running warning strip attached to every interactive
-   piece that imitates the product or its math (the Flow builder mock, the
-   Pareto explorer, the browser Gaussian process). Same component as the one in
-   the challenge app. The track is duplicated exactly once; the -50% loop
-   depends on it. The visible copy is hidden from assistive tech, which reads
-   the aria-label on the note instead. Reduced motion stops the scroll and
-   leaves a readable, scrollable row. */
-/* the warning never fades in with the scroll reveal: site.js marks the children
-   of a block with .pi-rv, and a disclaimer that is still at 10% opacity while the
-   demo above it is usable defeats its purpose. Depending on how a page nests it,
-   the mark lands on the strip itself (the Flow mock) or on .demo-ticker-view
-   inside it (the science plot), which reads as a strip with no text, so both the
-   strip and anything inside it opt out. */
 html.anim .demo-ticker.pi-rv,
 html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
-/* overflow:hidden here as well as on the view: without it the max-content width of
-   the track (~4000px) becomes this box's contribution and blows out the grid column
-   of the Flow mock it sits in. The mask stays on the view so it never fades the button. */
 .demo-ticker{position:relative;height:20px;min-width:0;overflow:hidden;background:rgba(255,255,255,.045);
   border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1)}
 .demo-ticker-view{height:100%;margin-right:20px;overflow:hidden;
@@ -716,8 +410,6 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
 .demo-ticker-track{display:flex;width:max-content;will-change:transform;
   animation:demoTickerScroll 46s linear infinite}
 .demo-ticker-set{display:flex;flex:0 0 auto}
-/* pause control, same WCAG 2.2.2 reasoning as .marquee-pause above: the text
-   moves on its own, so it must be stoppable without a pointer hover */
 .demo-ticker-pause{position:absolute;right:0;top:0;z-index:2;width:20px;height:18px;
   border:0;border-left:1px solid rgba(255,255,255,.1);background:rgba(10,9,8,.72);
   color:var(--muted);font-size:7.5px;line-height:1;cursor:pointer;padding:0}
@@ -725,8 +417,6 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
 .demo-ticker-set b{padding:0 18px;white-space:nowrap;
   font:500 9.5px/18px 'IBM Plex Mono',monospace;letter-spacing:.14em;text-transform:uppercase;
   color:var(--muted)}
-/* the second content gives the glyph empty alt text, so assistive tech skips it; a
-   browser without that syntax drops it and keeps the first (same on .field-msg below) */
 .demo-ticker-set b::before{content:'\25C6';content:'\25C6' / '';margin-right:18px;opacity:.5}
 @keyframes demoTickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){
@@ -734,21 +424,14 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
   .demo-ticker-view::-webkit-scrollbar{display:none}
   .demo-ticker-track{animation:none}
   .demo-ticker-set + .demo-ticker-set{display:none}
-  .demo-ticker-set b:nth-child(n+4){display:none}   /* one pass of the message, not the looped copies */
+  .demo-ticker-set b:nth-child(n+4){display:none}
   .demo-ticker-pause{display:none}
 }
-/* site.js makes the view a tab stop only while it can scroll (V8, 2026-11-16); the strip
-   clips its overflow, so the focus ring is drawn inside the box instead of outside it */
 .demo-ticker-view:focus-visible{outline-offset:-2px}
 @media (max-width:560px){
   .demo-ticker-set b{padding:0 12px;font-size:9px;letter-spacing:.1em}
   .demo-ticker-set b::before{margin-right:12px}
 }
-
-/* ---------- site search ----------
-   The trigger buttons are injected by site.js, not written into the 84 page
-   files: search needs JS, so a button that exists without it would be dead
-   chrome. Panel styling follows the toolbox command-palette element. */
 .nav-search{flex:none;display:inline-flex;align-items:center;gap:8px;margin-left:4px;
   height:34px;padding:0 10px;background:none;border:1px solid var(--hairline);border-radius:2px;
   color:var(--muted);cursor:pointer;transition:color .15s, border-color .15s, background .15s}
@@ -758,24 +441,17 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
   padding:13px 14px;background:rgba(255,255,255,.04);border:1px solid var(--hairline);border-radius:2px;
   color:var(--muted);font:400 15px/1 'IBM Plex Sans',sans-serif;text-align:left;cursor:pointer}
 .mobile-panel .m-search svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8}
-
 .pis-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.74);
   display:flex;justify-content:center;align-items:flex-start;padding:10vh 18px 18px}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .pis-overlay{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 }
 .pis-overlay[hidden]{display:none}
-/* the panel frame (V7, 2026-11-17): amber .32 measured 2.03:1 against the panel fill. At .65 it measures at
-   least 4.42:1 inside (fill and highlighted row) and 3.32:1 against the dimmed page on the home page, the
-   brightest of 5 pages at 6 sizes; .5 fell to 2.22:1 there and .62 cleared 3:1 by only .05. The phone
-   layout below drops the frame and the input row line is the edge there */
 .pis-panel{width:min(640px,100%);max-height:80vh;display:flex;flex-direction:column;
   background:var(--bg-warm);border:1px solid rgba(255,176,6,.65);border-radius:4px;overflow:hidden;
   box-shadow:0 24px 70px rgba(0,0,0,.6);opacity:0;transform:translateY(8px) scale(.985)}
 .pis-anim .pis-panel{transition:opacity .18s ease, transform .18s cubic-bezier(.2,.9,.3,1)}
 .pis-overlay.pis-in .pis-panel{opacity:1;transform:none}
-/* the input row's own edge: the hairline (.09) measured 1.21:1 against the panel fill, .36 measures
-   3.26:1 (WCAG 1.4.11, V7, 2026-11-17); on a phone the panel drops its border, so this line is the field's edge */
 .pis-inputrow{display:flex;align-items:center;gap:12px;padding:15px 16px;flex:none;
   border-bottom:1px solid rgba(255,255,255,.36)}
 .pis-inputrow svg{width:17px;height:17px;flex:none;stroke:var(--amber);fill:none;stroke-width:1.8}
@@ -785,20 +461,6 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
 .pis-input::-webkit-search-cancel-button,.pis-input::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .pis-esc{font:500 10.5px/1 'IBM Plex Mono',monospace;color:var(--faint);
   border:1px solid var(--hairline);border-radius:2px;padding:4px 6px;flex:none}
-/* ---------- search overlay on a phone ----------
-   Three mobile-specific corrections to the rules above.
-
-   1. iOS Safari zooms the page in whenever a focused field is under 16px and never zooms back
-      out. The search box is the single most-tapped field on the site, so 15px is the worst place
-      to have it. Same defect and same fix as the contact form.
-   2. The "Esc" chip names a key the device does not have. Tapping the backdrop already closes the
-      overlay (site.js closes on a backdrop mousedown, which touch synthesises), so the chip is
-      just a misleading 30px of the input row. A visible close button would be better still, but
-      that needs markup, not CSS.
-
-   The panel geometry needs nothing from here: the 560px block further down already takes the
-   overlay full screen on a phone, which is the right idiom and leaves the results list scrolling
-   inside a fixed frame. */
 @media (pointer:coarse){
   .pis-input{font-size:16px}
 }
@@ -815,7 +477,6 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
 .pis-item .pis-t{display:block;font:500 14.5px/1.35 'IBM Plex Sans',sans-serif;color:var(--text)}
 .pis-item .pis-x{display:block;margin-top:3px;font:400 12.5px/1.5 'IBM Plex Sans',sans-serif;
   color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* the default UA mark is a yellow block: keep the highlight on brand */
 .pis-item mark{background:none;color:var(--amber);font-weight:600}
 .pis-item .pis-x mark{color:var(--amber-lt);font-weight:500}
 .pis-item .pis-u{display:block;margin-top:4px;font:400 11px/1.4 'IBM Plex Mono',monospace;
@@ -835,11 +496,6 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .pis-anim .pis-panel{transition:none}
 }
-
-/* ---------- search: the extras the cascade needs ----------
-   The overlay answers a query in three ways now (exact, spelling-corrected,
-   closest), caps its list at 12 and hands the rest to /search/. These are the
-   three pieces of chrome that carries. */
 .pis-item.pis-more{font:500 12px/1.4 'IBM Plex Mono',monospace;color:var(--amber);
   padding:12px 18px 14px;letter-spacing:.04em}
 .pis-item.pis-more.pis-active{color:var(--amber-lt)}
@@ -847,15 +503,8 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
   background:transparent;border:1px solid var(--hairline);border-radius:2px;
   font:400 12.5px/1 'IBM Plex Sans',sans-serif;color:var(--muted)}
 .pis-sugg:hover,.pis-sugg:focus-visible{color:var(--amber-lt);border-color:rgba(255,176,6,.42)}
-
-/* ---------- the /search/ page ----------
-   Same result rows as the overlay, given the room a full page has: the snippet
-   wraps to two lines instead of being cut at one, and every result is listed
-   rather than the first twelve. */
-/* resting border at .5: .32 measured 2.03:1 against the fill, .5 measures 3.35:1 (WCAG 1.4.11, V7, 2026-11-17) */
 .sp-field{display:flex;align-items:center;gap:12px;padding:14px 16px;
   background:var(--bg-warm);border:1px solid rgba(255,176,6,.5);border-radius:4px}
-/* the input inside drops its own outline, so the field draws the global focus ring (V5, 2026-11-16) */
 .sp-field:focus-within{outline:2px solid var(--amber-lt);outline-offset:2px}
 .sp-field svg{width:18px;height:18px;flex:none;stroke:var(--amber);fill:none;stroke-width:1.8}
 .sp-field input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--text);
@@ -870,30 +519,9 @@ html.anim .demo-ticker .pi-rv{animation:none;opacity:1;transform:none}
 .sp-results .pis-item .pis-u{margin-top:7px}
 .sp-results .pis-group{padding:0 0 14px}
 .sp-results .pis-empty{padding:22px 0}
-
-/* A deep link from search targets a heading, and the header is sticky, so
-   without this the heading lands underneath it. Covers in-page anchors too.
-   Jump links below the header (V6, 2026-11-17): the root keeps 80px clear under the
-   69px fixed header for every scroll into view (anchor jumps, focus, scrollIntoView),
-   and every scroll-margin-top on the site drops by the same 80px, so anchors still
-   land where they did: 80 + 16 = 96 here, 80 + 30 = 110 on the form fields below. */
 html{scroll-padding-top:80px}
 :target,main h2[id],main h3[id]{scroll-margin-top:16px}
-/* The generated /science/benchmarks/ page gives its anchors 92px in its own style
-   block (copied from the source report and scoped by tools/build-benchmarks.py), which
-   loads before this file. Same selector, so this wins and keeps its jumps at 92px
-   (80 + 12). Drop it once that page carries 12px itself. */
 .bm .bm-main [id]{scroll-margin-top:12px}
-
-/* ---------- form validation ----------
-   The demo request form runs on novalidate, so the browser shows nothing and
-   site.js writes these elements itself: one .field-msg under each field that
-   fails, one .form-summary above the button. Error red is #FF6E5C, the value
-   the toolbox uses (design-toolbox/elements/premium-form-fields.html).
-
-   The contact form carries its border and background in inline style
-   attributes, so a stylesheet cannot mark a field red without !important.
-   Same reason as the 16px font-size rule on that page. */
 .field-msg{margin:7px 0 0;font:400 12.5px/1.45 'IBM Plex Sans',sans-serif;color:#FF6E5C;
   display:flex;gap:6px;align-items:flex-start}
 .field-msg:empty{display:none}
@@ -906,63 +534,22 @@ form [aria-invalid="true"]:focus-visible{outline-color:#FF6E5C}
 .form-summary{margin:0;padding:11px 13px;border:1px solid rgba(255,110,92,.28);
   border-left:2px solid #FF6E5C;background:rgba(255,110,92,.06);
   font:400 13.5px/1.6 'IBM Plex Sans',sans-serif;color:#EEC7C1}
-/* ---------- contact page, form before the address on one column (A6, 2026-08-06) ----------
-   The contact hero is a two-column auto-fit grid. When it collapses to one
-   column the address block comes first, so on a phone three ways to leave the
-   page (mailto, Google Maps, LinkedIn) sit above the only conversion point on
-   the site. One order rule fixes it.
-
-   747px is derived, not picked: the grid is minmax(min(330px,100%),1fr) with a
-   gap of clamp(40px,5vw,64px), so two columns need 330 + 330 + 40 = 700px of
-   content, and the section pads 24px each side, giving 748px as the narrowest
-   viewport that still fits two. Below that it is already one column.
-
-   order works here without !important because the inline style attribute on the
-   grid sets display and columns but never order, and a grid item obeys order
-   under auto-placement. Scoped inside the query so the wide layout, where the
-   card belongs on the right, is untouched. */
 @media (max-width:747px){
   .cf-grid>.cf-card{order:-1}
 }
-
-/* Scroll a flagged field clear of the sticky header when site.js reveals it.
-   30px plus the root's 80px scroll-padding (V6) is the 110px it had before. */
 .cf-form input,.cf-form select,.cf-form textarea{scroll-margin-top:30px;scroll-margin-bottom:40px}
-
-/* ---------- .gdate: the date line under a guide's title ----------
-   Only guide pages carry it. tools/guide-dates.py writes the line from the page's data block,
-   and tools/verify-site.py holds it to that block (rule 29). */
 .gdate{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font:400 13px/1.45 'IBM Plex Mono',monospace;color:#9C9C96}
 .gdate time{color:#B8B8B2}
-
-/* ---------- .gtoc: the contents list of a long guide ----------
-   Only long guides carry it, right after the hero. Plain links, no script. The width of the
-   list's column is an inline value per page, equal to the page's own title column. */
 .gtoc{position:relative;margin-top:-1px;padding:30px 24px 34px;border-top:1px solid rgba(255,255,255,.07)}
 .gtoc-in{margin:0 auto}
 .gtoc-k{margin:0 0 14px;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#FFB006}
 .gtoc-list{list-style:none;margin:0;padding:0;counter-reset:gtoc;columns:2 300px;column-gap:44px;border-top:1px solid rgba(255,255,255,.09)}
 .gtoc-list li{counter-increment:gtoc;break-inside:avoid;border-bottom:1px solid rgba(255,255,255,.09)}
 .gtoc-list a{display:flex;gap:14px;align-items:baseline;min-height:44px;padding:12px 4px;color:#B8B8B2;font:400 15px/1.4 'IBM Plex Sans',sans-serif;text-decoration:none;overflow-wrap:anywhere;transition:color .15s}
-/* The number is decoration: the second content line gives it an empty spoken text where a browser knows
-   that form, so a screen reader says the list position once. Other browsers keep the first line. */
 .gtoc-list a::before{content:counter(gtoc,decimal-leading-zero);content:counter(gtoc,decimal-leading-zero) / "";flex:none;font:500 12px/1 'IBM Plex Mono',monospace;color:#FFB006}
 .gtoc-list a:hover{color:#F4F3EF;text-decoration:underline;text-underline-offset:3px}
 @media (prefers-reduced-motion:reduce){.gtoc-list a{transition:none}}
-/* On a guide with a contents list, a jump stops 72px above its heading (16px elsewhere), so the small
-   label line over the heading shows in full under the fixed header. This rule (0,2,2) outranks
-   :target,main h2[id] (0,1,2) above. */
 .gtoc~section h2[id]{scroll-margin-top:72px}
-
-/* ---------- .no-phone: content a phone must not be offered ----------
-   Added 2026-07-29 for the Flow builder. The builder at /challenge-app/#/studio is
-   a drag-and-wire node editor, so a phone gets no route into it: the app hides its
-   own entry points and guards the route (challenge-app/js/phone.js), and the two
-   links to it from these pages carry this class. Query matches phone.js: portrait
-   phone width, or the same phone sideways (wide but short, and touch, which keeps a
-   short desktop window out of it). Also used to drop the sentence clause that
-   promises the build. !important because a page's own <style> block loads after
-   this file, so an equal-specificity rule there (.fb-cta{display:flex}) would win. */
 @media (max-width:480px), (max-height:480px) and (pointer:coarse) {
   .no-phone { display: none !important; }
 }

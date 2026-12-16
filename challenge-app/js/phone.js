@@ -1,6 +1,6 @@
 // Phone detection, one definition for the whole demonstrator.
 //
-// Why it exists (2026-07-29, Jason): there must be no way to reach the Flow
+// Why it exists (2026-07-29): there must be no way to reach the Flow
 // builder (#/studio) from a phone. The builder is a drag-and-wire node editor,
 // so a visitor on a phone cannot use it and should never be offered it. Every
 // entry point (the nav tab, the hub band, the two buttons inside the challenge)

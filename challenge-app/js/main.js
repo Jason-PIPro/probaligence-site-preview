@@ -1,7 +1,7 @@
 // Router + landing hub for the STOCHOS live demonstrator.
 // Two routes: the Beat STOCHOS challenge (the flagship) and the Build-it-yourself
 // studio (the builder the challenge hands off to). The studio was briefly removed
-// on 2026-07-13 and restored the same day at Jason's request. The earlier retired
+// on 2026-07-13 and restored the same day. The earlier retired
 // demos (flow, standalone paint, chemistry, engineering) live in
 // _backups/app-pre-trim-2026-07-12 and 06_website-build/_archive. Both surviving
 // demos are noData mounts, so nothing (not even surrogate.js) is parsed until a
