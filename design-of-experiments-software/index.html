@@ -10,8 +10,9 @@
 
 <title>Adaptive Design of Experiments Software | PI Probaligence</title><meta name="description" content="Design of experiments software that adapts: STOCHOS learns from every result, proposes the next runs, and tells you its confidence with each prediction.">
 
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="Adaptive Design of Experiments Software | PI Probaligence"><meta property="og:description" content="Design of experiments software that adapts: STOCHOS learns from every result, proposes the next runs, and tells you its confidence with each prediction."><meta property="og:image" content="https://probaligence.com/assets/media/doe-film-2026-10-30-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://probaligence.com/design-of-experiments-software/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="Adaptive Design of Experiments Software | PI Probaligence"><meta property="og:description" content="Design of experiments software that adapts: STOCHOS learns from every result, proposes the next runs, and tells you its confidence with each prediction."><meta property="og:url" content="https://probaligence.com/design-of-experiments-software/"><meta property="og:image" content="https://probaligence.com/assets/media/doe-film-2026-10-30-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"Design of Experiments Software","item":"https://probaligence.com/design-of-experiments-software/"}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -125,11 +126,11 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 </header>
 <main id="main" tabindex="-1" style="display: block;">
 
-  <!-- Staged sample, 2026-12-03 (site update board, job buyer-pages-2). One short page for the search
-       "design of experiments software", in the frame of the first sample (ai-simulation-software):
-       one screen of offer, one of proof, one of next step. Not linked from any page, not in the sitemap, noindex.
-       The film player is the one of /paint-coating/ (the source gets its address on the click, so the
-       30 MB file loads only when a visitor starts it). -->
+  <!-- This page, /ai-simulation-software/, and /physics-ai/ have the same frame and the same ais-
+       classes: the offer first, then the proof, and the next step last. Each page holds its own copy of these
+       rules, so a shared rule that changes here alone makes the 3 pages look different.
+       The film player is the one of /paint-coating/. The source gets its address on the click, so the 30 MB
+       file loads only when a visitor starts it. With the address in the markup, a browser can load it before. -->
   <style id="ais-css">
   /* 1280px with the sections' 24px side padding: the same content edge as the live pages and the footer. */
   .ais-wrap{max-width:1280px;margin:0 auto;position:relative}
@@ -252,6 +253,29 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   [data-video-start]:hover .film-play{transform:translate(-50%,-50%) scale(1.06)}
   @media (prefers-reduced-motion:reduce){.film-play{transition:none}[data-video-start]:hover .film-play{transform:translate(-50%,-50%)}}
   [data-video-start]:focus-visible{outline:2px solid #FFB006;outline-offset:-4px}
+  /* U5: the questions, in the form of /surrogate-modeling/ (one open at a time). On a desktop the heading
+     stands left of the questions; from 900px down it stands over them. */
+  .doe-faq .ais-h2{margin-top:0}
+  .doe-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(28px,5vw,72px);align-items:start}
+  .fqq .fq{border-top:1px solid rgba(255,255,255,.09);transition:background .2s}
+  .fqq .fq:last-of-type{border-bottom:1px solid rgba(255,255,255,.09)}
+  .fqq .fq[open]{background:rgba(255,176,6,.03)}
+  .fqq .fq summary{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:15px 6px;cursor:pointer;list-style:none}
+  .fqq .fq summary::-webkit-details-marker{display:none}
+  .fqq .fq .ix{font:500 11px/1 'IBM Plex Mono',monospace;color:#FFB006;opacity:.85}
+  .fqq .fq .q{font:500 15.5px/1.4 'Space Grotesk',sans-serif;letter-spacing:-.008em;color:#E9E8E3}
+  .fqq .fq .plus{font:500 16px/1 'IBM Plex Mono',monospace;color:#FFB006;transition:transform .28s cubic-bezier(.22,1,.3,1);align-self:center}
+  .fqq .fq[open] .plus{transform:rotate(45deg)}
+  .fqq .fq .aw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.3,1)}
+  .fqq .fq[open] .aw{grid-template-rows:1fr}
+  .fqq .fq .aw>div{overflow:hidden}
+  .fqq .fq .ab{padding:0 6px 18px 46px}
+  .fqq .fq .ab p{margin:0 0 10px;color:#9C9C96;font-size:14px;line-height:1.7;max-width:62ch}
+  .fqq .fq .ab p:last-child{margin-bottom:0}
+  .fqq .fq summary:focus-visible{outline:2px solid #FFCA4D;outline-offset:3px}
+  @media (max-width:900px){.doe-faq-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.fqq .fq summary{grid-template-columns:26px 1fr auto}.fqq .fq .ab{padding-left:38px}}
+  @media (prefers-reduced-motion:reduce){.fqq .fq,.fqq .fq .aw,.fqq .fq .plus{transition:none}}
   .ais-fig figcaption a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.38)}
   </style>
 
@@ -327,6 +351,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="faq" class="ais-what doe-faq" data-reveal="">
+    <div class="ais-wrap doe-faq-grid">
+      <h2 class="ais-h2" id="common-questions">Common questions</h2>
+      <div class="fqq" id="fqq" data-single-open="">
+        <details class="fq" id="faq-1"><summary><span class="ix">01</span><span class="q">How does the software plan the first batch?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>It spreads the first experiments over the space that your constraints allow. This is called a space-filling start plan. You get it as batch 0, with sample IDs and a lab sheet, and the same problem definition gives the same plan again.</p></div></div></details>
+        <details class="fq" id="faq-2"><summary><span class="ix">02</span><span class="q">What do I need before the first batch?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>The variables you can change with their bounds, your goals, and the constraints every run must keep. The first batch is planned from this definition. The model is trained once the first results are in.</p></div></div></details>
+        <details class="fq" id="faq-3"><summary><span class="ix">03</span><span class="q">What happens when an experiment fails?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>The failed run still counts. It teaches the model which regions to avoid, and so does a run that breaks a constraint. STOCHOS handles failed runs automatically.</p></div></div></details>
+        <details class="fq" id="faq-4"><summary><span class="ix">04</span><span class="q">Does the lab need to write code?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Not for standard tasks. In STOCHOS Flow, the visual workflow layer, you set up and run a campaign without programming, and you add your own Python code where you need it. Teams that prefer code can work with the STOCHOS Python library instead.</p></div></div></details>
+      </div>
+    </div>
+    <script>(function(){var w=document.getElementById('fqq');if(!w)return;w.addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&w.hasAttribute('data-single-open')){var os=w.querySelectorAll('details[open]');for(var i=0;i<os.length;i++){if(os[i]!==d)os[i].open=false;}}},true);if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'&&w.contains(t)){t.open=true;}}})();</script>
   </section>
 
   <section id="read-further" class="ais-nexts" data-reveal="">
@@ -413,6 +450,6 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
 <script src="/probaligence-site-preview/site.js?v=e56ca44d" defer></script>
 <script>(function(){var bs=document.querySelectorAll('[data-video-start]');for(var i=0;i<bs.length;i++)(function(b){var v=document.getElementById(b.getAttribute('aria-controls'));if(!v){b.parentNode.removeChild(b);return;}b.addEventListener('click',function(){var s=v.querySelector('source[data-src]');if(s&&!s.getAttribute('src')){s.setAttribute('src',s.getAttribute('data-src'));v.load();}v.setAttribute('controls','');b.parentNode.removeChild(b);var p=v.play();if(p&&p.catch)p.catch(function(){});v.focus();});})(bs[i]);})();</script>
-<a href="../feedback/?page=General%20/%20whole%20site" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
+<a href="../feedback/?page=Design%20of%20Experiments%20Software" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>

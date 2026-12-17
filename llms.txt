@@ -29,7 +29,7 @@ Measured examples and verifiable status, each published in full on the page link
 - [Part of the CADFEM Group](https://probaligence.com/news/pi-probaligence-cadfem-group/): CADFEM Group has held a stake since the end of 2023.
 - [First prize, Robert Bosch Foundation Health Award](https://probaligence.com/news/robert-bosch-health-award/): a joint project on AI-supported prevention of diabetic foot syndrome. PI Probaligence built the core AI technology.
 
-Last updated: 2026-12-16. This file is maintained by hand and the date above is stamped by hand, so it can lag the site. Treat the page list as indicative and the sitemap at https://probaligence.com/sitemap.xml as authoritative.
+Last updated: 2026-12-17. This file is maintained by hand and the date above is stamped by hand, so it can lag the site. Treat the page list as indicative and the sitemap at https://probaligence.com/sitemap.xml as authoritative.
 
 ## Products
 
@@ -43,6 +43,9 @@ Last updated: 2026-12-16. This file is maintained by hand and the date above is 
 - [AI for Engineering](https://probaligence.com/ai-for-engineering/): Accelerate CFD, CAE, and FEM. Predict new variants in seconds and optimize designs with fewer runs. A surrogate model, not a solver replacement.
 - [Paint and Coatings](https://probaligence.com/paint-coating/): Develop paints and coatings with fewer experiments. Optimize recipes for color, gloss, and viscosity with uncertainty-aware models.
 - [AI for Chemical Process Optimization](https://probaligence.com/ai-for-chemical-process-optimization/): Optimize chemical experiments, formulation, process, and scale-up. Fewer runs, quantified uncertainty, local execution.
+- [Design of experiments software](https://probaligence.com/design-of-experiments-software/): STOCHOS proposes the next experiments from every result so far, inside your constraints. You run them and decide when to stop.
+- [AI simulation software](https://probaligence.com/ai-simulation-software/): Not a solver. STOCHOS learns from simulations you have already run and predicts new cases in seconds. The solver confirms the final design.
+- [Physics AI](https://probaligence.com/physics-ai/): What PI means by the term: AI that learns from the data of physical systems. STOCHOS learns from simulation, measurement, and test data. It is not a solver.
 
 ## The science
 

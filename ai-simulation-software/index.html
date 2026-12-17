@@ -10,8 +10,9 @@
 
 <title>AI Simulation Software Trained on Your Runs | PI Probaligence</title><meta name="description" content="AI simulation software, not a solver: STOCHOS learns from your past runs and predicts new cases in seconds, each with a confidence band. See it in STOCHOS Flow.">
 
-<meta name="robots" content="noindex">
-<meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="AI Simulation Software Trained on Your Runs | PI Probaligence"><meta property="og:description" content="AI simulation software, not a solver: STOCHOS learns from your past runs and predicts new cases in seconds, each with a confidence band. See it in STOCHOS Flow."><meta property="og:image" content="https://probaligence.com/assets/media/surrogate-crash-poster-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://probaligence.com/ai-simulation-software/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="PI Probaligence"><meta property="og:title" content="AI Simulation Software Trained on Your Runs | PI Probaligence"><meta property="og:description" content="AI simulation software, not a solver: STOCHOS learns from your past runs and predicts new cases in seconds, each with a confidence band. See it in STOCHOS Flow."><meta property="og:url" content="https://probaligence.com/ai-simulation-software/"><meta property="og:image" content="https://probaligence.com/assets/media/surrogate-crash-poster-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://probaligence.com/"},{"@type":"ListItem","position":2,"name":"AI Simulation Software","item":"https://probaligence.com/ai-simulation-software/"}]}
 </script><style>
 @font-face{font-family:'Space Grotesk';src:url('/probaligence-site-preview/assets/fonts/space-grotesk-700.woff2') format('woff2');font-weight:700;font-display:swap}
@@ -125,9 +126,10 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 </header>
 <main id="main" tabindex="-1" style="display: block;">
 
-  <!-- Staged sample, 2026-12-03 (site update board, job buyer-page-sample). One short page for the
-       search "AI simulation software": one screen of offer, one of proof, one of next step.
-       Not linked from any page, not in the sitemap, noindex. Closing section ported from
+  <!-- This page, /design-of-experiments-software/, and /physics-ai/ have the same frame and the same ais-
+       classes: the offer first, then the proof, and the next step last. Each page holds its own copy of these
+       rules, so a shared rule that changes here alone makes the 3 pages look different.
+       The closing section is ported from
        06_website-build/design-toolbox/toolbox/elements/cta-closing-section.html (CORE CSS, geometry kept). -->
   <style id="ais-css">
   /* 1280px with the sections' 24px side padding: the same content edge as the live pages and the footer. */
@@ -176,6 +178,21 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .ais-more{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px;line-height:1.5}
   .ais-more a{color:#FFB006;text-decoration:none;border-bottom:1px solid rgba(255,176,6,.38);padding:6px 0}
   .ais-more a:hover{border-bottom-color:#FFB006}
+  /* V3: the solver and the model side by side, their lines in pairs on rows of one height. One under the other from 760px down. */
+  .sim-sm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:clamp(28px,3.4vw,44px)}
+  .sim-sm-col{padding-right:clamp(20px,3vw,40px)}
+  .sim-sm-col + .sim-sm-col{padding:0 0 0 clamp(20px,3vw,40px);border-left:1px solid rgba(255,255,255,.09)}
+  .sim-sm-col h3{padding-bottom:18px;font:600 21px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.01em;color:#F4F3EF}
+  .sim-sm-col.sim-sm-model h3{color:#FFB006}
+  .sim-sm-col ul{list-style:none;padding:0;border-bottom:1px solid rgba(255,255,255,.09)}
+  .sim-sm-col li{display:flex;align-items:center;padding:18px 0;border-top:1px solid rgba(255,255,255,.09);color:#B8B8B2;font-size:16px;line-height:1.55}
+  .sim-sm-col.sim-sm-model li{color:#F4F3EF}
+  @media (min-width:761px) and (max-width:1199px){.sim-sm-col li{min-height:calc(3.1em + 36px)}}
+  @media (max-width:760px){
+    .sim-sm-cols{grid-template-columns:minmax(0,1fr);gap:36px}
+    .sim-sm-col,.sim-sm-col + .sim-sm-col{padding:0;border-left:0}
+    .sim-sm-col li{padding:14px 0}
+  }
 
   /* What the model does: four short rows, two by two on a desktop. */
   .ais-what{padding:clamp(56px,7vw,96px) 24px;border-bottom:1px solid rgba(255,255,255,.07)}
@@ -194,6 +211,29 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
   .ais-next:hover{border-color:rgba(255,176,6,.5);background:rgba(255,176,6,.04)}
   .ais-next b{display:block;font:600 16px/1.25 'Space Grotesk',sans-serif;letter-spacing:-.01em}
   .ais-next span{display:block;margin-top:8px;color:#9C9C96;font-size:14px;line-height:1.5}
+  /* V6: the questions, in the form of /surrogate-modeling/ (one open at a time). On a desktop the heading
+     stands left of the questions; from 900px down it stands over them. */
+  .sim-faq .ais-h2{margin-top:0}
+  .sim-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px clamp(28px,5vw,72px);align-items:start}
+  .fqq .fq{border-top:1px solid rgba(255,255,255,.09);transition:background .2s}
+  .fqq .fq:last-of-type{border-bottom:1px solid rgba(255,255,255,.09)}
+  .fqq .fq[open]{background:rgba(255,176,6,.03)}
+  .fqq .fq summary{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;padding:15px 6px;cursor:pointer;list-style:none}
+  .fqq .fq summary::-webkit-details-marker{display:none}
+  .fqq .fq .ix{font:500 11px/1 'IBM Plex Mono',monospace;color:#FFB006;opacity:.85}
+  .fqq .fq .q{font:500 15.5px/1.4 'Space Grotesk',sans-serif;letter-spacing:-.008em;color:#E9E8E3}
+  .fqq .fq .plus{font:500 16px/1 'IBM Plex Mono',monospace;color:#FFB006;transition:transform .28s cubic-bezier(.22,1,.3,1);align-self:center}
+  .fqq .fq[open] .plus{transform:rotate(45deg)}
+  .fqq .fq .aw{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.22,1,.3,1)}
+  .fqq .fq[open] .aw{grid-template-rows:1fr}
+  .fqq .fq .aw>div{overflow:hidden}
+  .fqq .fq .ab{padding:0 6px 18px 46px}
+  .fqq .fq .ab p{margin:0 0 10px;color:#9C9C96;font-size:14px;line-height:1.7;max-width:62ch}
+  .fqq .fq .ab p:last-child{margin-bottom:0}
+  .fqq .fq summary:focus-visible{outline:2px solid #FFCA4D;outline-offset:3px}
+  @media (max-width:900px){.sim-faq-grid{grid-template-columns:minmax(0,1fr)}}
+  @media (max-width:560px){.fqq .fq summary{grid-template-columns:26px 1fr auto}.fqq .fq .ab{padding-left:38px}}
+  @media (prefers-reduced-motion:reduce){.fqq .fq,.fqq .fq .aw,.fqq .fq .plus{transition:none}}
 
   /* Screen 3: the next step (toolbox cta-closing-section, shortened from a full viewport to its content). */
   .cta-close{position:relative;display:flex;align-items:center;justify-content:center;padding:clamp(84px,11vw,136px) 24px;overflow:clip}
@@ -276,6 +316,7 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
     <div class="ais-wrap">
       <div class="ais-eyebrow">Benchmarks</div>
       <h2 class="ais-h2" id="top-three-on-all-six-boards-examined">Top three on all six boards examined</h2>
+      <p class="ais-what-intro">PLAID is a public suite of physics data sets: teams send in predictions for test cases whose results are withheld, and the platform scores them.</p>
       <div class="ais-stats two">
         <div class="ais-stat"><div class="ais-stat-n">Top 3</div><div class="ais-stat-l">on all six PLAID boards examined</div></div>
         <div class="ais-stat"><div class="ais-stat-n">1st</div><div class="ais-stat-l">on three of the six</div></div>
@@ -284,6 +325,32 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
       <div class="ais-more">
         <a href="/probaligence-site-preview/science/benchmarks/">Benchmarks: DIM-GP on 14 evaluated tasks and studies</a>
         <a href="/probaligence-site-preview/news/automated-verification-gemu-stochos/">Automated verification at GEM&Uuml; with STOCHOS</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="solver-and-model" class="ais-what" data-reveal="">
+    <div class="ais-wrap">
+      <div class="ais-eyebrow">Solver and model</div>
+      <h2 class="ais-h2" id="what-the-solver-does-what-the-model-does">What the solver does, what the model does</h2>
+      <p class="ais-what-intro">The model does not replace your solver. It answers the questions between the first runs and the final check.</p>
+      <div class="sim-sm-cols">
+        <div class="sim-sm-col">
+          <h3>Your solver</h3>
+          <ul>
+            <li>Computes the physics of each case.</li>
+            <li>Makes the runs the model learns from.</li>
+            <li>Confirms the final design.</li>
+          </ul>
+        </div>
+        <div class="sim-sm-col sim-sm-model">
+          <h3>The STOCHOS model</h3>
+          <ul>
+            <li>Learns from runs you already have.</li>
+            <li>Predicts new variants in seconds, so you can explore and screen.</li>
+            <li>Shows the range its data covers, and is reliable only inside it.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -316,6 +383,19 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
         </div>
       </div>
     </div>
+  </section>
+
+  <section id="faq" class="ais-what sim-faq" data-reveal="">
+    <div class="ais-wrap sim-faq-grid">
+      <h2 class="ais-h2" id="common-questions">Common questions</h2>
+      <div class="fqq" id="fqq" data-single-open="">
+        <details class="fq" id="faq-1"><summary><span class="ix">01</span><span class="q">What is AI simulation software?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>At PI Probaligence, it is software that trains a model on simulation runs you already have, not a solver. The model predicts new variants in seconds, which covers exploring and screening. Your solver then confirms the design you pick.</p></div></div></details>
+        <details class="fq" id="faq-2"><summary><span class="ix">02</span><span class="q">Which simulation results can it learn from?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Single values, signals, and full 2D and 3D fields, for example from CFD and FEM. Signals include time series, and fields can lie on meshes or point clouds. STOCHOS Flow reads CSV, TXT, Excel, and VTK files, among others.</p></div></div></details>
+        <details class="fq" id="faq-3"><summary><span class="ix">03</span><span class="q">How do I check the model before I rely on it?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>Compare its predictions with results it has not seen. STOCHOS gives test-set scores such as R² and the mean absolute error, and it plots predicted against observed values. If you have no runs to spare for a test set, the PAM score, a cross-validated R², comes from the training data.</p></div></div></details>
+        <details class="fq" id="faq-4"><summary><span class="ix">04</span><span class="q">Does it work with the solver we use?</span><span class="plus" aria-hidden="true">+</span></summary><div class="aw"><div class="ab"><p>It learns from result files, so what counts is whether your solver's results can be read. To start new runs from a workflow, STOCHOS Flow controls Ansys directly. Other solvers connect through your own script in a Python Solver node.</p></div></div></details>
+      </div>
+    </div>
+    <script>(function(){var w=document.getElementById('fqq');if(!w)return;w.addEventListener('toggle',function(e){var d=e.target;if(d.tagName==='DETAILS'&&d.open&&w.hasAttribute('data-single-open')){var os=w.querySelectorAll('details[open]');for(var i=0;i<os.length;i++){if(os[i]!==d)os[i].open=false;}}},true);if(location.hash){var t=document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'&&w.contains(t)){t.open=true;}}})();</script>
   </section>
 
   <section id="read-further" class="ais-nexts" data-reveal="">
@@ -401,6 +481,6 @@ h1,h2,h3,h4,p,ul,ol{margin:0}
 </footer>
 <script src="/probaligence-site-preview/scrollfx.js?v=0b09259c" defer></script>
 <script src="/probaligence-site-preview/site.js?v=e56ca44d" defer></script>
-<a href="../feedback/?page=General%20/%20whole%20site" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
+<a href="../feedback/?page=AI%20Simulation%20Software" data-demo-feedback aria-label="Send feedback on this page" style="position:fixed;right:22px;bottom:22px;z-index:9998;display:inline-flex;align-items:center;gap:9px;background:#FFB006;color:#08070A;font:600 16px/1 'IBM Plex Sans',sans-serif;padding:16px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 26px rgba(0,0,0,.5)"><span style="width:9px;height:9px;border-radius:50%;background:#08070A"></span>Feedback</a>
 </body>
 </html>
